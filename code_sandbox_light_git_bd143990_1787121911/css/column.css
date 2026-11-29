@@ -558,4 +558,6 @@
     .reveal:not(.hero .reveal), .js .section-head.reveal{opacity:1 !important; transform:none !important; transition:none !important;}
     a:hover, a:focus{transform:none;}
     a:focus-visible, button:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--green); outline-offset:3px; border-radius:4px;}
+    a.theme-chip{display:inline-flex; align-items:center; min-height:44px; text-decoration:none; transition:background .2s ease;}
+    a.theme-chip:hover{background:var(--green-soft); color:#fff; text-decoration:underline; text-underline-offset:3px;}
     /* ===== DESIGN.md による上書き ここまで ===== */
