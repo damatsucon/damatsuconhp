@@ -671,6 +671,9 @@
     .js .steps .step .step-n{background:var(--green); color:#fff; border-color:var(--green); transition:none;}
     .js .map-dot{transform:none !important; opacity:1 !important; transition:none !important;}
     .js .ach-panel{animation:none;}
+    a.profile-photo-link{display:block; position:relative; color:#fff;}
+    .profile-photo-cap{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:14px 18px; font-size:14px; font-weight:700; background:rgba(34,55,47,.88); color:#fff;}
+    a.profile-photo-link:hover .profile-photo-cap{background:var(--green); text-decoration:underline; text-underline-offset:3px;}
     /* ===== DESIGN.md による上書き ここまで ===== */
 </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -756,7 +759,7 @@
 
         <div class="profile-grid">
           <div class="reveal">
-            <div class="profile-photo"><img src="images/profile-photo.jpg" alt="" style="max-width:100%;" /></div>
+            <a class="profile-photo profile-photo-link" href="cardwork.html" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><img src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
           </div>
 
           <div class="profile-copy reveal">
