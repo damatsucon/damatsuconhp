@@ -32,6 +32,33 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/column.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dmtc-biz.com/"},{"@type":"ListItem","position":2,"name":"講演・研修テーマ","item":"https://dmtc-biz.com/training"},{"@type":"ListItem","position":3,"name":"OJT・新入社員研修の講師","item":"https://dmtc-biz.com/naisei"}]}</script>
+  <style>
+    /* 研修内製化支援ページ専用：60分の時間の帯 */
+    .tl{margin-top:24px;}
+    .tl-legend{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; font-size:13px; color:var(--ink-soft); margin-bottom:14px;}
+    .tl-legend span{display:inline-flex; align-items:center; gap:8px;}
+    .tl-legend i{width:14px; height:14px; border-radius:4px; display:inline-block;}
+    .tl-sum{font-family:var(--serif); font-size:15px; color:var(--ink); margin-left:auto;}
+    .tl-sum b{font-size:24px; color:var(--green); margin-left:4px;}
+    .tl-talk{background:var(--green); color:#fff;}
+    .tl-do{background:var(--bg-deep); color:var(--ink);}
+    .tl-band{display:flex; gap:4px;}
+    .tl-band div{height:52px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden;}
+    .tl-scale{display:flex; justify-content:space-between; font-size:11px; color:var(--ink-soft); margin:6px 2px 0;}
+    .tl-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:24px;}
+    .tl-item{border-top:4px solid var(--bg-deep); padding-top:12px;}
+    .tl-item.is-talk{border-top-color:var(--green);}
+    .tl-time{font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.04em; margin-bottom:4px;}
+    .tl-item h3{font-family:var(--serif); font-size:16px; font-weight:700; line-height:1.5; margin-bottom:6px; word-break:auto-phrase; text-wrap:balance;}
+    .tl-item p{font-size:14px; line-height:1.8; color:#3a3733;}
+    @media (max-width: 860px){
+      .tl-sum{margin-left:0; width:100%;}
+      .tl-band div{height:22px; border-radius:5px; font-size:0;}
+      .tl-grid{grid-template-columns:1fr; gap:0; margin-top:16px;}
+      .tl-item{border-top:0; border-left:4px solid var(--bg-deep); padding:6px 0 6px 14px; margin-bottom:14px;}
+      .tl-item.is-talk{border-left-color:var(--green);}
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -135,15 +162,19 @@
             </header>
             <div class="case-block">
               <span class="k"></span>
-              <p>たとえば「ベテランの接客のコツを若手に伝える60分」なら、次のように組みます。説明は全体の3分の1ほどに抑え、残りは受講者が考えて動く時間にします。</p>
+              <p>たとえば「ベテランの接客のコツを若手に伝える60分」なら、次のように組みます。説明は全体の4分の1に抑え、残りの45分は受講者が考えて動く時間にします。</p>
             </div>
-            <div style="height:12px;"></div>
-            <div class="theme-rows">
-              <div class="theme-row"><span class="k">0〜5分</span><p>最近あった「困った接客」を一言ずつ出す。自分のこととして考え始める</p></div>
-              <div class="theme-row"><span class="k">5〜20分</span><p>ベテランが実例を3つ話す。やり方の「型」を知る</p></div>
-              <div class="theme-row"><span class="k">20〜40分</span><p>付箋で「うまくいった理由」を出し、グループで分類する。勘を、誰でも使える言葉にする</p></div>
-              <div class="theme-row"><span class="k">40〜52分</span><p>2人1組で小さなロールプレイ。実際に口に出してみる</p></div>
-              <div class="theme-row"><span class="k">52〜60分</span><p>明日から試すことを1つ書いて共有する。現場の行動につなげる</p></div>
+            <div class="tl" role="group" aria-label="60分の時間配分。説明15分、受講者が動く時間45分">
+              <div class="tl-legend"><span><i class="tl-talk"></i>説明を聞く</span><span><i class="tl-do"></i>受講者が考えて動く</span><span class="tl-sum">60分のうち、受講者が動く時間<b>45分</b></span></div>
+              <div class="tl-band" aria-hidden="true"><div class="tl-do" style="flex:5">5分</div><div class="tl-talk" style="flex:15">15分</div><div class="tl-do" style="flex:20">20分</div><div class="tl-do" style="flex:12">12分</div><div class="tl-do" style="flex:8">8分</div></div>
+              <div class="tl-scale" aria-hidden="true"><span>0分</span><span>30分</span><span>60分</span></div>
+              <div class="tl-grid">
+                <div class="tl-item"><p class="tl-time">0〜5分</p><h3>困った接客を一言ずつ</h3><p>最近あった「困った接客」を出し合い、自分のこととして考え始める</p></div>
+                <div class="tl-item is-talk"><p class="tl-time">5〜20分</p><h3>ベテランが実例を話す</h3><p>実例を3つ聞き、やり方の「型」を知る</p></div>
+                <div class="tl-item"><p class="tl-time">20〜40分</p><h3>付箋で理由を出し、分類する</h3><p>「うまくいった理由」を付箋に書いてグループで分類し、勘を誰でも使える言葉にする</p></div>
+                <div class="tl-item"><p class="tl-time">40〜52分</p><h3>2人1組で試す</h3><p>小さなロールプレイで、実際に口に出してみる</p></div>
+                <div class="tl-item"><p class="tl-time">52〜60分</p><h3>明日やることを書く</h3><p>試すことを1つ書いて共有し、現場の行動につなげる</p></div>
+              </div>
             </div>
             <p class="case-disclaimer">説明のための例です。テーマ、時間、受講者の人数に合わせて組み立てます。</p>
           </article>
