@@ -680,6 +680,22 @@
     .profile-photo-cap{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:14px 18px; font-size:14px; font-weight:700; background:rgba(34,55,47,.88); color:#fff;}
     a.profile-photo-link:hover .profile-photo-cap{background:var(--green); text-decoration:underline; text-underline-offset:3px;}
     /* ===== DESIGN.md による上書き ここまで ===== */
+    /* 実績欄：分野別カードのリンクと研修テーマのカード */
+    .ach-field-more{margin-top:14px; font-size:13px;}
+    .ach-field-more a{color:#fff; text-decoration:underline; text-underline-offset:3px;}
+    .ach-field-more a:hover{color:var(--accent-soft);}
+    .theme-group + .theme-group{margin-top:34px;}
+    .theme-group-title{font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--accent-soft); margin-bottom:14px;}
+    .theme-card-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
+    .theme-card{position:relative; display:block; padding:20px 44px 20px 22px; border:1px solid rgba(255,255,255,.16); border-radius:14px; background:rgba(255,255,255,.04); transition:background .2s ease, border-color .2s ease;}
+    .theme-card:hover{background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.5);}
+    .theme-card-t{display:block; font-family:var(--serif); font-size:17px; font-weight:700; line-height:1.5; color:#fff; word-break:auto-phrase; text-wrap:balance;}
+    .theme-card-d{display:block; margin-top:6px; font-size:13px; line-height:1.75; color:rgba(255,255,255,.74);}
+    .theme-card-arrow{position:absolute; right:18px; top:20px; color:var(--accent-soft);}
+    .theme-card-grid-2{grid-template-columns:repeat(2, minmax(0,1fr));}
+    @media (max-width: 1080px){ .theme-card-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+    @media (max-width: 640px){ .theme-card-grid{grid-template-columns:1fr;} }
+
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -950,8 +966,8 @@
         <div class="ach-tabs" role="tablist" aria-label="実績・活動の内訳">
           <button type="button" class="ach-tab is-active" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true">登壇先</button>
           <button type="button" class="ach-tab" role="tab" id="tab-fields" aria-controls="panel-fields" aria-selected="false">分野別の実績</button>
-          <button type="button" class="ach-tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">活動歴</button>
-          <button type="button" class="ach-tab" role="tab" id="tab-program" aria-controls="panel-program" aria-selected="false">研修プログラム例</button>
+          <button type="button" class="ach-tab" role="tab" id="tab-program" aria-controls="panel-program" aria-selected="false">研修テーマ</button>
+          <button type="button" class="ach-tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">教育・団体活動</button>
         </div>
 
         <div class="ach-panel" role="tabpanel" id="panel-map" aria-labelledby="tab-map">
@@ -965,7 +981,7 @@
         </div>
 
         <div class="ach-panel" role="tabpanel" id="panel-fields" aria-labelledby="tab-fields">
-          <h3 class="ach-panel-title">分野別の主な登壇・研修</h3>
+          <h3 class="ach-panel-title">分野別の実績</h3>
           <div class="ach-field-grid">
             <div class="ach-field">
               <h3>創業支援</h3>
@@ -974,15 +990,15 @@
                 <li>姫路・赤穂・豊岡・徳島の各商工会議所でも<b>創業塾</b>の講師を担当</li>
                 <li>高松・姫路・笠岡では、創業後の事業を軌道に乗せる<b>フォローアップ講座</b>も実施</li>
               </ul>
-              <p style="margin-top:10px;font-size:13px;"><a href="/sougyou" style="text-decoration:underline;">創業塾のカリキュラム例を見る →</a></p>
+              <p class="ach-field-more"><a href="/sougyou">創業塾のカリキュラム例を見る →</a></p>
             </div>
             <div class="ach-field">
               <h3>経営計画・補助金活用</h3>
               <ul>
-                <li>小規模事業者向け<b>「未来への道筋を描く 経営計画策定セミナー」</b>（全3回、座学＋グループワーク）</li>
-                <li>現状分析から課題抽出、KGI・KPI、行動計画、財務への影響までを一貫してつなげる6ステップで指導。生成AIを活用し、持続化補助金や設備投資の補助金申請にも使える計画書に仕上げる</li>
+                <li>小規模事業者向け<b>「未来への道筋を描く 経営計画策定セミナー」</b>（全3回、座学＋グループワーク）の講師を担当</li>
+                <li>現状分析から行動計画・財務までを6ステップでつなげ、生成AIも活用して、補助金の申請にも使える計画書に仕上げる指導</li>
               </ul>
-              <p style="margin-top:10px;font-size:13px;"><a href="/keikaku" style="text-decoration:underline;">セミナーの内容を見る →</a></p>
+              <p class="ach-field-more"><a href="/keikaku">セミナーの内容を見る →</a></p>
             </div>
             <div class="ach-field">
               <h3>ものづくり・販路開拓</h3>
@@ -990,48 +1006,54 @@
                 <li>皮革産業の事業者向け<b>「売れるものづくり」戦略セミナー</b>。事業ドメイン、コアコンピタンスの棚卸し、潜在ニーズの掘り起こしを解説</li>
                 <li><b>倉敷お宝発見マルシェ</b>出店者向けのフォローセミナーと専門家派遣</li>
               </ul>
+              <p class="ach-field-more"><a href="/hanro">販路開拓のセミナーを見る →</a></p>
             </div>
             <div class="ach-field">
               <h3>人材育成・階層別研修</h3>
               <ul>
                 <li>岡山商工会議所で平成20年〜30年にわたり<b>新入社員研修</b>を担当</li>
-                <li>研修会社主催の講座や企業内研修で、管理職・リーダー・若手社員向けの研修を継続して担当</li>
+                <li>研修会社主催の講座や、民間企業（上場企業ほか）の企業内研修で、管理職・リーダー・若手社員向けの研修を継続して担当</li>
+                <li>2026年11月に<b>「巻き込む力とリーダーシップ」</b>セミナー（4時間）に登壇</li>
               </ul>
+              <p class="ach-field-more"><a href="/training">講演・研修テーマの一覧を見る →</a></p>
             </div>
           </div>
-          <div class="ach-tags" aria-label="主な研修テーマ">
-            <a href="/sougyou">創業塾・創業フォロー</a><a href="/keikaku">経営計画策定（生成AI活用）</a><a href="/column-hojokin">補助金申請につながる事業計画</a><a href="/hanro">売れるものづくり・販路開拓</a><a href="/logical-thinking">問題解決・ロジカルシンキング</a><a href="/training#program">巻き込み力・リーダーシップ</a><a href="/followership">フォロワーシップ</a><a href="/time-management">タイムマネジメント</a><a href="/presentation">企画力・資料作成・プレゼンテーション</a><a href="/ojt">OJT・新入社員研修</a>
-          </div>
-          <p class="ach-more"><a href="/training">講演・研修テーマの一覧を見る →</a>　<a href="/hattatsu">経営発達支援計画の事業支援 →</a></p>
-        </div>
-
-        <div class="ach-panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history">
-          <h3 class="ach-panel-title">主な活動歴</h3>
-          <div class="timeline timeline-2col">
-                <div class="timeline-item"><div class="year">教壇</div><div class="text">岡山理科大学 非常勤講師として「プレゼンテーション」「インターンシップ概論」「キャリアデザイン」を担当</div></div>
-                <div class="timeline-item"><div class="year">講師</div><div class="text">中小企業大学校（人吉校「若手リーダー研修」3日間コースほか）、高松国税局「新任上席級研修」、岡山県中小企業団体中央会「青年中央会ビジネススクール」（全6回）で講師を担当</div></div>
-                <div class="timeline-item"><div class="year">支援機関</div><div class="text">中小企業基盤整備機構の事業に参加</div></div>
-                <div class="timeline-item"><div class="year">企業研修</div><div class="text">商工会議所および民間企業（上場企業ほか）における新入社員研修・人材育成研修を担当。2026年11月には「巻き込む力とリーダーシップ」セミナー（4時間）に登壇</div></div>
-                <div class="timeline-item"><div class="year">連携事業</div><div class="text">戦略的大学連携支援プログラム「ビジネスマインド集中講座」担当、岡山県教育庁委託「ハイスクールカンパニー運営事業」に従事</div></div>
-                <div class="timeline-item"><div class="year">理事</div><div class="text">グローバルプレゼンテーション協会 理事として運営に参画</div></div>
-              </div>
         </div>
 
         <div class="ach-panel" role="tabpanel" id="panel-program" aria-labelledby="tab-program">
-          <h3 class="ach-panel-title">研修プログラム例</h3>
-        <div class="program" id="programCard">
-          <div>
-            <h3>巻き込む力とリーダーシップ<small>4時間／講義＋ワーク</small></h3>
-            <a href="#contact" class="btn btn-light">研修のご相談はこちら</a>
+          <h3 class="ach-panel-title">研修テーマ</h3>
+          <div class="theme-group">
+            <h4 class="theme-group-title">商工会議所・商工会など支援機関向け</h4>
+            <div class="theme-card-grid theme-card-grid-2">
+              <a class="theme-card" href="/sougyou"><span class="theme-card-t">創業塾・創業セミナー</span><span class="theme-card-d">受講者が事業計画書を仕上げ、開業へ踏み出す講座の企画と講師</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/keikaku"><span class="theme-card-t">経営計画策定セミナー</span><span class="theme-card-d">補助金の申請にも使える経営計画書を仕上げる全3回のセミナー</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/hattatsu"><span class="theme-card-t">経営発達支援計画の事業支援</span><span class="theme-card-d">経営状況の分析、事業計画の策定と実施の支援をお手伝い</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/hanro"><span class="theme-card-t">売れるものづくり・販路開拓</span><span class="theme-card-d">事業者向けの戦略セミナーと、出店者向けのフォロー</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
-          <div class="timeline">
-                <div class="timeline-item"><div class="year">対象</div><div class="text">役職の有無にかかわらず、周囲を動かして仕事を進めたい社会人</div></div>
-                <div class="timeline-item"><div class="year">ねらい</div><div class="text">リーダーシップを「役職」ではなく「場を動かす働き」として捉え直し、巻き込む側・巻き込まれる側の双方の行動を身につける</div></div>
-                <div class="timeline-item"><div class="year">主な内容</div><div class="text">PM理論 ／ 巻き込む力とは ／ シェアド・リーダーシップ ／ フォロワーシップ ／ 明日から試す行動計画</div></div>
-                <div class="timeline-item"><div class="year">進め方</div><div class="text">講義に加え、ゲーム形式のワークと振り返りを通じて体感的に学ぶ</div></div>
-                <div class="timeline-item"><div class="year">フォロー</div><div class="text">受講後に復習できる、振り返り用のWebページをご用意</div></div>
-              </div>
+          <div class="theme-group">
+            <h4 class="theme-group-title">企業・団体の人材育成研修</h4>
+            <div class="theme-card-grid">
+              <a class="theme-card" href="/training#program"><span class="theme-card-t">巻き込む力とリーダーシップ</span><span class="theme-card-d">役職に関係なく周囲を動かす力を、講義とゲーム形式のワークで（4時間）</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/followership"><span class="theme-card-t">フォロワーシップ</span><span class="theme-card-d">上司を支え、チームの成果を高める部下の側の力</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/logical-thinking"><span class="theme-card-t">問題解決・ロジカルシンキング</span><span class="theme-card-d">入門から中堅社員向けの応用、アクションラーニングまで</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/presentation"><span class="theme-card-t">企画力・資料作成・プレゼンテーション</span><span class="theme-card-d">提案資料のつくり方と、相手に行動を促す伝え方</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/ojt"><span class="theme-card-t">OJT・新入社員研修</span><span class="theme-card-d">新入社員研修と、上司・先輩向けの「仕事を任せられる部下の育て方」</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+              <a class="theme-card" href="/time-management"><span class="theme-card-t">タイムマネジメント</span><span class="theme-card-d">個人の時間の使い方と、チームでの仕事の分担の見直し</span><span class="theme-card-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <p class="ach-more"><a href="/training">講演・研修テーマの一覧を見る →</a>　<a href="#contact">研修のご相談はこちら →</a></p>
         </div>
+
+        <div class="ach-panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history">
+          <h3 class="ach-panel-title">教育・団体活動</h3>
+          <div class="timeline timeline-2col">
+            <div class="timeline-item"><div class="year">教壇</div><div class="text">岡山理科大学 非常勤講師として「プレゼンテーション」「インターンシップ概論」「キャリアデザイン」を担当</div></div>
+            <div class="timeline-item"><div class="year">講師</div><div class="text">中小企業大学校（人吉校・直方校）、高松国税局「新任上席級研修」、岡山県中小企業団体中央会「青年中央会ビジネススクール」（全6回）で講師を担当</div></div>
+            <div class="timeline-item"><div class="year">支援機関</div><div class="text">中小企業基盤整備機構の事業に参加</div></div>
+            <div class="timeline-item"><div class="year">連携事業</div><div class="text">戦略的大学連携支援プログラム「ビジネスマインド集中講座」担当、岡山県教育庁委託「ハイスクールカンパニー運営事業」に従事</div></div>
+            <div class="timeline-item"><div class="year">理事</div><div class="text">グローバルプレゼンテーション協会 理事として運営に参画</div></div>
+          </div>
         </div>
       </div>
     </section>
