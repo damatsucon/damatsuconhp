@@ -70,6 +70,7 @@
       overflow-x:hidden;
     }
     img{max-width:100%;display:block;}
+    :where(img){height:auto;}
     a{color:inherit;text-decoration:none;}
     ul{list-style:none;}
     .wrap{width:min(var(--wrap), calc(100% - 48px)); margin:0 auto;}
@@ -682,7 +683,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#home" aria-label="ダーマツコンサルティング ホーム">
-        <img class="brand-mark" src="images/damatsu-logo.png" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
+        <img width="1024" height="1024" class="brand-mark" src="images/damatsu-logo.png" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
         <span class="brand-text">
           <span class="ja">Da-matsu Consulting</span>
         </span>
@@ -694,11 +695,11 @@
         <a href="#profile">プロフィール</a>
         <a href="#philosophy">仕事観</a>
         <a href="#services">支援内容</a>
-        <a href="cases.html">支援事例</a>
+        <a href="/cases">支援事例</a>
         <a href="#achievements">実績</a>
-        <a href="shienkikan.html">支援機関の皆様へ</a>
+        <a href="/shienkikan">支援機関の皆様へ</a>
         <a href="#publications">著書・論文</a>
-        <a href="column.html" target="_blank" rel="noopener">コラム</a>
+        <a href="/column" target="_blank" rel="noopener">コラム</a>
         <a href="#contact" class="cta">ご相談はこちら</a>
       </nav>
     </div>
@@ -719,7 +720,7 @@
               <span class="entry-d">戦略・販路開拓・人材育成・補助金活用</span>
               <span class="entry-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="shienkikan.html" class="entry">
+            <a href="/shienkikan" class="entry">
               <span class="entry-k">支援機関・企業のご担当者へ</span>
               <span class="entry-t">講演・研修を依頼したい</span>
               <span class="entry-d">創業塾・経営計画セミナー・経営発達支援計画</span>
@@ -759,7 +760,7 @@
 
         <div class="profile-grid">
           <div class="reveal">
-            <a class="profile-photo profile-photo-link" href="cardwork.html" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><img src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
+            <a class="profile-photo profile-photo-link" href="/cardwork" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><img loading="lazy" decoding="async" width="1024" height="576" src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
           </div>
 
           <div class="profile-copy reveal">
@@ -835,7 +836,7 @@
           <p>戦略の設計、売れる仕組みづくり、動ける人材の育成、そして講師業を支えるコンテンツづくりまで。単発のご相談でも、中長期の伴走でも、ご状況に応じて支援内容を設計します。</p>
         </div>
 
-        <div class="services-banner reveal"><img src="images/services-hero.jpg" alt="登壇するダーマツコンサルティング代表 松田周司" /></div>
+        <div class="services-banner reveal"><img loading="lazy" decoding="async" width="1024" height="472" src="images/services-hero.jpg" alt="登壇するダーマツコンサルティング代表 松田周司" /></div>
 
         <div class="service-grid">
           <article class="service-card reveal">
@@ -923,12 +924,12 @@
           <p>業種も課題もさまざまな中小企業と、これまでご一緒してきた事例の一部をご紹介します。</p>
         </div>
         <div class="cases-teaser reveal">
-          <a href="cases.html#case1"><span class="ind">飲食店</span><span class="ttl">資金繰り悪化からの経営改善計画づくり</span></a>
-          <a href="cases.html#case2"><span class="ind">果物ギフトの卸売業</span><span class="ttl">販売チャネルと組織の立て直し</span></a>
-          <a href="cases.html#case3"><span class="ind">老舗の薬店</span><span class="ttl">経営診断と戦略的な提言</span></a>
-          <a href="cases.html#case4"><span class="ind">遊技場</span><span class="ttl">事業の拡大期を支える継続的な伴走</span></a>
+          <a href="/cases#case1"><span class="ind">飲食店</span><span class="ttl">資金繰り悪化からの経営改善計画づくり</span></a>
+          <a href="/cases#case2"><span class="ind">果物ギフトの卸売業</span><span class="ttl">販売チャネルと組織の立て直し</span></a>
+          <a href="/cases#case3"><span class="ind">老舗の薬店</span><span class="ttl">経営診断と戦略的な提言</span></a>
+          <a href="/cases#case4"><span class="ind">遊技場</span><span class="ttl">事業の拡大期を支える継続的な伴走</span></a>
         </div>
-        <div class="cases-more reveal"><a href="cases.html">支援事例をくわしく見る →</a></div>
+        <div class="cases-more reveal"><a href="/cases">支援事例をくわしく見る →</a></div>
       </div>
     </section>
 
@@ -969,7 +970,7 @@
                 <li>姫路・赤穂・豊岡・徳島の各商工会議所でも<b>創業塾</b>の講師を担当</li>
                 <li>高松・姫路・笠岡では、創業後の事業を軌道に乗せる<b>フォローアップ講座</b>も実施</li>
               </ul>
-              <p style="margin-top:10px;font-size:13px;"><a href="sougyou.html" style="text-decoration:underline;">創業塾のカリキュラム例を見る →</a></p>
+              <p style="margin-top:10px;font-size:13px;"><a href="/sougyou" style="text-decoration:underline;">創業塾のカリキュラム例を見る →</a></p>
             </div>
             <div class="ach-field">
               <h3>経営計画・補助金活用</h3>
@@ -977,7 +978,7 @@
                 <li>小規模事業者向け<b>「未来への道筋を描く 経営計画策定セミナー」</b>（全3回、座学＋グループワーク）</li>
                 <li>現状分析から課題抽出、KGI・KPI、行動計画、財務への影響までを一貫してつなげる6ステップで指導。生成AIを活用し、持続化補助金や設備投資の補助金申請にも使える計画書に仕上げる</li>
               </ul>
-              <p style="margin-top:10px;font-size:13px;"><a href="keikaku.html" style="text-decoration:underline;">セミナーの内容を見る →</a></p>
+              <p style="margin-top:10px;font-size:13px;"><a href="/keikaku" style="text-decoration:underline;">セミナーの内容を見る →</a></p>
             </div>
             <div class="ach-field">
               <h3>ものづくり・販路開拓</h3>
@@ -995,9 +996,9 @@
             </div>
           </div>
           <div class="ach-tags" aria-label="主な研修テーマ">
-            <a href="sougyou.html">創業塾・創業フォロー</a><a href="keikaku.html">経営計画策定（生成AI活用）</a><a href="column-hojokin.html">補助金申請につながる事業計画</a><a href="hanro.html">売れるものづくり・販路開拓</a><a href="logical-thinking.html">問題解決・ロジカルシンキング</a><a href="training.html#program">巻き込み力・リーダーシップ</a><a href="followership.html">フォロワーシップ</a><a href="time-management.html">タイムマネジメント</a><a href="presentation.html">企画力・資料作成・プレゼンテーション</a><a href="ojt.html">OJT・新入社員研修</a>
+            <a href="/sougyou">創業塾・創業フォロー</a><a href="/keikaku">経営計画策定（生成AI活用）</a><a href="/column-hojokin">補助金申請につながる事業計画</a><a href="/hanro">売れるものづくり・販路開拓</a><a href="/logical-thinking">問題解決・ロジカルシンキング</a><a href="/training#program">巻き込み力・リーダーシップ</a><a href="/followership">フォロワーシップ</a><a href="/time-management">タイムマネジメント</a><a href="/presentation">企画力・資料作成・プレゼンテーション</a><a href="/ojt">OJT・新入社員研修</a>
           </div>
-          <p class="ach-more"><a href="training.html">講演・研修テーマの一覧を見る →</a>　<a href="hattatsu.html">経営発達支援計画の事業支援 →</a></p>
+          <p class="ach-more"><a href="/training">講演・研修テーマの一覧を見る →</a>　<a href="/hattatsu">経営発達支援計画の事業支援 →</a></p>
         </div>
 
         <div class="ach-panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history">
@@ -1043,18 +1044,18 @@
         <div class="publication-list publication-list-wide reveal">
           <div class="publication-item publication-item-journal"><b>特別寄稿「経営計画の策定と活用 ～行ったり来たりしながら描く地図～」</b> 龍野商工会議所 会報「龍野」2026年11月号（前編）・12月号（後編）に掲載。<br>「なんとなく今年も乗り切れた」は、経営ではなく漂流かもしれません。経営計画は未来を当てる予言書ではなく、現在地と目的地を示す地図です。前編では計画づくりの6つのステップとKGI・KPIへの落とし込みを、後編では月次レビューで計画を育て、現場の気づきを戦略に変えていく方法をお伝えしています。<br><a href="pdf/tatsuno-cci-202611-keiei-keikaku-1.pdf" target="_blank" rel="noopener">前編を読む（PDF）</a>　／　後編は12月号の発行後に掲載します。</div>
           <div class="publication-item publication-item-book">
-            <a href="https://amzn.asia/d/0bgvLU1Y" target="_blank" class="publication-cover"><img src="images/casebook-chiiki-kigyo.jpg" alt="ケースブック地域企業の経営戦略" /></a>
+            <a href="https://amzn.asia/d/0bgvLU1Y" target="_blank" class="publication-cover"><img loading="lazy" decoding="async" width="353" height="500" src="images/casebook-chiiki-kigyo.jpg" alt="ケースブック地域企業の経営戦略" /></a>
             <div class="publication-text"><a href="https://amzn.asia/d/0bgvLU1Y" target="_blank"><b>『ケースブック地域企業の経営戦略』</b></a>（大学教育出版, 2010年）に、中小製造業の事業システムを扱ったケース教材2編（単著）と、海外子会社経営に関するケース教材1編（共著）を寄稿。</div>
           </div>
           <div class="publication-item publication-item-book">
-            <a href="https://amzn.asia/d/08qKgso9" target="_blank" class="publication-cover"><img src="images/da-matsu-everywhere.jpg" alt="Da-matsu EVERYWHERE" /></a>
+            <a href="https://amzn.asia/d/08qKgso9" target="_blank" class="publication-cover"><img loading="lazy" decoding="async" width="500" height="375" src="images/da-matsu-everywhere.jpg" alt="Da-matsu EVERYWHERE" /></a>
             <div class="publication-text"><a href="https://amzn.asia/d/08qKgso9" target="_blank"><b>『Da-matsu EVERYWHERE』</b></a> 普段の経営コンサルタントとしての顔とは少し違う、くだけた語り口で、日々インプットしたことを整理しています。取り上げた内容は、大学生向けのマーケティングの講義でも題材にしています。</div>
           </div>
           <div class="publication-item publication-item-journal"><b>「広告産業の発展と広告代理店」</b> 関西学院大学国際学部研究会『国際学研究』創刊号（2012年、共著）に掲載。</div>
         </div>
 
         <div class="reveal" style="text-align:center; margin-top:34px;">
-          <a href="column.html" target="_blank" rel="noopener" class="btn btn-secondary">コラムを読む</a>
+          <a href="/column" target="_blank" rel="noopener" class="btn btn-secondary">コラムを読む</a>
         </div>
       </div>
     </section>
@@ -1068,7 +1069,7 @@
           <p>新聞記事を手がかりに、経営学や時事の背景を読み解くコラムを note で発信しています。</p>
         </div>
         <div class="note-grid" id="noteGrid"></div>
-        <div class="note-more"><a href="column.html" class="btn btn-secondary">コラムをもっと読む</a></div>
+        <div class="note-more"><a href="/column" class="btn btn-secondary">コラムをもっと読む</a></div>
       </div>
     </section>
 
@@ -1100,7 +1101,7 @@
               <div class="contact-actions">
                 <a href="https://forms.gle/jADJt8vbZG35JJWFA" target="_blank" class="btn btn-light">お問い合わせ（Googleフォーム）</a>
                 <a href="https://note.com/damatsucon" target="_blank" rel="noopener" class="btn btn-ghost">noteを見る</a>
-                <a href="https://lin.ee/iVjM74Q" target="_blank" rel="noopener" class="btn btn-ghost btn-line"><img src="images/line-official-account.png" alt="LINE公式アカウント" /></a>
+                <a href="https://lin.ee/iVjM74Q" target="_blank" rel="noopener" class="btn btn-ghost btn-line"><img loading="lazy" decoding="async" width="300" height="101" src="images/line-official-account.png" alt="LINE公式アカウント" /></a>
               </div>
               <div class="cta-note"><br /></div>
             </div>
