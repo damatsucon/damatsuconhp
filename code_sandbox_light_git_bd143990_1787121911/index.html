@@ -743,6 +743,10 @@
       .feature-band{grid-template-columns:1fr; gap:28px;}
       .fb-bar div{height:30px; font-size:0;}
     }
+    .profile-photo-portrait{aspect-ratio:3 / 4 !important; max-width:440px;}
+    .profile-photo-portrait img{object-position:center top;}
+    .approach-note{margin-top:28px; font-size:15px; line-height:1.9; color:var(--ink-soft);}
+    .approach-note a{margin-left:8px; font-weight:700; color:var(--green); border-bottom:1px solid currentColor; padding-bottom:1px;}
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -862,7 +866,7 @@
 
         <div class="profile-grid">
           <div class="reveal">
-            <a class="profile-photo profile-photo-link" href="/cardwork" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><picture><source type="image/webp" srcset="images/profile-photo-640.webp 640w, images/profile-photo-1024.webp 1024w" sizes="(max-width: 1080px) 100vw, 640px"><img loading="lazy" decoding="async" width="1024" height="576" src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /></picture><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
+            <a class="profile-photo profile-photo-link profile-photo-portrait" href="/profile" aria-label="松田周司の詳しいプロフィールへ"><picture><source type="image/webp" srcset="images/portrait-600.webp 600w, images/portrait-900.webp 900w" sizes="(max-width: 1080px) 80vw, 440px"><img loading="lazy" decoding="async" width="900" height="1200" src="images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture><span class="profile-photo-cap">詳しいプロフィールを見る →</span></a>
           </div>
 
           <div class="profile-copy reveal">
@@ -1014,6 +1018,7 @@
             <p>現場で無理なく動かせる施策へと変換し、実行と改善を支援します。研修や会議の場づくりまで含めて対応可能です。</p>
           </div>
         </div>
+        <p class="approach-note">現場の打ち合わせでは、付箋を使った「カードワーク（KJ法）」で、社員の皆さんの考えを引き出して整理します。<a href="/cardwork">カードワークとは →</a></p>
       </div>
     </section>
 
