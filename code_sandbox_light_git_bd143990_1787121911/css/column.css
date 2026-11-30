@@ -597,3 +597,13 @@
     .article-body > ul{list-style:disc; padding-left:1.5em; margin:1.2em 0;}
     .article-body > ul li{margin:.4em 0; padding-left:.2em;}
     .article-body > ul li::marker{color:var(--accent);}
+
+    /* 記事の公開日・著者 */
+    .article-meta{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:20px; font-size:13px; color:var(--ink-soft); letter-spacing:.04em;}
+    .article-author{margin:64px 0 0; padding:26px 28px; border-radius:14px; background:var(--panel); border:1px solid rgba(31,29,26,.10);}
+    .article-author .k{font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--accent); margin-bottom:10px;}
+    .article-author .name{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5;}
+    .article-author .name span{display:inline-block; margin-left:12px; font-family:inherit; font-size:12.5px; font-weight:400; color:var(--ink-soft);}
+    .article-author .bio{font-size:14.5px; line-height:1.9; color:#3a3733; margin-top:8px;}
+    .article-author .more{display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--green);}
+    .column-card .date{font-size:12px; color:var(--ink-soft); letter-spacing:.04em; margin-bottom:8px;}
