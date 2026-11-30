@@ -34,7 +34,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
   <style>
     :root{
       --bg:#f7f2ea;
@@ -732,7 +734,7 @@
         </div>
 
         <figure class="hero-figure">
-          <img src="images/hero-photo.jpg" alt="松田周司" width="1024" height="576" />
+          <picture><source type="image/webp" srcset="images/hero-photo-640.webp 640w, images/hero-photo-1024.webp 1024w" sizes="(max-width: 1080px) 120vw, 760px"><img src="images/hero-photo.jpg" alt="松田周司" width="1024" height="576" fetchpriority="high" decoding="async" /></picture>
           <figcaption><strong>松田 周司</strong><span>ダーマツコンサルティング代表</span></figcaption>
         </figure>
       </div>
@@ -762,7 +764,7 @@
 
         <div class="profile-grid">
           <div class="reveal">
-            <a class="profile-photo profile-photo-link" href="/cardwork" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><img loading="lazy" decoding="async" width="1024" height="576" src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
+            <a class="profile-photo profile-photo-link" href="/cardwork" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><picture><source type="image/webp" srcset="images/profile-photo-640.webp 640w, images/profile-photo-1024.webp 1024w" sizes="(max-width: 1080px) 100vw, 640px"><img loading="lazy" decoding="async" width="1024" height="576" src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /></picture><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
           </div>
 
           <div class="profile-copy reveal">
@@ -838,7 +840,7 @@
           <p>戦略の設計、売れる仕組みづくり、動ける人材の育成、そして講師業を支えるコンテンツづくりまで。単発のご相談でも、中長期の伴走でも、ご状況に応じて支援内容を設計します。</p>
         </div>
 
-        <div class="services-banner reveal"><img loading="lazy" decoding="async" width="1024" height="472" src="images/services-hero.jpg" alt="登壇するダーマツコンサルティング代表 松田周司" /></div>
+        <div class="services-banner reveal"><picture><source type="image/webp" srcset="images/services-hero-640.webp 640w, images/services-hero-1024.webp 1024w" sizes="(max-width: 1180px) 100vw, 1180px"><img loading="lazy" decoding="async" width="1024" height="472" src="images/services-hero.jpg" alt="登壇するダーマツコンサルティング代表 松田周司" /></picture></div>
 
         <div class="service-grid">
           <article class="service-card reveal">
