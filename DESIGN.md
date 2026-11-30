@@ -9,6 +9,7 @@ brand:
 colors:
   background: "#f7f2ea"      # 生成り（ページ地）
   background_deep: "#ebe2d3"
+  section_white: "#ffffff"   # 白い欄の地（トップページで生成りの欄と交互に使う）
   panel: "#fffaf3"           # カード・枠の地
   text_primary: "#1f1d1a"
   text_secondary: "#5f5a52"
@@ -50,6 +51,7 @@ shadow: "none"
 
 ## 色と効果
 - 色は上の colors の範囲だけを使う。新しい色を足さない。
+- 背景の使い分け（トップページ）：最初の画面・仕事観・ご一緒する進め方・お問い合わせは生成り（background）、その間の欄（冒頭の一文・プロフィール・支援内容・支援事例・著書・論文）は白（section_white）。実績・活動は深緑のまま。
 - 影（box-shadow）は使わない。例外は、スマホのメニューが横から出るときの影だけ。
 - すりガラス効果（backdrop-filter）は使わない。
 - 紫〜青のグラデーション、虹色、ネオン調は使わない。
