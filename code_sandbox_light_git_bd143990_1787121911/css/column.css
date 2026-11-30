@@ -564,3 +564,10 @@
     a.theme-chip{display:inline-flex; align-items:center; min-height:44px; text-decoration:none; transition:background .2s ease;}
     a.theme-chip:hover{background:var(--green-soft); color:#fff; text-decoration:underline; text-underline-offset:3px;}
     /* ===== DESIGN.md による上書き ここまで ===== */
+    /* 背景：下層ページに白を取り入れる（DESIGN.md「背景の使い分け」）
+       ・一覧や紹介ページは、生成りの地に白いカード
+       ・コラム記事は、本文の欄を白に（図は生成りで浮かせる） */
+    .case, .case-index a, .column-card, .note-card, .column-article, .mini-stat{background:#ffffff;}
+    .article-area{background:#ffffff; border-top:1px solid var(--line);}
+    .article-area .fig{background:var(--bg);}
+
