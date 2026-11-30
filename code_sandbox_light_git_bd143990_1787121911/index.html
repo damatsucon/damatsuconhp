@@ -719,6 +719,30 @@
       .news-list a span[aria-hidden]{display:none;}
     }
     .new-badge{display:inline-block; margin-left:10px; padding:2px 10px; border-radius:999px; background:var(--accent-soft, #d7ba92); color:var(--green); font-family:var(--sans); font-size:12px; font-weight:700; vertical-align:middle; letter-spacing:.06em;}
+    /* 月替わりの帯（最初の画面の直下）。中身は <section id="feature"> を差し替える。data-until の日付を過ぎると自動で非表示 */
+    #feature{background:var(--green); color:#fff; padding:64px 0;}
+    .feature-band{display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center;}
+    .feature-band .eyebrow-f{font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--accent-soft);}
+    .feature-band h2{font-family:var(--serif); font-size:clamp(28px,3.6vw,44px); line-height:1.35; font-weight:700; margin:12px 0 18px; word-break:auto-phrase; text-wrap:balance;}
+    .feature-band h2 small{display:block; font-size:.5em; color:var(--accent-soft); margin-top:10px; letter-spacing:.04em;}
+    .feature-band p{color:rgba(255,255,255,.82); font-size:16px; line-height:1.85; max-width:520px;}
+    .feature-band .btn{margin-top:26px;}
+    .fb-vis{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:26px 26px 22px;}
+    .fb-vis-t{font-size:13px; font-weight:700; color:var(--accent-soft); margin-bottom:14px;}
+    .fb-bar{display:flex; gap:4px;}
+    .fb-bar div{height:46px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden;}
+    .fb-talk{background:var(--accent-soft); color:var(--green);}
+    .fb-do{background:rgba(255,255,255,.88); color:var(--green);}
+    .fb-scale{display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.6); margin-top:6px;}
+    .fb-legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:16px; font-size:13px; color:rgba(255,255,255,.82);}
+    .fb-legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px;}
+    .fb-sum{margin-top:14px; font-family:var(--serif); font-size:17px;}
+    .fb-sum b{font-size:28px; color:#fff; margin:0 2px;}
+    @media (max-width: 860px){
+      #feature{padding:48px 0;}
+      .feature-band{grid-template-columns:1fr; gap:28px;}
+      .fb-bar div{height:30px; font-size:0;}
+    }
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -779,6 +803,25 @@
       </div>
 
     </section>
+
+    <section id="feature" data-until="2027-01-18" aria-labelledby="feature-h">
+      <div class="wrap feature-band">
+        <div>
+          <span class="eyebrow-f">ご案内　研修内製化支援</span>
+          <h2 id="feature-h">社内の知恵を、<br>自分たちで教えられる会社に。<small>研修内製化支援</small></h2>
+          <p>ベテランのやり方を、社内研修・勉強会として教えられる形に。研修のゴールから構成・ワーク・教材・社内講師の台本までを一緒に設計し、次の回から貴社だけで実施できる状態をつくります。</p>
+          <a class="btn btn-light" href="/naisei">研修内製化支援を詳しく見る</a>
+        </div>
+        <div class="fb-vis" aria-label="60分の社内勉強会の設計例。説明15分、受講者が動く時間45分">
+          <div class="fb-vis-t">設計例：60分の社内勉強会</div>
+          <div class="fb-bar" aria-hidden="true"><div class="fb-do" style="flex:5">5分</div><div class="fb-talk" style="flex:15">説明 15分</div><div class="fb-do" style="flex:20">付箋で整理 20分</div><div class="fb-do" style="flex:12">試す 12分</div><div class="fb-do" style="flex:8">8分</div></div>
+          <div class="fb-scale" aria-hidden="true"><span>0分</span><span>30分</span><span>60分</span></div>
+          <div class="fb-legend"><span><i class="fb-talk"></i>説明を聞く</span><span><i class="fb-do"></i>受講者が考えて動く</span></div>
+          <p class="fb-sum">受講者が動く時間<b>45</b>分</p>
+        </div>
+      </div>
+    </section>
+    <script>(function(){var f=document.getElementById('feature');if(!f)return;var u=f.getAttribute('data-until');if(u&&new Date()>=new Date(u+'T00:00:00+09:00'))f.hidden=true;})();</script>
 
     <section class="section section-tight">
       <div class="wrap">
