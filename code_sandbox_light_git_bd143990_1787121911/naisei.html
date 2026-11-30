@@ -58,6 +58,25 @@
       .tl-item{border-top:0; border-left:4px solid var(--bg-deep); padding:6px 0 6px 14px; margin-bottom:14px;}
       .tl-item.is-talk{border-left-color:var(--green);}
     }
+    /* 研修内製化支援ページ専用：5つのステップの流れ図 */
+    .nzf{margin-top:8px;}
+    .nzf-steps{display:grid; grid-template-columns:repeat(5,1fr); gap:28px; position:relative; list-style:none; padding:0; margin:0;}
+    .nzf-step{position:relative; background:var(--bg); border-radius:14px; padding:18px 16px 20px;}
+    .nzf-step + .nzf-step::before{content:""; position:absolute; left:-22px; top:34px; width:16px; height:16px; border-top:2px solid var(--accent); border-right:2px solid var(--accent); transform:rotate(45deg);}
+    .nzf-step.is-last{background:var(--green); color:#fff;}
+    .nzf-n{display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--white); border:1px solid var(--line-strong); font-family:var(--serif); font-weight:700; font-size:15px; color:var(--green); margin-bottom:12px;}
+    .nzf-step.is-last .nzf-n{border-color:transparent;}
+    .nzf-step h3{font-family:var(--serif); font-size:17px; font-weight:700; line-height:1.5; margin-bottom:8px; word-break:auto-phrase; text-wrap:balance;}
+    .nzf-step p{font-size:13.5px; line-height:1.8; color:#3a3733;}
+    .nzf-step.is-last p{color:rgba(255,255,255,.82);}
+    .nzf-loop{display:block; width:100%; height:64px; margin-top:6px; overflow:visible;}
+    .nzf-loop path{fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:6 6;}
+    .nzf-loop text{font-family:var(--sans); font-size:13px; font-weight:700; fill:var(--accent);}
+    @media (max-width: 860px){
+      .nzf-steps{grid-template-columns:1fr; gap:26px;}
+      .nzf-step + .nzf-step::before{left:50%; top:-20px; margin-left:-7px; transform:rotate(135deg); width:12px; height:12px;}
+      .nzf-loop{display:none;}
+    }
   </style>
 </head>
 <body>
@@ -146,12 +165,19 @@
               <span class="case-n">03</span>
               <h2 class="theme-h">進め方の5つのステップ</h2>
             </header>
-            <div class="theme-rows">
-              <div class="theme-row"><span class="k">1　ゴールを決める</span><p>受講者の今の状態と、研修のあとに現場でできるようになっていてほしいことを、経営者・担当者に伺います。</p></div>
-              <div class="theme-row"><span class="k">2　学ぶ理由を言葉にする</span><p>「なぜ、今これを学ぶのか」を、受講者が自分のこととして受け取れるよう、自社の事情に合わせて組み立てます。</p></div>
-              <div class="theme-row"><span class="k">3　中身と手順を整理する</span><p>ベテランに話を伺い、知っておくことと、やってみることを順番に並べます。専門用語の言い換えや、自社の事例づくりもここで行います。</p></div>
-              <div class="theme-row"><span class="k">4　流れを設計し、教材をつくる</span><p>60分の勉強会から一日研修まで、話す時間、付箋を使ったカードワーク（KJ法）などのグループワーク、振り返りを配置します。あわせて、教材、ワークシート、講師役の台本をつくります。</p></div>
-              <div class="theme-row"><span class="k">5　実施して、振り返り、次回に生かす</span><p>社内講師のリハーサルや初回の実施に立ち会います。実施後は、受講者の反応や現場での変化を確かめ、うまくいかなかったところを直します。毎回少しずつ良くなる仕組みまでを貴社に残します。</p></div>
+            <div class="nzf">
+              <ol class="nzf-steps">
+                <li class="nzf-step"><span class="nzf-n">1</span><h3>ゴールを決める</h3><p>受講者の今の状態と、研修のあとに現場でできるようになっていてほしいことを、経営者・担当者に伺います。</p></li>
+                <li class="nzf-step"><span class="nzf-n">2</span><h3>学ぶ理由を言葉にする</h3><p>「なぜ、今これを学ぶのか」を、受講者が自分のこととして受け取れるよう、自社の事情に合わせて組み立てます。</p></li>
+                <li class="nzf-step"><span class="nzf-n">3</span><h3>中身と手順を整理する</h3><p>ベテランに話を伺い、知っておくことと、やってみることを順番に並べます。専門用語の言い換えや、自社の事例づくりも行います。</p></li>
+                <li class="nzf-step"><span class="nzf-n">4</span><h3>流れを設計し、教材をつくる</h3><p>話す時間、付箋を使ったカードワーク（KJ法）などのワーク、振り返りを配置し、教材・ワークシート・講師役の台本をつくります。</p></li>
+                <li class="nzf-step is-last"><span class="nzf-n">5</span><h3>実施して、振り返る</h3><p>社内講師のリハーサルや初回に立ち会い、受講者の反応や現場での変化を確かめて、うまくいかなかったところを直します。</p></li>
+              </ol>
+              <svg class="nzf-loop" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M900 4 V40 H100 V8" vector-effect="non-scaling-stroke"/>
+                <path d="M92 16 L100 4 L108 16" style="stroke-dasharray:none" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <p class="nzf-cap" style="text-align:center; font-size:13.5px; font-weight:700; color:var(--accent); margin-top:14px;">↻ 振り返りを次の回の設計に戻し、研修を毎回少しずつ良くしていきます</p>
             </div>
           </article>
 
