@@ -210,8 +210,8 @@
 
             <div class="sim-group">
               <p class="sim-gk">最低賃金</p>
-              <div class="sim-row" data-key="mwr"><label for="mwr">地域別最低賃金</label><input type="range" id="mwrr" min="800" max="1500" step="1" value="1000" aria-label="地域別最低賃金"><span class="sim-num"><input type="number" id="mwr" min="0" step="1" value="1000"><i>円</i></span></div>
-              <div class="sim-row" data-key="mwi"><label for="mwi">事業場内最低賃金</label><input type="range" id="mwir" min="800" max="1600" step="1" value="1020" aria-label="事業場内最低賃金"><span class="sim-num"><input type="number" id="mwi" min="0" step="1" value="1020"><i>円</i></span></div>
+              <div class="sim-row" data-key="mwr"><label for="mwr">地域別最低賃金</label><input type="range" id="mwrr" min="900" max="1700" step="1" value="1280" aria-label="地域別最低賃金"><span class="sim-num"><input type="number" id="mwr" min="0" step="1" value="1280"><i>円</i></span></div>
+              <div class="sim-row" data-key="mwi"><label for="mwi">事業場内最低賃金</label><input type="range" id="mwir" min="900" max="1800" step="1" value="1300" aria-label="事業場内最低賃金"><span class="sim-num"><input type="number" id="mwi" min="0" step="1" value="1300"><i>円</i></span></div>
             </div>
 
             <button type="button" class="sim-reset" id="simReset">コラムの例に戻す</button>
@@ -339,7 +339,7 @@
   </script>
   <script>
   (() => {
-    const DEF = {years:5, va0:5000, lab0:3000, pay0:400, head0:8, payg:3.5, head1:8, lv1:500, lv2:300, lv3:200, mwr:1000, mwi:1020};
+    const DEF = {years:5, va0:5000, lab0:3000, pay0:400, head0:8, payg:3.5, head1:8, lv1:500, lv2:300, lv3:200, mwr:1280, mwi:1300};
     const KEYS = ['va0','lab0','pay0','head0','payg','head1','lv1','lv2','lv3','mwr','mwi'];
     const $ = (id) => document.getElementById(id);
     const yen = (v) => Math.round(v).toLocaleString('ja-JP');
