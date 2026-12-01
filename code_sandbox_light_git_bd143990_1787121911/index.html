@@ -335,6 +335,10 @@
     .cta-person-name{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.3;}
     .cta-person-name small{font-family:inherit; font-size:12px; font-weight:400; color:rgba(255,255,255,.65); margin-left:10px;}
     .cta-person-msg{font-size:14px; line-height:1.7; color:rgba(255,255,255,.85);}
+    .cta-person img{transition:opacity .2s ease, transform .2s ease;}
+    .cta-person-name .cta-person-more{font-family:var(--sans, inherit); font-size:12px; font-weight:400; color:rgba(255,255,255,.55); margin-left:10px; transition:color .2s ease;}
+    .cta-person:hover img, .cta-person:focus-visible img{opacity:.88; transform:translateY(-2px);}
+    .cta-person:hover .cta-person-more, .cta-person:focus-visible .cta-person-more{color:#fff; text-decoration:underline; text-underline-offset:3px;}
     .cta-copy .contact-actions{margin-top:28px;}
     .cta-copy .cta-person + h2{margin-top:40px;}
     .btn-line-green{background:#06c755; color:#fff; border-color:#06c755;}
@@ -1187,10 +1191,10 @@
         <div class="cta-panel reveal">
           <div class="cta-grid">
             <div class="cta-copy">
-              <a class="cta-person" href="/profile">
+              <a class="cta-person" href="/profile" aria-label="松田周司のプロフィールを見る">
                 <picture><source type="image/webp" srcset="images/portrait-600.webp"><img loading="lazy" decoding="async" width="600" height="800" src="images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture>
                 <span class="cta-person-text">
-                  <span class="cta-person-name">松田 周司<small>中小企業診断士</small></span>
+                  <span class="cta-person-name">松田 周司<small>中小企業診断士</small><span class="cta-person-more">プロフィール →</span></span>
                   <span class="cta-person-msg">お話は私が直接伺います。<br>初回のご相談は無料です（おおむね2時間）。</span>
                 </span>
               </a>
