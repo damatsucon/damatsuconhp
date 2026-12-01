@@ -30,8 +30,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/column.css?v=20261201b" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dmtc-biz.com/"},{"@type":"ListItem","position":2,"name":"講演・研修テーマ","item":"https://dmtc-biz.com/training"},{"@type":"ListItem","position":3,"name":"OJT・新入社員研修の講師","item":"https://dmtc-biz.com/naisei"}]}</script>
+  <link rel="stylesheet" href="css/column.css?v=20261201n" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dmtc-biz.com/"},{"@type":"ListItem","position":2,"name":"研修のご担当者へ","item":"https://dmtc-biz.com/naisei"}]}</script>
   <link rel="stylesheet" href="css/ed.css?v=3" />
 </head>
 <body class="ed-page">
@@ -46,16 +46,14 @@
       <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
         <span></span>
       </button>
-      <nav class="nav" id="siteNav">
-        <a href="/profile">プロフィール</a>
-        <a href="/#philosophy">仕事観</a>
-        <a href="/#services">支援内容</a>
-        <a href="/cases">支援事例</a>
-        <a href="/#achievements">実績</a>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha">経営者の方へ</a>
         <a href="/shienkikan">支援機関の皆様へ</a>
-        <a href="/profile#publications">著書・論文</a>
+        <a href="/naisei" aria-current="true">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
         <a href="/column">コラム</a>
-        <a href="/#contact" class="cta">ご相談はこちら</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
       </nav>
     </div>
     <div class="nav-overlay" id="navOverlay"></div>
@@ -64,7 +62,7 @@
     <main>
     <article class="ed">
       <div class="wrap">
-        <a class="ed-back" href="/">← トップに戻る</a>
+        <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li aria-current="page">研修のご担当者へ</li></ol></nav>
         <header class="ed-hero">
           <p class="ed-kicker">中小企業の経営者さま・研修ご担当者さまへ</p>
           <h1>研修内製化支援</h1>
@@ -142,6 +140,22 @@
           </div>
         </section>
 
+        <section class="ed-sec" id="themes">
+          <h2>講師としてお引き受けする研修</h2>
+          <div class="ed-body">
+            <p>社内でつくるのではなく、研修そのものを任せたい場合は、次のテーマでお引き受けしています。</p>
+            <ul class="ed-list" style="margin-top:18px;">
+              <li><a href="/ojt">OJT・新入社員研修</a></li>
+              <li><a href="/followership">フォロワーシップ</a></li>
+              <li><a href="/logical-thinking">問題解決・ロジカルシンキング</a></li>
+              <li><a href="/presentation">企画力・資料作成・プレゼンテーション</a></li>
+              <li><a href="/time-management">タイムマネジメント</a></li>
+              <li><a href="/trainer">社内トレーナー養成プログラム</a>（社内講師の育成・全6回）</li>
+            </ul>
+            <p class="ed-note">研修や支援先のミーティングで使っている進め方は「<a href="/cardwork">カードワーク（KJ法）</a>」で紹介しています。支援機関向けの講演・研修テーマは「<a href="/training">講演・研修テーマ</a>」をご覧ください。</p>
+          </div>
+        </section>
+
         <section class="ed-sec" id="reason">
           <h2>お手伝いできる理由</h2>
           <div class="ed-body">
@@ -166,7 +180,7 @@
 
         <div class="ed-cta">
           <p>「うちの場合はどこから始めればいいか」という段階からで構いません。研修の目的と、今ある資料があればそれをお知らせください。内容を伺ったうえで、お受けできるかどうかと進め方をご提案します。</p>
-          <a class="btn btn-primary" href="/#contact">ご相談はこちら</a>
+          <a class="btn btn-primary" href="/contact">ご相談はこちら</a>
         </div>
       </div>
     </article>

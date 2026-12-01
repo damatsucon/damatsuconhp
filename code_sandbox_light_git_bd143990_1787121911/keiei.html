@@ -26,14 +26,14 @@
   <meta property="og:locale" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://dmtc-biz.com/keiei#service", "name": "経営計画・事業計画づくりの支援", "serviceType": "経営改善計画・事業計画の策定支援", "url": "https://dmtc-biz.com/keiei", "description": "岡山の中小企業診断士 松田周司が、銀行に提出する経営改善計画・事業計画づくりを支援します。計画書、KGI・KPIの数字の表、行動計画まで。通常3〜6か月、返済条件の変更など急ぎの場合は1か月程度でも対応します。", "provider": {"@id": "https://dmtc-biz.com/#org"}, "areaServed": [{"@type": "AdministrativeArea", "name": "岡山県"}, {"@type": "Country", "name": "日本"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dmtc-biz.com/"}, {"@type": "ListItem", "position": 2, "name": "経営計画・事業計画づくりの支援", "item": "https://dmtc-biz.com/keiei"}]}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://dmtc-biz.com/keiei#service", "name": "経営計画・事業計画づくりの支援", "serviceType": "経営改善計画・事業計画の策定支援", "url": "https://dmtc-biz.com/keiei", "description": "岡山の中小企業診断士 松田周司が、銀行に提出する経営改善計画・事業計画づくりを支援します。計画書、KGI・KPIの数字の表、行動計画まで。通常3〜6か月、返済条件の変更など急ぎの場合は1か月程度でも対応します。", "provider": {"@id": "https://dmtc-biz.com/#org"}, "areaServed": [{"@type": "AdministrativeArea", "name": "岡山県"}, {"@type": "Country", "name": "日本"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dmtc-biz.com/"}, {"@type": "ListItem", "position": 2, "name": "経営者の方へ", "item": "https://dmtc-biz.com/keieisha"}, {"@type": "ListItem", "position": 3, "name": "経営計画・事業計画づくり", "item": "https://dmtc-biz.com/keiei"}]}]}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/column.css?v=20261201b" />
+  <link rel="stylesheet" href="css/column.css?v=20261201n" />
 </head>
 <body>
   <header class="site-header">
@@ -47,16 +47,14 @@
       <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
         <span></span>
       </button>
-      <nav class="nav" id="siteNav">
-        <a href="/profile">プロフィール</a>
-        <a href="/#philosophy">仕事観</a>
-        <a href="/#services">支援内容</a>
-        <a href="/cases">支援事例</a>
-        <a href="/#achievements">実績</a>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha" aria-current="true">経営者の方へ</a>
         <a href="/shienkikan">支援機関の皆様へ</a>
-        <a href="/profile#publications">著書・論文</a>
+        <a href="/naisei">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
         <a href="/column">コラム</a>
-        <a href="/#contact" class="cta">ご相談はこちら</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
       </nav>
     </div>
     <div class="nav-overlay" id="navOverlay"></div>
@@ -65,7 +63,7 @@
     <main>
     <section class="section cases-area" id="keiei" style="padding-top:56px;">
       <div class="wrap">
-        <p style="margin-bottom:24px;"><a href="/" style="font-size:13px; font-weight:700; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); padding-bottom:2px;">← トップに戻る</a></p>
+        <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li><a href="/keieisha">経営者の方へ</a></li><li aria-current="page">経営計画・事業計画づくり</li></ol></nav>
 
         <div class="section-head">
           <div>
@@ -151,7 +149,7 @@
 
         <div class="case-cta">
           <p>初回のご相談は無料です（おおむね2時間）。計画づくりの前の段階のご相談でも構いません。</p>
-          <a class="btn btn-primary" href="/#contact">ご相談はこちら</a>
+          <a class="btn btn-primary" href="/contact">ご相談はこちら</a>
         </div>
       </div>
     </section>

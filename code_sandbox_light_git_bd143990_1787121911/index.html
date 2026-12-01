@@ -743,6 +743,8 @@
     a.profile-photo-link{display:block; position:relative; color:#fff;}
     .profile-photo-cap{position:absolute; left:0; right:0; bottom:0; z-index:3; padding:14px 18px; font-size:14px; font-weight:700; background:rgba(34,55,47,.88); color:#fff;}
     a.profile-photo-link:hover .profile-photo-cap{background:var(--green); text-decoration:underline; text-underline-offset:3px;}
+    /* 現在地：メニューの選択中の棚に下線（2026-12 メニュー整理） */
+    .nav a[aria-current]:not(.cta){color:var(--ink); font-weight:700; text-decoration:underline; text-decoration-thickness:2px; text-decoration-color:var(--accent); text-underline-offset:8px;}
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：欄ごとに白と生成りを交互にする（DESIGN.md「背景の使い分け」） */
     .section-tight, #profile, #services, #cases, #publications{background:#ffffff;}
@@ -840,16 +842,14 @@
       <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
         <span></span>
       </button>
-      <nav class="nav" id="siteNav">
-        <a href="/profile">プロフィール</a>
-        <a href="#philosophy">仕事観</a>
-        <a href="#services">支援内容</a>
-        <a href="/cases">支援事例</a>
-        <a href="#achievements">実績</a>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha">経営者の方へ</a>
         <a href="/shienkikan">支援機関の皆様へ</a>
-        <a href="/profile#publications">著書・論文</a>
-        <a href="/column" target="_blank" rel="noopener">コラム</a>
-        <a href="#contact" class="cta">ご相談はこちら</a>
+        <a href="/naisei">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
+        <a href="/column">コラム</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
       </nav>
     </div>
     <div class="nav-overlay" id="navOverlay"></div>
