@@ -265,6 +265,15 @@
     @media (max-width: 860px){
       .publication-list-wide{grid-template-columns:1fr;}
     }
+    /* 代表的な著書は全幅・表紙2倍で大きく扱う */
+    .publication-list-wide .publication-item-featured{grid-column:1 / -1; padding:28px 30px; gap:28px; align-items:center; font-size:15.5px;}
+    .publication-list-wide .publication-item-featured ~ .publication-item-book{grid-column:1 / -1;}
+    .publication-item-featured .publication-cover{width:192px;}
+    .publication-item-featured b{font-size:1.25em;}
+    @media (max-width: 560px){
+      .publication-list-wide .publication-item-featured{padding:22px 20px; align-items:flex-start;}
+      .publication-item-featured .publication-cover{width:240px; max-width:100%;}
+    }
 
     .cta-section{padding:96px 0 110px;}
     .cta-panel{
