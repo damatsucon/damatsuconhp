@@ -1311,6 +1311,23 @@
       }, { threshold: 0.15 }).observe(contact);
     })();
 
+    // 別のページから「/#contact」などで来たとき、あとから読み込まれる内容（noteの一覧・画像・文字）で
+    // 位置がずれないよう、読み込みが終わった時点で目的の欄へ合わせ直す（スマホのSafari対策）。
+    (() => {
+      if (!location.hash || location.hash.length < 2) return;
+      let userMoved = false;
+      ['wheel', 'touchmove', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { userMoved = true; }, { passive: true, once: true }));
+      const fix = () => {
+        if (userMoved) return;
+        let target = null;
+        try { target = document.querySelector(location.hash); } catch (e) { return; }
+        if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      };
+      window.__fixHashScroll = fix;
+      window.addEventListener('load', () => { fix(); setTimeout(fix, 600); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    })();
+
     // noteの最新記事（RSSを /note-rss 経由で取得。Cloudflare Pages Functions の functions/note-rss.js）。取得できない場合は欄ごと非表示のまま。
     (async () => {
       const area = document.getElementById('note');
@@ -1351,6 +1368,7 @@
           grid.appendChild(li);
         });
         if (grid.children.length) area.hidden = false;
+        if (window.__fixHashScroll) window.__fixHashScroll();
       } catch (e) {
         /* 取得に失敗した場合は何も表示しない */
       }
