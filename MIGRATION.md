@@ -12,13 +12,13 @@
 - Google関係：アナリティクス（各ページ内のコード）、Search Console（確認用HTMLファイル）、サイトマップは住所が同じなので引き継ぎ不要
 
 ## 手順
-1. [ ] 作業用ブランチ `cloudflare-move` をGitHubへ上げる（functions/note-rss.js を追加）
-2. [ ] 本人：Cloudflareの無料アカウントを作る
-3. [ ] Cloudflare Pagesでリポジトリ damatsucon/damatsuconhp をつなぐ
+1. [x] 作業用ブランチ `cloudflare-move` をGitHubへ上げる（functions/note-rss.js を追加）
+2. [x] 本人：Cloudflareの無料アカウントを作る
+3. [x] Cloudflare Pages（プロジェクト名 dmtc-biz、2026-12-01）でリポジトリ damatsucon/damatsuconhp をつなぐ
    - 本番ブランチ：main
    - ビルドコマンド：なし
    - 出力フォルダ：`code_sandbox_light_git_bd143990_1787121911`
-4. [ ] 仮の住所（〜.pages.dev）で確認：全ページの表示、noteの新着欄、.html付き住所の転送、PDF・画像
+4. [x] 仮の住所（〜.pages.dev）で確認：全ページの表示、noteの新着欄、.html付き住所の転送、PDF・画像
 5. [ ] お名前.comで今のネームサーバーとDNSレコードの一覧を控える（MX・TXT・CNAMEなど全部）
 6. [ ] Cloudflareにドメインを追加し、読み込まれたレコードを5.の控えと1行ずつ照合
    - さくらメールのMX、SPF（TXT）、Search Console等の確認用TXT
@@ -26,6 +26,12 @@
 7. [ ] お名前.comでネームサーバーをCloudflareの指定値に切り替える
 8. [ ] 切り替え後の確認：サイト表示（https）、メールの送受信、Search Consoleの所有権
 9. [ ] 1週間ほど様子を見てから、Netlifyのサイトを停止する
+
+## 確認結果（2026-12-01、cloudflare-move.dmtc-biz.pages.dev）
+- 全ページ・PDF・画像・サイトマップ・robots.txt：表示OK
+- noteの新着欄：/note-rss 経由で記事を取得OK
+- .html付きの住所：拡張子なしへ転送OK
+- 対応済み：存在しないページが404を返すよう 404.html を追加／Search Console確認ファイルを転送なしで返すよう functions/ に追加
 
 ## 12月18日の公開（naisei-page）との関係
 - 引っ越し完了が18日より前なら、Cloudflareで公開する
