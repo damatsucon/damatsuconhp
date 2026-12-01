@@ -613,6 +613,38 @@
     .contact-note a{margin-left:6px;}
     @media (max-width: 860px){ .contact-page .cta-grid{grid-template-columns:1fr; gap:36px;} .contact-page .cta-panel{padding:34px 24px;} }
     @media (max-width: 640px){ .contact-list > div{grid-template-columns:1fr; gap:4px;} .cta-person img{width:72px; height:72px;} }
+    /* プロフィール：仕事観（トップから移設 2026-12） */
+    .pf-philosophy .philosophy-quote{text-align:left; max-width:none; margin:0 0 32px; font-family:var(--serif); font-size:clamp(22px, 2.8vw, 30px); line-height:1.5; font-weight:700; color:var(--ink);}
+    .pf-philosophy .philosophy-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:48px;}
+    .pf-philosophy .philosophy-card{padding:24px 0 0; border-radius:0; background:none; border:0; border-top:1px solid var(--line-strong);}
+    .pf-philosophy .philosophy-card .tag{display:block; font-family:var(--serif); font-size:26px; letter-spacing:0; line-height:1; color:var(--accent); margin-bottom:12px;}
+    .pf-philosophy .philosophy-card h3{font-family:var(--serif); font-size:21px; line-height:1.5; font-weight:700; margin-bottom:12px;}
+    .pf-philosophy .philosophy-card p{font-size:15px; line-height:1.9; color:var(--ink-soft); margin-bottom:12px; max-width:none;}
+    /* プロフィール：主な登壇先と実績（トップから移設。深緑の面） */
+    .pf-ach{background:var(--green); color:#fff; border-radius:14px; padding:40px;}
+    .pf-ach-h{font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--accent-soft); margin:0 0 18px;}
+    .pf-ach-h + .ach-map-wrap{margin-bottom:48px;}
+    .pf-ach .ach-map-wrap{max-width:860px; margin-left:auto; margin-right:auto;}
+    .pf-ach .map-svg{display:block; width:100%; height:auto; overflow:hidden; -webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 50%, #000 72%, transparent 100%); mask-image:radial-gradient(ellipse 62% 64% at 50% 50%, #000 72%, transparent 100%);}
+    .pf-ach .map-land{fill:rgba(255,255,255,.09); stroke:rgba(255,255,255,.22); stroke-width:.8; stroke-linejoin:round;}
+    .pf-ach .map-dot{fill:var(--accent-soft); stroke:#1a2923; stroke-width:1.5;}
+    .pf-ach .map-labels text{fill:rgba(255,255,255,.86); font-size:13px; font-family:var(--sans, inherit); font-weight:700; paint-order:stroke; stroke:#1d2f28; stroke-width:3px; stroke-linejoin:round;}
+    .pf-ach .map-list{font-size:14px; line-height:1.9; color:rgba(255,255,255,.7); margin-top:14px; text-align:center;}
+    .pf-ach .ach-field-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px;}
+    .pf-ach .ach-field{padding:24px 26px 26px; border:1px solid rgba(255,255,255,.16); border-radius:14px;}
+    .pf-ach .ach-field h3{font-family:var(--serif); font-size:20px; line-height:1.45; font-weight:700; margin-bottom:12px; color:#fff;}
+    .pf-ach .ach-field ul{list-style:none; margin:0; padding:0;}
+    .pf-ach .ach-field li{position:relative; padding-left:16px; font-size:14px; line-height:1.85; color:rgba(255,255,255,.82);}
+    .pf-ach .ach-field li + li{margin-top:6px;}
+    .pf-ach .ach-field li::before{content:''; position:absolute; left:0; top:.8em; width:6px; height:6px; border-radius:50%; background:var(--accent-soft);}
+    .pf-ach .ach-field li b{color:#fff; font-weight:700;}
+    .pf-ach .ach-field-more{margin-top:14px; font-size:13px;}
+    .pf-ach .ach-field-more a{display:inline-block; padding:10px 0; color:#fff; text-decoration:underline; text-underline-offset:3px;}
+    @media (max-width: 760px){
+      .pf-philosophy .philosophy-grid, .pf-ach .ach-field-grid{grid-template-columns:1fr; gap:28px;}
+      .pf-ach{padding:28px 20px;}
+      .pf-ach .map-labels text{font-size:17px;}
+    }
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：下層ページに白を取り入れる（DESIGN.md「背景の使い分け」）
        ・一覧や紹介ページは、生成りの地に白いカード
