@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (Google アナリティクス) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD3WTRBR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>付加価値・賃上げシミュレーター ― 補助金の要件を試算する | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング</title>
+  <meta name="description" content="付加価値額を年4.0％、1人あたり給与を年3.5％伸ばすと、5年後にいくら稼ぐ必要があるのか。新事業進出・ものづくり商業サービス補助金の要件を、自社の数字で試算できる計器つきのシミュレーターです。" />
+  <link rel="canonical" href="https://dmtc-biz.com/column-yakusoku-sim" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ダーマツコンサルティング" />
+  <meta property="og:title" content="付加価値・賃上げシミュレーター ― 補助金の要件を試算する | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング" />
+  <meta property="og:description" content="付加価値額を年4.0％、1人あたり給与を年3.5％伸ばすと、5年後にいくら稼ぐ必要があるのか。新事業進出・ものづくり商業サービス補助金の要件を、自社の数字で試算できる計器つきのシミュレーターです。" />
+  <meta property="og:url" content="https://dmtc-biz.com/column-yakusoku-sim" />
+  <meta property="og:image" content="https://dmtc-biz.com/images/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://dmtc-biz.com/column-yakusoku-sim#app", "name": "付加価値・賃上げシミュレーター", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://dmtc-biz.com/column-yakusoku-sim", "description": "付加価値額を年4.0％、1人あたり給与を年3.5％伸ばすと、5年後にいくら稼ぐ必要があるのか。新事業進出・ものづくり商業サービス補助金の要件を、自社の数字で試算できる計器つきのシミュレーターです。", "isAccessibleForFree": true, "provider": {"@id": "https://dmtc-biz.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dmtc-biz.com/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://dmtc-biz.com/column"}, {"@type": "ListItem", "position": 3, "name": "付加価値・賃上げシミュレーター", "item": "https://dmtc-biz.com/column-yakusoku-sim"}]}]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/column.css?v=20261201p" />
+  <style>
+    .sim-grid{display:grid; grid-template-columns:minmax(300px, 380px) 1fr; gap:24px; align-items:start;}
+    .sim-panel{background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px;}
+    .sim-h{font-family:var(--serif); font-size:19px; font-weight:700; line-height:1.5; margin-bottom:16px;}
+    .sim-inputs{position:sticky; top:96px;}
+    .sim-field{border:0; margin-bottom:18px;}
+    .sim-field legend, .sim-gk{font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--accent); margin-bottom:8px;}
+    .sim-group{padding-top:16px; margin-top:16px; border-top:1px solid var(--line);}
+    .sim-seg{display:flex; gap:8px;}
+    .sim-seg label{flex:1;}
+    .sim-seg input{position:absolute; opacity:0; pointer-events:none;}
+    .sim-seg span{display:flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--line-strong); border-radius:10px; font-weight:700; cursor:pointer; background:var(--bg);}
+    .sim-seg input:checked + span{background:var(--green); border-color:var(--green); color:#fff;}
+    .sim-seg input:focus-visible + span{outline:2px solid var(--green); outline-offset:3px;}
+    .sim-row{display:grid; grid-template-columns:1fr auto; grid-template-areas:"l n" "r r"; gap:2px 10px; align-items:center; margin-bottom:12px;}
+    .sim-row label{grid-area:l; font-size:14px; font-weight:700;}
+    .sim-row input[type=range]{grid-area:r; width:100%; min-height:28px; accent-color:var(--green);}
+    .sim-num{grid-area:n; display:flex; align-items:center; gap:4px;}
+    .sim-num input{width:88px; min-height:36px; padding:4px 8px; border:1px solid var(--line-strong); border-radius:8px; font:inherit; font-size:15px; text-align:right; background:var(--panel);}
+    .sim-num i{font-style:normal; font-size:12px; color:var(--ink-soft); min-width:2.6em;}
+    .sim-note{font-size:13px; line-height:1.8; color:var(--ink-soft); margin-top:4px;}
+    .sim-reset{margin-top:12px; min-height:44px; width:100%; border:1px solid var(--line-strong); border-radius:14px; background:var(--bg); font:inherit; font-weight:700; cursor:pointer;}
+    .sim-reset:hover{border-color:var(--green); text-decoration:underline;}
+
+    .sim-out{display:grid; gap:24px;}
+    .sim-verdict{background:var(--green); color:#fff; border-radius:14px; padding:20px 24px; display:grid; gap:6px;}
+    .sim-verdict .t{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5;}
+    .sim-verdict ul{list-style:none; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px;}
+    .sim-verdict li b{font-weight:700;}
+    .sim-verdict .ng{color:var(--accent-soft);}
+
+    .sim-gauges{display:grid; grid-template-columns:repeat(6, 1fr); gap:16px;}
+    .sim-gauge, .sim-meter{grid-column:span 2; margin:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; text-align:center;}
+    .sim-gauge.is-main{grid-column:span 3; background:#fff; border-color:var(--line-strong);}
+    .sim-gauge figcaption, .sim-mk{font-size:14px; font-weight:700; line-height:1.5;}
+    .sim-gauge figcaption small, .sim-mk small{display:block; font-size:11.5px; font-weight:400; color:var(--ink-soft);}
+    .sim-gauge svg{display:block; width:100%; max-width:260px; margin:6px auto 0;}
+    .sim-gauge.is-main svg{max-width:320px;}
+    .sim-read{display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:-6px;}
+    .sim-read .v{font-family:var(--serif); font-size:26px; font-weight:700; line-height:1.2;}
+    .sim-gauge.is-main .sim-read .v{font-size:32px;}
+    .sim-read .r{font-size:12.5px; color:var(--ink-soft);}
+    .sim-read .ok{color:var(--green);} .sim-read .ng{color:var(--accent);}
+    .sim-meter{display:flex; flex-direction:column; justify-content:center; gap:6px;}
+    .sim-big{font-family:var(--serif); font-size:34px; font-weight:700; line-height:1.2;}
+    .sim-mnote{font-size:12.5px; line-height:1.7; color:var(--ink-soft);}
+    .g-track{fill:none; stroke:var(--bg-deep); stroke-width:14;}
+    .g-fill{fill:none; stroke-width:14;}
+    .g-tick{stroke:var(--ink-soft); stroke-width:1;}
+    .g-req{stroke:var(--ink); stroke-width:2.5;}
+    .g-lbl{font-size:9px; fill:var(--ink-soft); font-family:var(--sans);}
+    .g-req-lbl{font-size:9.5px; font-weight:700; fill:var(--ink); font-family:var(--sans);}
+    .g-needle{stroke:var(--ink); stroke-width:2.5; stroke-linecap:round; transition:transform .35s ease;}
+    .g-hub{fill:var(--ink);}
+
+    .sim-bar-row{display:grid; grid-template-columns:3em 1fr 7.5em; gap:12px; align-items:center; margin-bottom:12px;}
+    .sim-bk{font-size:13px; font-weight:700;}
+    .sim-bar{position:relative; display:flex; height:34px; background:var(--bg); border-radius:6px;}
+    .sim-bar span{height:100%; transition:width .35s ease;}
+    .sim-bar .lab{background:var(--bg-deep); border-radius:6px 0 0 6px;}
+    .sim-bar .prof{background:var(--green);}
+    .sim-bar .target{position:absolute; top:-6px; bottom:-6px; width:0; border-left:2.5px dashed var(--accent); transition:left .35s ease;}
+    .sim-bv{font-family:var(--serif); font-size:16px; font-weight:700; text-align:right;}
+    .sim-legend{font-size:12.5px; color:var(--ink-soft); display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;}
+    .sim-legend .sw{display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px;}
+    .sim-legend .sw.lab{background:var(--bg-deep);} .sim-legend .sw.prof{background:var(--green);}
+    .sim-legend .sw.tgt{width:0; border-left:2.5px dashed var(--accent); border-radius:0;}
+
+    .sim-table-wrap{overflow-x:auto;}
+    .sim-table{width:100%; border-collapse:collapse; font-size:14px; white-space:nowrap;}
+    .sim-table th, .sim-table td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:right;}
+    .sim-table th:first-child, .sim-table td:first-child{text-align:left; font-weight:700;}
+    .sim-table thead th{font-size:12px; color:var(--ink-soft); font-weight:700;}
+    .sim-table tr.is-key td{color:var(--green); font-weight:700;}
+
+    .sim-how{margin-top:24px;}
+    .sim-how ul{list-style:none; display:grid; gap:8px; margin-bottom:10px;}
+    .sim-how li{position:relative; padding-left:20px; font-size:15px; line-height:1.85;}
+    .sim-how li::before{content:''; position:absolute; left:2px; top:.75em; width:7px; height:7px; border-radius:50%; background:var(--green);}
+
+    @media (max-width: 1080px){
+      .sim-grid{grid-template-columns:1fr;}
+      .sim-inputs{position:static;}
+    }
+    @media (max-width: 640px){
+      .sim-gauges{grid-template-columns:1fr 1fr; gap:10px;}
+      .sim-gauge, .sim-meter{grid-column:span 1; padding:12px 8px;}
+      .sim-gauge.is-main{grid-column:span 2;}
+      .sim-read .v{font-size:21px;}
+      .sim-big{font-size:26px;}
+      .sim-panel{padding:18px;}
+      .sim-bar-row{grid-template-columns:2.6em 1fr 6.4em; gap:8px;}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .g-needle, .sim-bar span, .sim-bar .target{transition:none;}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="ダーマツコンサルティング ホーム">
+        <img width="128" height="128" class="brand-mark" src="images/damatsu-logo-128.png" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
+        <span class="brand-text">
+          <span class="ja">Da-matsu Consulting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha">経営者の方へ</a>
+        <a href="/shienkikan">支援機関の皆様へ</a>
+        <a href="/naisei">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
+        <a href="/column" aria-current="true">コラム</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
+      </nav>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </header>
+
+    <main>
+    <section class="section cases-area sim" style="padding-top:56px;">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li><a href="/column">コラム</a></li><li aria-current="page">付加価値・賃上げシミュレーター</li></ol></nav>
+
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">補助金の要件を、経営計画として試算する</span>
+            <h1 class="page-h1">付加価値・賃上げ<br>シミュレーター</h1>
+          </div>
+          <p>付加価値額を年4.0％、1人あたり給与を年3.5％。補助金の要件を満たすには、5年後にいくら稼ぐ必要があるのか。左の条件を動かすと、右の計器が変わります。最初の数字は、コラム「<a href="/column-yakusoku" style="text-decoration:underline;">付加価値4％・賃上げ3.5％は「約束」である</a>」の例です。</p>
+        </div>
+
+        <div class="sim-grid">
+          <!-- 条件 -->
+          <form class="sim-panel sim-inputs" id="simForm" onsubmit="return false;">
+            <h2 class="sim-h">条件</h2>
+
+            <fieldset class="sim-field">
+              <legend>計画期間</legend>
+              <div class="sim-seg" role="radiogroup">
+                <label><input type="radio" name="years" value="3"><span>3年</span></label>
+                <label><input type="radio" name="years" value="4"><span>4年</span></label>
+                <label><input type="radio" name="years" value="5" checked><span>5年</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sim-group">
+              <p class="sim-gk">今の会社</p>
+              <div class="sim-row" data-key="va0"><label for="va0">付加価値額</label><input type="range" id="va0r" min="500" max="30000" step="100" value="5000" aria-label="付加価値額"><span class="sim-num"><input type="number" id="va0" min="0" step="100" value="5000"><i>万円</i></span></div>
+              <div class="sim-row" data-key="lab0"><label for="lab0">うち人件費</label><input type="range" id="lab0r" min="0" max="30000" step="100" value="3000" aria-label="うち人件費"><span class="sim-num"><input type="number" id="lab0" min="0" step="100" value="3000"><i>万円</i></span></div>
+              <p class="sim-note">残りが、営業利益＋減価償却費です（<b id="prof0Out">2,000</b>万円）。</p>
+              <div class="sim-row" data-key="pay0"><label for="pay0">1人あたり給与</label><input type="range" id="pay0r" min="150" max="1000" step="5" value="400" aria-label="1人あたり給与"><span class="sim-num"><input type="number" id="pay0" min="0" step="5" value="400"><i>万円</i></span></div>
+              <div class="sim-row" data-key="head0"><label for="head0">従業員数（今）</label><input type="range" id="head0r" min="1" max="100" step="1" value="8" aria-label="従業員数（今）"><span class="sim-num"><input type="number" id="head0" min="1" step="1" value="8"><i>人</i></span></div>
+            </div>
+
+            <div class="sim-group">
+              <p class="sim-gk">賃上げの計画</p>
+              <div class="sim-row" data-key="payg"><label for="payg">給与の伸び率</label><input type="range" id="paygr" min="0" max="8" step="0.1" value="3.5" aria-label="給与の伸び率"><span class="sim-num"><input type="number" id="payg" min="0" step="0.1" value="3.5"><i>％/年</i></span></div>
+              <div class="sim-row" data-key="head1"><label for="head1">従業員数（最終年）</label><input type="range" id="head1r" min="1" max="100" step="1" value="8" aria-label="従業員数（最終年）"><span class="sim-num"><input type="number" id="head1" min="1" step="1" value="8"><i>人</i></span></div>
+            </div>
+
+            <div class="sim-group">
+              <p class="sim-gk">設備・新事業で増やす付加価値（最終年）</p>
+              <div class="sim-row" data-key="lv1"><label for="lv1">新しい製品・サービス</label><input type="range" id="lv1r" min="0" max="5000" step="10" value="500" aria-label="新しい製品・サービス"><span class="sim-num"><input type="number" id="lv1" min="0" step="10" value="500"><i>万円</i></span></div>
+              <div class="sim-row" data-key="lv2"><label for="lv2">値上げ・高付加価値化</label><input type="range" id="lv2r" min="0" max="5000" step="10" value="300" aria-label="値上げ・高付加価値化"><span class="sim-num"><input type="number" id="lv2" min="0" step="10" value="300"><i>万円</i></span></div>
+              <div class="sim-row" data-key="lv3"><label for="lv3">作業時間の短縮</label><input type="range" id="lv3r" min="0" max="5000" step="10" value="200" aria-label="作業時間の短縮"><span class="sim-num"><input type="number" id="lv3" min="0" step="10" value="200"><i>万円</i></span></div>
+            </div>
+
+            <div class="sim-group">
+              <p class="sim-gk">最低賃金</p>
+              <div class="sim-row" data-key="mwr"><label for="mwr">地域別最低賃金</label><input type="range" id="mwrr" min="800" max="1500" step="1" value="1000" aria-label="地域別最低賃金"><span class="sim-num"><input type="number" id="mwr" min="0" step="1" value="1000"><i>円</i></span></div>
+              <div class="sim-row" data-key="mwi"><label for="mwi">事業場内最低賃金</label><input type="range" id="mwir" min="800" max="1600" step="1" value="1020" aria-label="事業場内最低賃金"><span class="sim-num"><input type="number" id="mwi" min="0" step="1" value="1020"><i>円</i></span></div>
+            </div>
+
+            <button type="button" class="sim-reset" id="simReset">コラムの例に戻す</button>
+          </form>
+
+          <!-- 計器 -->
+          <div class="sim-out">
+            <div class="sim-verdict" id="verdict" aria-live="polite"></div>
+
+            <div class="sim-gauges">
+              <figure class="sim-gauge is-main" id="gVa">
+                <figcaption>付加価値額の伸び率<small>年平均</small></figcaption>
+                <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
+                <p class="sim-read"><b class="v">–</b><span class="r">要件 4.0％以上</span></p>
+              </figure>
+              <figure class="sim-gauge is-main" id="gPay">
+                <figcaption>1人あたり給与の伸び率<small>年平均</small></figcaption>
+                <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
+                <p class="sim-read"><b class="v">–</b><span class="r">要件 3.5％以上</span></p>
+              </figure>
+              <figure class="sim-gauge" id="gProf">
+                <figcaption>営業利益＋減価償却費の伸び率<small>年平均・計画</small></figcaption>
+                <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
+                <p class="sim-read"><b class="v">–</b><span class="r">–</span></p>
+              </figure>
+              <figure class="sim-gauge" id="gShare">
+                <figcaption>労働分配率<small>人件費 ÷ 付加価値額・最終年</small></figcaption>
+                <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
+                <p class="sim-read"><b class="v">–</b><span class="r">–</span></p>
+              </figure>
+              <figure class="sim-gauge" id="gMw">
+                <figcaption>最低賃金の上乗せ<small>事業場内 − 地域別</small></figcaption>
+                <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
+                <p class="sim-read"><b class="v">–</b><span class="r">要件 30円以上</span></p>
+              </figure>
+              <div class="sim-meter" id="gGap">
+                <p class="sim-mk">要件までの不足額<small>付加価値額・最終年</small></p>
+                <p class="sim-big" id="gapOut">–</p>
+                <p class="sim-mnote" id="gapNote"></p>
+              </div>
+            </div>
+
+            <div class="sim-panel sim-bars">
+              <h2 class="sim-h">最終年の付加価値額の内訳</h2>
+              <div class="sim-bar-row">
+                <span class="sim-bk">今</span>
+                <div class="sim-bar" id="bar0"><span class="lab"></span><span class="prof"></span></div>
+                <span class="sim-bv" id="bar0v"></span>
+              </div>
+              <div class="sim-bar-row">
+                <span class="sim-bk">計画</span>
+                <div class="sim-bar" id="bar1"><span class="lab"></span><span class="prof"></span><i class="target" id="barTarget"></i></div>
+                <span class="sim-bv" id="bar1v"></span>
+              </div>
+              <p class="sim-legend"><span class="sw lab"></span>人件費　<span class="sw prof"></span>営業利益＋減価償却費　<span class="sw tgt"></span>要件の目標</p>
+            </div>
+
+            <div class="sim-panel">
+              <h2 class="sim-h">年ごとの推移（万円）</h2>
+              <div class="dtable-wrap sim-table-wrap">
+                <table class="sim-table" id="simTable"></table>
+              </div>
+              <p class="sim-note">計画の付加価値額は、最終年の数字に向けて毎年同じ率で伸びるものとして並べています。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-panel sim-how">
+          <h2 class="sim-h">計算のしかた</h2>
+          <ul>
+            <li>付加価値額は、営業利益＋人件費＋減価償却費として扱います（おおまかな定義です。正確な定義は公募要領で確認してください）。</li>
+            <li>売上が変わらないまま給与を上げると、人件費が増えた分だけ営業利益が減り、付加価値額は変わりません。付加価値額を伸ばすのは、設備や新事業で増やす分だけとしています。</li>
+            <li>人件費は「今の人件費 ×（1＋給与の伸び率）の年数乗 × 最終年の人数 ÷ 今の人数」で見積もっています。</li>
+            <li>要件の目標は「今の付加価値額 × 1.04 の年数乗」です。</li>
+          </ul>
+          <p class="sim-note">新事業進出・ものづくり商業サービス補助金の要件（2026年11月30日時点の公表情報）をもとにした、説明のための試算です。要件や返還の条件は公募回によって変わることがあります。申請の前には、必ず公式サイトの公募要領をご確認ください。</p>
+        </div>
+
+        <div class="case-cta">
+          <p>この計算を、自社の数字で一緒に組み立てませんか。補助金の申請に向けた経営計画づくりのご相談をお受けしています。</p>
+          <a class="btn btn-primary" href="/contact">ご相談はこちら</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© ダーマツコンサルティング / <span style="letter-spacing: 0.16px;">中小企業診断士　</span><span style="letter-spacing: 0.01em;">松田周司 </span></span>
+      <span>岡山県岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>・<a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a>・<a href="/faq">よくある質問</a>）／ 経営戦略・販路開拓・人材育成・講演</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('navToggle');
+      const overlay = document.getElementById('navOverlay');
+      const nav = document.getElementById('siteNav');
+      if (!toggle || !overlay || !nav) return;
+
+      const setOpen = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(!document.body.classList.contains('nav-open'));
+      });
+      overlay.addEventListener('click', () => setOpen(false));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  </script>
+  <script>
+  (() => {
+    const DEF = {years:5, va0:5000, lab0:3000, pay0:400, head0:8, payg:3.5, head1:8, lv1:500, lv2:300, lv3:200, mwr:1000, mwi:1020};
+    const KEYS = ['va0','lab0','pay0','head0','payg','head1','lv1','lv2','lv3','mwr','mwi'];
+    const $ = (id) => document.getElementById(id);
+    const yen = (v) => Math.round(v).toLocaleString('ja-JP');
+    const pct = (v, d = 1) => (isFinite(v) ? v.toFixed(d) : '—');
+
+    // 入力（スライダーと数字欄を連動）
+    KEYS.forEach((k) => {
+      const num = $(k), rng = $(k + 'r');
+      rng.addEventListener('input', () => { num.value = rng.value; calc(); });
+      num.addEventListener('input', () => { if (num.value !== '') rng.value = num.value; calc(); });
+    });
+    document.querySelectorAll('input[name=years]').forEach((r) => r.addEventListener('change', calc));
+    $('simReset').addEventListener('click', () => {
+      KEYS.forEach((k) => { $(k).value = DEF[k]; $(k + 'r').value = DEF[k]; });
+      document.querySelector('input[name=years][value="5"]').checked = true;
+      calc();
+    });
+    const val = (k) => { const v = parseFloat($(k).value); return isFinite(v) ? v : 0; };
+
+    // 計器（半円）
+    const CX = 110, CY = 110, R = 86;
+    const pt = (t, r = R) => { const a = Math.PI * (1 - t); return [CX + r * Math.cos(a), CY - r * Math.sin(a)]; };
+    const arc = (t0, t1) => {
+      const [x0, y0] = pt(t0), [x1, y1] = pt(t1);
+      return `M${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`;
+    };
+    const gauges = {};
+    function makeGauge(id, min, max, ticks, unit) {
+      const svg = document.querySelector(`#${id} svg`);
+      let s = `<path class="g-track" d="${arc(0, 1)}"/><path class="g-fill" d=""/>`;
+      ticks.forEach((v) => {
+        const t = (v - min) / (max - min), [x0, y0] = pt(t, R - 11), [x1, y1] = pt(t, R - 18), [lx, ly] = pt(t, R - 30);
+        s += `<line class="g-tick" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/><text class="g-lbl" x="${lx}" y="${ly + 3}" text-anchor="middle">${v}${unit}</text>`;
+      });
+      s += `<line class="g-req" x1="0" y1="0" x2="0" y2="0"/><text class="g-req-lbl" x="0" y="0" text-anchor="middle"></text>`;
+      s += `<line class="g-needle" x1="${CX}" y1="${CY}" x2="${CX - R + 20}" y2="${CY}" style="transform-origin:${CX}px ${CY}px"/><circle class="g-hub" cx="${CX}" cy="${CY}" r="5"/>`;
+      svg.innerHTML = s;
+      gauges[id] = {svg, min, max};
+    }
+    function setGauge(id, value, req, reqLabel, ok) {
+      const g = gauges[id], clamp = (v) => Math.max(0, Math.min(1, (v - g.min) / (g.max - g.min)));
+      const t = isFinite(value) ? clamp(value) : 0;
+      const fill = g.svg.querySelector('.g-fill');
+      fill.setAttribute('d', t > 0.001 ? arc(0, t) : '');
+      fill.style.stroke = ok ? 'var(--green)' : 'var(--accent)';
+      g.svg.querySelector('.g-needle').style.transform = `rotate(${t * 180}deg)`;
+      const line = g.svg.querySelector('.g-req'), lbl = g.svg.querySelector('.g-req-lbl');
+      if (req == null || !isFinite(req)) { line.style.display = 'none'; lbl.textContent = ''; return; }
+      const tr = clamp(req), [x0, y0] = pt(tr, R + 9), [x1, y1] = pt(tr, R - 9), [lx, ly] = pt(tr, R + 18);
+      line.style.display = '';
+      line.setAttribute('x1', x0); line.setAttribute('y1', y0); line.setAttribute('x2', x1); line.setAttribute('y2', y1);
+      lbl.setAttribute('x', lx); lbl.setAttribute('y', Math.max(9, ly + 3)); lbl.textContent = reqLabel;
+    }
+    function setRead(id, text, sub, ok) {
+      const v = document.querySelector(`#${id} .v`), r = document.querySelector(`#${id} .r`);
+      v.textContent = text; v.className = 'v ' + (ok ? 'ok' : 'ng');
+      if (sub != null) r.textContent = sub;
+    }
+
+    makeGauge('gVa', 0, 8, [0, 2, 4, 6, 8], '%');
+    makeGauge('gPay', 0, 8, [0, 2, 4, 6, 8], '%');
+    makeGauge('gProf', -10, 15, [-10, -5, 0, 5, 10, 15], '%');
+    makeGauge('gShare', 0, 100, [0, 25, 50, 75, 100], '%');
+    makeGauge('gMw', 0, 100, [0, 25, 50, 75, 100], '');
+
+    function calc() {
+      const n = parseInt(document.querySelector('input[name=years]:checked').value, 10);
+      const va0 = val('va0'), lab0 = val('lab0'), pay0 = val('pay0');
+      const head0 = Math.max(1, val('head0')), head1 = Math.max(1, val('head1'));
+      const g = val('payg') / 100;
+      const lev = val('lv1') + val('lv2') + val('lv3');
+      const prof0 = va0 - lab0;
+
+      const target = va0 * Math.pow(1.04, n);
+      const lab1 = lab0 * Math.pow(1 + g, n) * head1 / head0;
+      const va1 = va0 + lev;                 // 付加価値は、施策で増やした分だけ伸びる
+      const prof1 = va1 - lab1;              // 給与を上げた分は、利益の側が削られる
+      const profNeed = target - lab1;        // 要件を満たすのに必要な利益の側
+      const vaCagr = va0 > 0 ? (Math.pow(va1 / va0, 1 / n) - 1) * 100 : NaN;
+      const cagr = (a, b) => (a > 0 && b > 0 ? (Math.pow(b / a, 1 / n) - 1) * 100 : NaN);
+      const profCagr = cagr(prof0, prof1), profNeedCagr = cagr(prof0, profNeed);
+      const share0 = va0 > 0 ? lab0 / va0 * 100 : NaN, share1 = va1 > 0 ? lab1 / va1 * 100 : NaN;
+      const pay1 = pay0 * Math.pow(1 + g, n);
+      const mwDiff = val('mwi') - val('mwr');
+
+      const okVa = vaCagr >= 3.9995, okPay = val('payg') >= 3.5, okMw = mwDiff >= 30;
+
+      $('prof0Out').textContent = yen(prof0);
+
+      setGauge('gVa', vaCagr, 4, '4.0%', okVa);
+      setRead('gVa', pct(vaCagr) + '％', `要件 4.0％以上（${okVa ? '満たす' : '不足'}）`, okVa);
+
+      setGauge('gPay', val('payg'), 3.5, '3.5%', okPay);
+      setRead('gPay', pct(val('payg')) + '％', `要件 3.5％以上（${okPay ? '満たす' : '不足'}）・最終年 約${yen(pay1)}万円`, okPay);
+
+      const okProf = isFinite(profCagr) && isFinite(profNeedCagr) ? profCagr >= profNeedCagr - 0.0005 : prof1 >= profNeed;
+      setGauge('gProf', profCagr, profNeedCagr, isFinite(profNeedCagr) ? '必要 ' + pct(profNeedCagr) + '%' : '', okProf);
+      setRead('gProf', isFinite(profCagr) ? pct(profCagr) + '％' : (prof1 <= 0 ? '赤字' : '—'),
+        isFinite(profNeedCagr) ? `要件に必要な伸び ${pct(profNeedCagr)}％（${yen(prof0)}→${yen(profNeed)}万円）` : `要件に必要な額 ${yen(profNeed)}万円`, okProf);
+
+      const okShare = share1 <= share0 + 0.05;
+      setGauge('gShare', share1, share0, '今 ' + pct(share0, 0) + '%', okShare);
+      const dShare = share1 - share0;
+      setRead('gShare', pct(share1) + '％', `今 ${pct(share0)}％（${dShare >= 0 ? '+' : ''}${pct(dShare)}ポイント）`, okShare);
+
+      setGauge('gMw', mwDiff, 30, '30円', okMw);
+      setRead('gMw', (mwDiff >= 0 ? '+' : '') + yen(mwDiff) + '円', `要件 30円以上（${okMw ? '満たす' : '不足'}）`, okMw);
+
+      const gap = target - va1;
+      const gapEl = $('gapOut');
+      if (gap > 0.5) {
+        gapEl.textContent = yen(gap) + '万円'; gapEl.style.color = 'var(--accent)';
+        $('gapNote').textContent = `目標 約${yen(target)}万円に対し、計画 約${yen(va1)}万円。設備・新事業で、あと${yen(gap)}万円の上乗せが必要です。`;
+      } else {
+        gapEl.textContent = '不足なし'; gapEl.style.color = 'var(--green)';
+        $('gapNote').textContent = `目標 約${yen(target)}万円に対し、計画 約${yen(va1)}万円（${yen(-gap)}万円の余裕）。`;
+      }
+
+      // 判定
+      const list = [['付加価値額 年4.0％', okVa], ['給与 年3.5％', okPay], ['最低賃金 +30円', okMw]];
+      const cnt = list.filter((x) => x[1]).length;
+      $('verdict').innerHTML = `<p class="t">${cnt === 3 ? '3つの要件をすべて満たす計画です。' : `3つの要件のうち、${cnt}つを満たしています。`}</p><ul>${list.map(([l, ok]) => `<li class="${ok ? '' : 'ng'}">${ok ? '○' : '×'} ${l}：<b>${ok ? '満たす' : '不足'}</b></li>`).join('')}</ul>`;
+
+      // 内訳の棒
+      const scale = Math.max(va0, va1, target) * 1.04 || 1;
+      const setBar = (id, lab, prof) => {
+        const b = $(id);
+        b.querySelector('.lab').style.width = Math.max(0, lab) / scale * 100 + '%';
+        b.querySelector('.prof').style.width = Math.max(0, prof) / scale * 100 + '%';
+      };
+      setBar('bar0', lab0, prof0); setBar('bar1', lab1, prof1);
+      $('barTarget').style.left = target / scale * 100 + '%';
+      $('bar0v').textContent = yen(va0) + '万円';
+      $('bar1v').textContent = yen(va1) + '万円';
+
+      // 年ごとの表
+      let head = '<thead><tr><th>項目</th>', rows = {t: '', p: '', l: '', f: ''};
+      for (let y = 0; y <= n; y++) {
+        head += `<th>${y === 0 ? '今' : y + '年目'}</th>`;
+        const tv = va0 * Math.pow(1.04, y);
+        const pv = va0 > 0 ? va0 * Math.pow(va1 / va0, y / n) : 0;
+        const lv = lab0 * Math.pow(1 + g, y) * Math.pow(head1 / head0, y / n);
+        rows.t += `<td>${yen(tv)}</td>`; rows.p += `<td>${yen(pv)}</td>`; rows.l += `<td>${yen(lv)}</td>`; rows.f += `<td>${yen(pv - lv)}</td>`;
+      }
+      $('simTable').innerHTML = head + '</tr></thead><tbody>' +
+        `<tr><td>要件の目標（付加価値額）</td>${rows.t}</tr>` +
+        `<tr class="is-key"><td>計画の付加価値額</td>${rows.p}</tr>` +
+        `<tr><td>人件費</td>${rows.l}</tr>` +
+        `<tr><td>営業利益＋減価償却費</td>${rows.f}</tr></tbody>`;
+    }
+    calc();
+  })();
+  </script>
+</body>
+</html>
