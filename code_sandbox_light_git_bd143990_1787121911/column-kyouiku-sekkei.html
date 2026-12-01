@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (Google アナリティクス) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD3WTRBR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング</title>
+  <meta name="description" content="社内研修がうまくいかない原因は、組み立て方にあることが多い。教育設計（インストラクショナル・デザイン）の代表的な理論、ADDIEモデル・ガニェの9教授事象・ARCSモデルを、社内研修づくりにどう使うかを中小企業診断士が解説します。" />
+  <link rel="canonical" href="https://dmtc-biz.com/column-kyouiku-sekkei" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ダーマツコンサルティング" />
+  <meta property="og:title" content="社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング" />
+  <meta property="og:description" content="社内研修がうまくいかない原因は、組み立て方にあることが多い。教育設計（インストラクショナル・デザイン）の代表的な理論、ADDIEモデル・ガニェの9教授事象・ARCSモデルを、社内研修づくりにどう使うかを中小企業診断士が解説します。" />
+  <meta property="og:url" content="https://dmtc-biz.com/column-kyouiku-sekkei" />
+  <meta property="og:image" content="https://dmtc-biz.com/images/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/column.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル","description":"社内研修がうまくいかない原因は、組み立て方にあることが多い。教育設計（インストラクショナル・デザイン）の代表的な理論、ADDIEモデル・ガニェの9教授事象・ARCSモデルを、社内研修づくりにどう使うかを中小企業診断士が解説します。","image":"https://dmtc-biz.com/images/ogp.jpg","inLanguage":"ja","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://dmtc-biz.com/column-kyouiku-sekkei","author":{"@type":"Person","@id":"https://dmtc-biz.com/#matsuda","name":"松田周司","jobTitle":"中小企業診断士","url":"https://dmtc-biz.com/"},"publisher":{"@type":"Organization","@id":"https://dmtc-biz.com/#org","name":"ダーマツコンサルティング","logo":{"@type":"ImageObject","url":"https://dmtc-biz.com/images/damatsu-logo.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dmtc-biz.com/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://dmtc-biz.com/column"},{"@type":"ListItem","position":3,"name":"社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル","item":"https://dmtc-biz.com/column-kyouiku-sekkei"}]}]}</script>
+  <style>
+    .flow.flow-5{grid-template-columns:repeat(5,1fr);}
+    .flow li small{display:block; font-size:11px; font-weight:400; color:var(--ink-soft);}
+    .nine{display:grid; grid-template-columns:3fr 4fr 2fr; gap:14px;}
+    .nine-col{background:#fff; border:1px solid var(--line-strong); border-radius:10px; padding:16px 18px;}
+    .nine-col.is-key{background:var(--green); border-color:var(--green); color:#fff;}
+    .nine-h{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--accent); margin-bottom:10px;}
+    .nine-col.is-key .nine-h{color:var(--accent-soft);}
+    .article-body .nine ol{margin:0; padding-left:1.4em; font-size:14px; line-height:1.7;}
+    .article-body .nine li{margin:0 0 6px;}
+    .arcs{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+    .arcs-item{display:grid; grid-template-columns:44px 1fr; gap:14px; background:#fff; border:1px solid var(--line-strong); border-radius:10px; padding:16px 18px;}
+    .arcs-l{font-family:var(--serif); font-size:30px; font-weight:700; line-height:1; color:var(--green);}
+    .arcs-item b{display:block; font-size:15px; margin-bottom:4px;}
+    .article-body .arcs-item p{font-size:13.5px; line-height:1.75; margin:0; color:#3a3733;}
+    @media (max-width: 860px){
+      .flow.flow-5{grid-template-columns:1fr;}
+      .nine, .arcs{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="ダーマツコンサルティング ホーム">
+        <img width="128" height="128" class="brand-mark" src="images/damatsu-logo-128.png" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
+        <span class="brand-text">
+          <span class="ja">Da-matsu Consulting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+      <nav class="nav" id="siteNav">
+        <a href="/#profile">プロフィール</a>
+        <a href="/#philosophy">仕事観</a>
+        <a href="/#services">支援内容</a>
+        <a href="/cases">支援事例</a>
+        <a href="/#achievements">実績</a>
+        <a href="/shienkikan">支援機関の皆様へ</a>
+        <a href="/#publications">著書・論文</a>
+        <a href="/column">コラム</a>
+        <a href="/#contact" class="cta">ご相談はこちら</a>
+      </nav>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </header>
+
+  <main>
+    <section class="article-area">
+      <div class="wrap">
+        <article class="article">
+          <a class="article-back" href="/column">← コラム一覧へ</a>
+          <header class="article-head">
+            <span class="article-cat">人材育成 / 研修づくり</span>
+            <h1>社内研修をつくるための3つの理論<br>ADDIE、ガニェの9教授事象、ARCSモデル</h1>
+            <p class="article-meta"><time datetime="2026-11-30">公開日 2026年11月30日</time><span>文・松田 周司（中小企業診断士）</span></p>
+          </header>
+          <div class="article-body">
+            <p>社内研修がうまくいかないとき、原因は講師の熱意や話のうまさにあると思われがちです。けれども多くの場合、問題は研修の組み立て方にあります。</p>
+            <p>研修や授業の組み立て方には、教育設計（インストラクショナル・デザイン）という分野があり、長く使われてきた理論がいくつもあります。ここでは、社内研修をつくるときにそのまま使える3つを紹介します。研修づくりの手順を示す「ADDIEモデル」、1回の研修の流れを組み立てる「ガニェの9教授事象」、受講者のやる気を考える「ARCSモデル」です。</p>
+
+            <h2>ADDIEモデル：研修をつくる手順</h2>
+            <p>ADDIEモデルは、研修をつくる手順を5つの段階に分けたものです。名前は、各段階の英語の頭文字から来ています。</p>
+            <figure class="fig">
+              <div class="fig-title">ADDIEモデルの5つの段階</div>
+              <ol class="flow flow-5">
+                <li>分析<small>Analysis</small></li>
+                <li>設計<small>Design</small></li>
+                <li>開発<small>Development</small></li>
+                <li>実施<small>Implementation</small></li>
+                <li class="key">評価<small>Evaluation</small></li>
+              </ol>
+              <figcaption>評価の結果を次の分析に戻し、研修を繰り返し良くしていきます。</figcaption>
+            </figure>
+            <p><b>分析</b>では、受講者が今どんな状態で、研修のあとに何ができるようになればよいかをはっきりさせます。<b>設計</b>では、そのゴールに向けて内容と順番、時間配分を決めます。<b>開発</b>で教材やワークシートをつくり、<b>実施</b>で研修を行い、<b>評価</b>で、ゴールに届いたかを確かめます。</p>
+            <p>中小企業の社内研修で抜けやすいのは、最初の分析と最後の評価です。「とりあえず資料をつくって話す」と、開発と実施だけの研修になります。これでは、毎年同じ資料を使い回すことになり、研修が良くなっていきません。評価で分かったことを次の回の分析に戻すことで、研修は回を重ねるごとに良くなります。</p>
+
+            <h2>ガニェの9教授事象：1回の研修の流れ</h2>
+            <p>ADDIEモデルが研修づくり全体の手順だとすれば、ガニェの9教授事象は、1回の研修の中身を組み立てるための枠組みです。教育心理学者のロバート・ガニェが、人が学ぶ過程を助ける働きかけを9つに整理しました。</p>
+            <figure class="fig">
+              <div class="fig-title">ガニェの9教授事象</div>
+              <div class="nine">
+                <div class="nine-col">
+                  <div class="nine-h">導入</div>
+                  <ol start="1">
+                    <li>学習者の注意を喚起する</li>
+                    <li>研修の目標を知らせる</li>
+                    <li>前提となる知識を思い出させる</li>
+                  </ol>
+                </div>
+                <div class="nine-col is-key">
+                  <div class="nine-h">展開</div>
+                  <ol start="4">
+                    <li>新しい内容を示す</li>
+                    <li>学び方の手がかりを与える</li>
+                    <li>練習の機会をつくる</li>
+                    <li>フィードバックを与える</li>
+                  </ol>
+                </div>
+                <div class="nine-col">
+                  <div class="nine-h">まとめ</div>
+                  <ol start="8">
+                    <li>学んだ成果を確かめる</li>
+                    <li>覚えておき、現場で使えるようにする</li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>9つの働きかけは、導入・展開・まとめの3つに分けると使いやすくなります。</figcaption>
+            </figure>
+            <p>一方的な説明で終わる勉強会は、9つのうち「4　新しい内容を示す」しか使っていません。受講者は話を聞いても、自分に関係があると感じられず、試してみる機会もなく、職場に戻るとすぐに忘れてしまいます。</p>
+            <p>たとえば「ベテランの接客のコツを若手に伝える60分の勉強会」なら、次のように当てはめられます。最初に最近あった困った接客を出し合い（1と3）、今日のゴールを伝えます（2）。ベテランが実例を話し（4）、付箋で「うまくいった理由」を出して分類します（5）。2人1組でロールプレイをして（6）、互いに気づいたことを伝え合い（7）、最後に明日から試すことを1つ書いて共有します（8と9）。9つをすべて入れても、60分に収まります。</p>
+            <blockquote class="pullquote"><p>説明だけで終わる勉強会は、<br>9つの働きかけのうち1つしか使っていません。</p></blockquote>
+
+            <h2>ARCSモデル：受講者のやる気を考える</h2>
+            <p>どれほど組み立てがよくても、受講者に学ぶ気がなければ研修は空回りします。ARCSモデルは、教育工学者のジョン・ケラーが提案した、学ぶ意欲を4つの面から考える枠組みです。</p>
+            <figure class="fig">
+              <div class="fig-title">ARCSモデルの4つの面と、社内研修での問い</div>
+              <div class="arcs">
+                <div class="arcs-item"><span class="arcs-l">A</span><div><b>注意（Attention）</b><p>最初の数分で「おや」と思わせているか。いきなり資料の説明から入っていないか。</p></div></div>
+                <div class="arcs-item"><span class="arcs-l">R</span><div><b>関連性（Relevance）</b><p>自分の仕事にどう役立つかが分かるか。自社の事例や、受講者が実際に困っている場面を使っているか。</p></div></div>
+                <div class="arcs-item"><span class="arcs-l">C</span><div><b>自信（Confidence）</b><p>「自分にもできそうだ」と思えるか。ゴールが高すぎず、小さく試せる練習があるか。</p></div></div>
+                <div class="arcs-item"><span class="arcs-l">S</span><div><b>満足感（Satisfaction）</b><p>学んでよかったと感じられるか。できるようになったことを、本人や周りが確かめられるか。</p></div></div>
+              </div>
+            </figure>
+            <p>社内研修で特に大切なのは、関連性です。外部の研修が現場で使われない理由の多くは、内容が自社の仕事と結びついていないことにあります。社内で研修をつくる一番の利点は、自社の事例と言葉で教えられることです。これを生かさない手はありません。</p>
+
+            <h2>3つの理論の使い分け</h2>
+            <p>3つの理論は、見ている範囲が違います。ADDIEモデルは研修づくり全体の手順、ガニェの9教授事象は1回の研修の流れ、ARCSモデルは受講者のやる気です。研修をつくるときはADDIEモデルの順に進め、設計の段階でガニェの9教授事象を使って流れを組み、ARCSモデルで受講者の立場から見直す、という使い方ができます。</p>
+            <p>どれも、理論を知っているだけでは研修は良くなりません。自社の受講者と仕事に合わせて当てはめ、実施して、振り返ることで、はじめて使える道具になります。</p>
+          </div>
+          <p class="article-note">ダーマツコンサルティングでは、この考え方にもとづいて、社内研修・勉強会の設計から教材づくり、社内講師の準備までをお手伝いしています。<a href="/naisei">研修内製化支援のご案内を見る</a><br>参考：鈴木克明『教材設計マニュアル ― 独学を支援するために』北大路書房</p>
+
+          <aside class="article-author" aria-label="この記事を書いた人">
+            <div class="k">この記事を書いた人</div>
+            <p class="name">松田 周司<span>中小企業診断士／修士（経営学）</span></p>
+            <p class="bio">ダーマツコンサルティング代表（岡山市北区）。1996年に独立し、約30年にわたり中小企業の経営計画づくり、販路開拓、人材育成を支援。商工会議所などで創業塾や経営セミナーの講師も務めています。</p>
+            <a class="more" href="/#profile">プロフィールを見る →</a>
+          </aside>
+
+          <div class="article-others">
+            <div class="k">ほかのコラム</div>
+            <a class="row" href="/column-makikomi"><span class="ttl"><span class="cat">人材育成 / セミナーより</span>全員がリーダーになれるか ―「巻き込む力」という考え方</span><span aria-hidden="true">→</span></a>
+            <a class="row" href="/column-sougyoujuku"><span class="ttl"><span class="cat">創業支援 / 講座づくり</span>受講者が「本当に創業する」創業塾の作り方</span><span aria-hidden="true">→</span></a>
+            <a class="row" href="/column-mondai"><span class="ttl"><span class="cat">経営計画 / 龍野商工会議所 会報への寄稿より</span>答えを急ぐ前に、問題を読め</span><span aria-hidden="true">→</span></a>
+          </div>
+          <div class="article-foot">
+            <a class="article-back" href="/column">← コラム一覧へ</a>
+            <a class="btn btn-primary" href="/#contact">ご相談はこちら</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© ダーマツコンサルティング / <span style="letter-spacing: 0.16px;">中小企業診断士　</span><span style="letter-spacing: 0.01em;">松田周司 </span></span>
+      <span>岡山県岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>・<a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a>・<a href="/faq">よくある質問</a>）／ 経営戦略・販路開拓・人材育成・講演</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('navToggle');
+      const overlay = document.getElementById('navOverlay');
+      const nav = document.getElementById('siteNav');
+      if (!toggle || !overlay || !nav) return;
+
+      const setOpen = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(!document.body.classList.contains('nav-open'));
+      });
+      overlay.addEventListener('click', () => setOpen(false));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // noteの最新記事（RSSをNetlifyの転送機能 /note-rss 経由で取得）。取得できない場合は欄ごと非表示のまま。
+    (async () => {
+      const feed = document.getElementById('noteFeed');
+      const grid = document.getElementById('noteGrid');
+      if (!feed || !grid) return;
+      const MAX_ITEMS = 6;
+      try {
+        const res = await fetch('/note-rss', { cache: 'no-store' });
+        if (!res.ok) return;
+        const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+        if (xml.querySelector('parsererror')) return;
+        const text = (el, tag) => {
+          const n = el.getElementsByTagName(tag)[0];
+          return n ? n.textContent.trim() : '';
+        };
+        const items = Array.from(xml.getElementsByTagName('item')).slice(0, MAX_ITEMS);
+        items.forEach((item) => {
+          const link = text(item, 'link');
+          const title = text(item, 'title');
+          if (!title || !/^https:\/\/note\.com\//.test(link)) return;
+
+          const card = document.createElement('a');
+          card.className = 'note-card';
+          card.href = link;
+          card.target = '_blank';
+          card.rel = 'noopener';
+
+          const thumb = text(item, 'media:thumbnail');
+          if (/^https:\/\//.test(thumb)) {
+            const img = document.createElement('img');
+            img.className = 'note-thumb';
+            img.src = thumb;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.addEventListener('error', () => img.remove());
+            card.appendChild(img);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'note-card-body';
+
+          const d = new Date(text(item, 'pubDate'));
+          if (!isNaN(d)) {
+            const date = document.createElement('span');
+            date.className = 'note-date';
+            date.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+            body.appendChild(date);
+          }
+
+          const h = document.createElement('span');
+          h.className = 'note-title';
+          h.textContent = title;
+          body.appendChild(h);
+
+          const plain = (new DOMParser().parseFromString(text(item, 'description'), 'text/html').body.textContent || '')
+            .replace(/続きをみる\s*$/, '').replace(/\s+/g, ' ').trim();
+          if (plain) {
+            const ex = document.createElement('span');
+            ex.className = 'note-excerpt';
+            ex.textContent = plain;
+            body.appendChild(ex);
+          }
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+        if (grid.children.length) feed.hidden = false;
+      } catch (e) {
+        /* 取得に失敗した場合は何も表示しない */
+      }
+    })();
+  </script>
+</body>
+</html>

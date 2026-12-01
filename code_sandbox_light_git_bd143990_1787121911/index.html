@@ -699,6 +699,50 @@
     @media (max-width: 1080px){ .theme-card-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
     @media (max-width: 640px){ .theme-card-grid{grid-template-columns:1fr;} }
 
+    /* 新着コラム・更新情報（項目はこの下のHTMLの #news に、新しいものを一番上に1行ずつ足す。表示は最新3件） */
+    #news{background:#ffffff; padding:24px 0 40px;}
+    .news{display:grid; grid-template-columns:200px 1fr; gap:24px; align-items:start; border-top:1px solid var(--line); padding-top:32px;}
+    .news h2{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5; word-break:auto-phrase;}
+    .news h2 a{display:inline-block; margin-top:10px; font-family:var(--sans); font-size:13px; color:var(--ink-soft); border-bottom:1px solid var(--line-strong);}
+    .news-list{list-style:none; margin:0; padding:0;}
+    .news-list li:nth-child(n+4){display:none;}
+    .news-list a{display:grid; grid-template-columns:96px 96px 1fr 20px; gap:12px; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--line); color:var(--ink);}
+    .news-list a:hover .news-t{text-decoration:underline;}
+    .news-d{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+    .news-c{font-size:12px; font-weight:700; color:var(--accent);}
+    .news-t{font-size:15px; line-height:1.6;}
+    .news-list a span[aria-hidden]{color:var(--accent);}
+    @media (max-width: 760px){
+      .news{grid-template-columns:1fr; gap:8px; padding-top:24px;}
+      .news-list a{grid-template-columns:auto 1fr; gap:2px 12px;}
+      .news-t{grid-column:1 / -1;}
+      .news-list a span[aria-hidden]{display:none;}
+    }
+    .new-badge{display:inline-block; margin-left:10px; padding:2px 10px; border-radius:999px; background:var(--accent-soft, #d7ba92); color:var(--green); font-family:var(--sans); font-size:12px; font-weight:700; vertical-align:middle; letter-spacing:.06em;}
+    /* 月替わりの帯（最初の画面の直下）。中身は <section id="feature"> を差し替える。data-until の日付を過ぎると自動で非表示 */
+    #feature{background:var(--green); color:#fff; padding:64px 0;}
+    .feature-band{display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center;}
+    .feature-band .eyebrow-f{font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--accent-soft);}
+    .feature-band h2{font-family:var(--serif); font-size:clamp(28px,3.6vw,44px); line-height:1.35; font-weight:700; margin:12px 0 18px; word-break:auto-phrase; text-wrap:balance;}
+    .feature-band h2 small{display:block; font-size:.5em; color:var(--accent-soft); margin-top:10px; letter-spacing:.04em;}
+    .feature-band p{color:rgba(255,255,255,.82); font-size:16px; line-height:1.85; max-width:520px;}
+    .feature-band .btn{margin-top:26px;}
+    .fb-vis{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:26px 26px 22px;}
+    .fb-vis-t{font-size:13px; font-weight:700; color:var(--accent-soft); margin-bottom:14px;}
+    .fb-bar{display:flex; gap:4px;}
+    .fb-bar div{height:46px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden;}
+    .fb-talk{background:var(--accent-soft); color:var(--green);}
+    .fb-do{background:rgba(255,255,255,.88); color:var(--green);}
+    .fb-scale{display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.6); margin-top:6px;}
+    .fb-legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:16px; font-size:13px; color:rgba(255,255,255,.82);}
+    .fb-legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px;}
+    .fb-sum{margin-top:14px; font-family:var(--serif); font-size:17px;}
+    .fb-sum b{font-size:28px; color:#fff; margin:0 2px;}
+    @media (max-width: 860px){
+      #feature{padding:48px 0;}
+      .feature-band{grid-template-columns:1fr; gap:28px;}
+      .fb-bar div{height:30px; font-size:0;}
+    }
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -760,6 +804,25 @@
 
     </section>
 
+    <section id="feature" data-until="2027-01-18" aria-labelledby="feature-h">
+      <div class="wrap feature-band">
+        <div>
+          <span class="eyebrow-f">ご案内　研修内製化支援</span>
+          <h2 id="feature-h">社内の知恵を、<br>自分たちで教えられる会社に。<small>研修内製化支援</small></h2>
+          <p>ベテランのやり方を、社内研修・勉強会として教えられる形に。研修のゴールから構成・ワーク・教材・社内講師の台本までを一緒に設計し、次の回から貴社だけで実施できる状態をつくります。</p>
+          <a class="btn btn-light" href="/naisei">研修内製化支援を詳しく見る</a>
+        </div>
+        <div class="fb-vis" aria-label="60分の社内勉強会の設計例。説明15分、受講者が動く時間45分">
+          <div class="fb-vis-t">設計例：60分の社内勉強会</div>
+          <div class="fb-bar" aria-hidden="true"><div class="fb-do" style="flex:5">5分</div><div class="fb-talk" style="flex:15">説明 15分</div><div class="fb-do" style="flex:20">付箋で整理 20分</div><div class="fb-do" style="flex:12">試す 12分</div><div class="fb-do" style="flex:8">8分</div></div>
+          <div class="fb-scale" aria-hidden="true"><span>0分</span><span>30分</span><span>60分</span></div>
+          <div class="fb-legend"><span><i class="fb-talk"></i>説明を聞く</span><span><i class="fb-do"></i>受講者が考えて動く</span></div>
+          <p class="fb-sum">受講者が動く時間<b>45</b>分</p>
+        </div>
+      </div>
+    </section>
+    <script>(function(){var f=document.getElementById('feature');if(!f)return;var u=f.getAttribute('data-until');if(u&&new Date()>=new Date(u+'T00:00:00+09:00'))f.hidden=true;})();</script>
+
     <section class="section section-tight">
       <div class="wrap">
         <div class="statement">
@@ -767,6 +830,23 @@
           <div class="intro-side">
             <p>業種も、規模も、経営者ごとの考え方も、会社によって様々です。抱えている事情も、無理なく進められるペースも一社ごとに違うからこそ、支援の切り口や進め方そのものを、その都度あらためて設計しています。</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" aria-labelledby="news-h">
+      <div class="wrap">
+        <div class="news">
+          <h2 id="news-h">新着コラム・<br>更新情報<br><a href="/column">コラム一覧へ</a></h2>
+          <ul class="news-list">
+            <li><a href="/column-nobel"><span class="news-d">2026.11.30</span><span class="news-c">コラム</span><span class="news-t">すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/column-shinshijo"><span class="news-d">2026.11.30</span><span class="news-c">コラム</span><span class="news-t">3社に2社は落ちる ―「新市場・高付加価値」を説明できるか</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/column-yakusoku"><span class="news-d">2026.11.30</span><span class="news-c">コラム</span><span class="news-t">付加価値4％・賃上げ3.5％は「約束」である ― 補助金の要件を、経営計画として読む</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/column-shinmono"><span class="news-d">2026.11.30</span><span class="news-c">コラム</span><span class="news-t">「ものづくり補助金」は、もうない ― 統合で変わった「枠選び」の考え方</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/naisei"><span class="news-d">2026.11.30</span><span class="news-c">ご案内</span><span class="news-t">研修内製化支援のご案内ページを公開しました</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/column-kyouiku-sekkei"><span class="news-d">2026.11.30</span><span class="news-c">コラム</span><span class="news-t">社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/column-keiki-202611"><span class="news-d">2026.11.30</span><span class="news-c">景気ウォッチ</span><span class="news-t">景気ウォッチ 2026年11月 ― 中小企業の業況は持ち直し</span><span aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -890,7 +970,7 @@
             <h3>研修・セミナー講師向け<br>コンテンツ作成支援</h3>
             <p>研修の全体構成、訓練主題の明確化、ハンドアウトの作成、説明用スライド資料、話す内容をまとめたスクリプトまで。研修・セミナーの登壇を控えた講師の方が、一人で抱え込みがちなコンテンツづくりに伴走します。</p>
             <p>MBAで培った理論構成力、グローバルプレゼンテーション協会で磨いたプレゼンテーションスキル、そしてコンサルティングの現場で鍛えた課題抽出力。これら三つを統合し、伝わる研修・セミナー内容の策定をご支援します。</p>
-            <p>質の高いサービスと万全のサポート体制を維持するため、現在は完全紹介制とさせていただいております。</p>
+            <p><a href="/naisei" style="text-decoration:underline; font-weight:700;">中小企業の研修内製化支援について詳しく見る →</a></p>
           </div>
           <div class="feature-sources">
             <div class="feature-source">
@@ -907,6 +987,7 @@
             </div>
           </div>
         </article>
+        <p class="services-faq" style="margin-top:28px; font-size:14.5px; color:var(--ink-soft);">料金や進め方は、<a href="/faq" style="text-decoration:underline; font-weight:700;">よくある質問</a>をご覧ください。</p>
       </div>
     </section>
 
@@ -1120,8 +1201,12 @@
                 <div class="v">オンラインは全国対応 / 訪問は応相談</div>
               </div>
               <div class="contact-box">
+                <span class="k">料金</span>
+                <div class="v">内容に応じて個別にお見積もりします。初回のご相談は無料です（おおむね2時間）。<br><a href="/faq" style="text-decoration:underline;">よくある質問を見る →</a></div>
+              </div>
+              <div class="contact-box">
                 <span class="k">ご相談内容</span>
-                <div class="v">経営戦略・販路開拓・人材育成・研修・講演・研修コンテンツ作成・補助金活用<br><span style="font-size:12px; color:rgba(255,255,255,.55);">※ 研修コンテンツ作成支援は、現在ご紹介いただいた方のみの対応とさせていただいております。</span></div>
+                <div class="v">経営戦略・販路開拓・人材育成・研修・講演・研修コンテンツ作成・補助金活用</div>
               </div>
               <div class="contact-box">
                 <span class="k">お知らせ</span>
@@ -1148,7 +1233,7 @@
   <footer>
     <div class="wrap footer-inner">
       <span>© ダーマツコンサルティング / <span style="letter-spacing: 0.16px;">中小企業診断士　</span><span style="letter-spacing: 0.01em;">松田周司 </span></span>
-      <span>岡山県岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>・<a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a>）／ 経営戦略・販路開拓・人材育成・講演</span>
+      <span>岡山県岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>・<a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a>・<a href="/faq">よくある質問</a>）／ 経営戦略・販路開拓・人材育成・講演</span>
     </div>
   </footer>
 
