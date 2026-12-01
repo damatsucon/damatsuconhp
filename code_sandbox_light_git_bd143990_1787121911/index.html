@@ -769,7 +769,15 @@
     .news h2{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5; word-break:auto-phrase;}
     .news h2 a{display:inline-block; margin-top:10px; font-family:var(--sans); font-size:13px; color:var(--ink-soft); border-bottom:1px solid var(--line-strong);}
     .news-list{list-style:none; margin:0; padding:0;}
-    .news-list li:nth-child(n+4){display:none;}
+    .news-list li:nth-child(n+5){display:none;}
+    /* 最新の1件をリード記事として大きく */
+    .news-list .news-lead a{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; padding:4px 0 24px; border-bottom:1px solid var(--ink);}
+    .news-lead .news-t{flex-basis:100%; font-family:var(--serif); font-size:clamp(21px,2.3vw,27px); font-weight:700; line-height:1.55; margin-top:6px;}
+    .news-x{flex-basis:100%; font-size:14.5px; line-height:1.9; color:var(--ink-soft); max-width:760px;}
+    .news-more{font-size:13.5px; font-weight:700; color:var(--green); border-bottom:1px solid currentColor; margin-top:6px;}
+    .news-list .news-lead a:hover .news-t{text-decoration:none; color:var(--green);}
+    /* 公開から14日以内の印 */
+    .news-new{display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.08em; color:#fff; background:var(--accent); border-radius:3px; padding:1px 6px; line-height:1.6; margin-left:8px; vertical-align:2px;}
     .news-list a{display:grid; grid-template-columns:96px 96px 1fr 20px; gap:12px; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--line); color:var(--ink);}
     .news-list a:hover .news-t{text-decoration:underline;}
     .news-d{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
@@ -781,6 +789,8 @@
       .news-list a{grid-template-columns:auto 1fr; gap:2px 12px;}
       .news-t{grid-column:1 / -1;}
       .news-list a span[aria-hidden]{display:none;}
+      .news-list .news-lead a{padding-bottom:20px;}
+      .news-lead .news-t{font-size:20px;}
     }
     .new-badge{display:inline-block; margin-left:10px; padding:2px 10px; border-radius:999px; background:var(--accent-soft, #d7ba92); color:var(--green); font-family:var(--sans); font-size:12px; font-weight:700; vertical-align:middle; letter-spacing:.06em;}
     /* 月替わりの帯（最初の画面の直下）。中身は <section id="feature"> を差し替える。data-until の日付を過ぎると自動で非表示 */
@@ -911,7 +921,7 @@
         <div class="news">
           <h2 id="news-h">新着コラム・<br>更新情報<br><a href="/column">コラム一覧へ</a></h2>
           <ul class="news-list">
-            <li><a href="/column-nobel"><span class="news-d">2026.12.01</span><span class="news-c">コラム</span><span class="news-t">すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span><span aria-hidden="true">→</span></a></li>
+            <li class="news-lead"><a href="/column-nobel"><span class="news-d">2026.12.01</span><span class="news-c">コラム</span><span class="news-t">すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span><span class="news-x">論文の発表から受賞まで31年。人材育成や技術の磨き込みなど、すぐには売上にならない取り組みを、中小企業が続けるための3つの教訓をまとめました。</span><span class="news-more">読む →</span></a></li>
             <li><a href="/naisei"><span class="news-d">2026.11.30</span><span class="news-c">ご案内</span><span class="news-t">研修内製化支援のご案内ページを公開しました</span><span aria-hidden="true">→</span></a></li>
             <li><a href="/column-keiki-202611"><span class="news-d">2026.11.30</span><span class="news-c">景気ウォッチ</span><span class="news-t">景気ウォッチ 2026年11月 ― 中小企業の業況は持ち直し</span><span aria-hidden="true">→</span></a></li>
             <li><a href="/column-kyouiku-sekkei"><span class="news-d">2026.11.29</span><span class="news-c">コラム</span><span class="news-t">社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル</span><span aria-hidden="true">→</span></a></li>
@@ -1394,5 +1404,23 @@
     })();
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      const now = new Date();
+      document.querySelectorAll('.news-list li').forEach((li) => {
+        const d = li.querySelector('.news-d');
+        if (!d) return;
+        const m = d.textContent.trim().match(/(\d{4})\.(\d{2})\.(\d{2})/);
+        if (!m) return;
+        const days = (now - new Date(+m[1], +m[2] - 1, +m[3])) / 86400000;
+        if (days < 14) {
+          const tag = document.createElement('span');
+          tag.className = 'news-new';
+          tag.textContent = 'NEW';
+          (li.querySelector('.news-c') || d).appendChild(tag);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
