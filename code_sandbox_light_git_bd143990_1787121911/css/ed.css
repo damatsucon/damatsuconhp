@@ -21,7 +21,7 @@
 .ed-list li:first-child{border-top:1px solid var(--line);}
 .ed-list li::before{content:"—"; position:absolute; left:0; color:var(--accent);}
 .ed-note{font-size:14px; line-height:1.9; color:var(--ink-soft); margin-top:18px;}
-.ed-note a, .ed-body a{text-decoration:underline; text-underline-offset:3px;}
+.ed-note a, .ed-body a:not(.ed-link){text-decoration:underline; text-underline-offset:3px;}
 
 /* 番号付きの手順（箱を使わない） */
 .ed-steps{list-style:none; padding:0; margin:0; counter-reset:st;}
