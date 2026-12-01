@@ -562,7 +562,19 @@
 
     /* トップのnote最新記事 */
     .note-area[hidden]{display:none;}
-    .note-area{padding-top:0;}
+    .note-area{padding-top:96px;}
+    .note-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+    .note-list li{border-bottom:1px solid var(--line);}
+    .note-list a{display:grid; grid-template-columns:7.5em 1fr auto; gap:20px; align-items:baseline; padding:18px 4px; color:var(--ink); text-decoration:none; transition:background .2s ease;}
+    .note-list a:hover{background:rgba(31,29,26,.03);}
+    .note-list a:hover .note-title{text-decoration:underline; text-underline-offset:4px;}
+    .note-list .note-arrow{color:var(--ink-soft); font-size:14px;}
+    .note-more{display:flex; justify-content:center; align-items:center; gap:28px; flex-wrap:wrap;}
+    .note-more-link{font-size:14px; font-weight:700; color:var(--green); border-bottom:1px solid currentColor; padding-bottom:1px;}
+    @media (max-width: 640px){
+      .note-list a{grid-template-columns:1fr; gap:4px; padding:16px 2px;}
+      .note-list .note-arrow{display:none;}
+    }
     .note-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px;}
     .note-card{display:flex; flex-direction:column; border-radius:10px; overflow:hidden; background:var(--panel); border:1px solid rgba(31,29,26,.08); transition:transform .25s ease, box-shadow .25s ease;}
     .note-card:hover{transform:none; box-shadow:none;}
@@ -1162,8 +1174,8 @@
           </div>
           <p>新聞記事を手がかりに、経営学や時事の背景を読み解くコラムを note で発信しています。</p>
         </div>
-        <div class="note-grid" id="noteGrid"></div>
-        <div class="note-more"><a href="/column" class="btn btn-secondary">コラムをもっと読む</a></div>
+        <ul class="note-list" id="noteGrid"></ul>
+        <div class="note-more"><a href="https://note.com/damatsucon" target="_blank" rel="noopener" class="note-more-link">noteで読む →</a><a href="/column" class="btn btn-secondary">コラムをもっと読む</a></div>
       </div>
     </section>
 
@@ -1290,7 +1302,7 @@
       }, { threshold: 0.15 }).observe(contact);
     })();
 
-    // noteの最新記事（RSSをNetlifyの転送機能 /note-rss 経由で取得）。取得できない場合は欄ごと非表示のまま。
+    // noteの最新記事（RSSを /note-rss 経由で取得。Cloudflare Pages Functions の functions/note-rss.js）。取得できない場合は欄ごと非表示のまま。
     (async () => {
       const area = document.getElementById('note');
       const grid = document.getElementById('noteGrid');
@@ -1304,40 +1316,30 @@
           const n = el.getElementsByTagName(tag)[0];
           return n ? n.textContent.trim() : '';
         };
-        Array.from(xml.getElementsByTagName('item')).slice(0, 3).forEach((item) => {
+        Array.from(xml.getElementsByTagName('item')).slice(0, 5).forEach((item) => {
           const link = text(item, 'link');
           const title = text(item, 'title');
           if (!title || !/^https:\/\/note\.com\//.test(link)) return;
+          const li = document.createElement('li');
           const card = document.createElement('a');
-          card.className = 'note-card';
           card.href = link;
           card.target = '_blank';
           card.rel = 'noopener';
-          const thumb = text(item, 'media:thumbnail');
-          if (/^https:\/\//.test(thumb)) {
-            const img = document.createElement('img');
-            img.className = 'note-thumb';
-            img.src = thumb;
-            img.alt = '';
-            img.loading = 'lazy';
-            img.addEventListener('error', () => img.remove());
-            card.appendChild(img);
-          }
-          const body = document.createElement('div');
-          body.className = 'note-card-body';
+          const date = document.createElement('span');
+          date.className = 'note-date';
           const d = new Date(text(item, 'pubDate'));
-          if (!isNaN(d)) {
-            const date = document.createElement('span');
-            date.className = 'note-date';
-            date.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
-            body.appendChild(date);
-          }
+          if (!isNaN(d)) date.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+          card.appendChild(date);
           const h = document.createElement('span');
           h.className = 'note-title';
           h.textContent = title;
-          body.appendChild(h);
-          card.appendChild(body);
-          grid.appendChild(card);
+          card.appendChild(h);
+          const arrow = document.createElement('span');
+          arrow.className = 'note-arrow';
+          arrow.textContent = '→';
+          card.appendChild(arrow);
+          li.appendChild(card);
+          grid.appendChild(li);
         });
         if (grid.children.length) area.hidden = false;
       } catch (e) {
