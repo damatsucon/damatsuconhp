@@ -30,10 +30,15 @@
      | dmtc-biz.com | NETLIFY | jolly-cuchufli-9329b2.netlify.app | Cloudflare Pages（dmtc-biz）に向け直す |
      | www.dmtc-biz.com | NETLIFY | jolly-cuchufli-9329b2.netlify.app | Cloudflare Pagesに向け直す |
    - 注意：Netlify DNSのゾーンは、切り替えが落ち着くまで絶対に削除しない（消すとメールも止まる）
-6. [ ] Cloudflareにドメインを追加し、読み込まれたレコードを5.の控えと1行ずつ照合
-   - さくらメールのMX、SPF（TXT）、Search Console等の確認用TXT
-   - サイト用のレコードはCloudflare Pagesに向ける
-7. [ ] お名前.comでネームサーバーをCloudflareの指定値に切り替える
+6. [x] Cloudflareにドメインを追加し、レコードを照合（2026-12-01、無料プラン、Bot Preference Syncはオフ＝robots.txtは変えない）
+   - メール3件（MX 10 bluefrog520.sakura.ne.jp／SPF／DMARC）：控えと完全一致
+   - サイトは2段階で移す方針。まず住所録だけをCloudflareへ移し、サイトは当面Netlifyのまま（DNS only）
+     - dmtc-biz.com：A 75.2.60.5（Netlifyの公式の受け口）
+     - www.dmtc-biz.com：CNAME jolly-cuchufli-9329b2.netlify.app
+   - DNSSEC：オフ（DSレコードなし）を確認済み
+   - Cloudflareの指定ネームサーバー：etta.ns.cloudflare.com／yadiel.ns.cloudflare.com
+7. [ ] お名前.comでネームサーバーをCloudflareの指定値（etta／yadiel）に切り替える（元に戻すときは dns1〜dns4.p07.nsone.net）
+7b. [ ] 住所録の切り替えが落ち着いたら、Cloudflare Pagesに独自ドメイン（dmtc-biz.com・www）を設定し、サイトをCloudflareへ移す
 8. [ ] 切り替え後の確認：サイト表示（https）、メールの送受信、Search Consoleの所有権
 9. [ ] 1週間ほど様子を見てから、Netlifyのサイトを停止する
 
