@@ -54,6 +54,6 @@
 - www付きの住所 → https://dmtc-biz.com へ301転送（Cloudflareの Redirect Rules）
 - Netlifyのクレジットは今後は関係しない
 
-## 12月18日の公開（naisei-page）
-- naisei-page を main に合流させれば、Cloudflareから公開される（functions/・404.html とは別ファイルなので衝突しない）
-- 公開後に Bing Webmaster Tools の登録を行う（予定どおり）
+## 公開待ち（naisei-page）の公開
+- 当初12月18日の予定を前倒しし、2026-12-01 16:30頃に main へ合流・公開（研修内製化支援、FAQ、コラム6本、新着欄、月替わりの帯〔2027-01-18まで〕など）
+- 次は Bing Webmaster Tools の登録（Search Consoleからのインポート）
