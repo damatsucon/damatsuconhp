@@ -38,8 +38,8 @@
    - DNSSEC：オフ（DSレコードなし）を確認済み
    - Cloudflareの指定ネームサーバー：etta.ns.cloudflare.com／yadiel.ns.cloudflare.com
 7. [x] （2026-12-01 12:00頃 完了。数分で反映し、Cloudflareのゾーンは active。サイト・MX・SPF・DMARCとも新しい住所録で正しく返ることを確認）お名前.comでネームサーバーをCloudflareの指定値（etta／yadiel）に切り替える（元に戻すときは dns1〜dns4.p07.nsone.net）
-7b. [ ] 住所録の切り替えが落ち着いたら、Cloudflare Pagesに独自ドメイン（dmtc-biz.com・www）を設定し、サイトをCloudflareへ移す
-8. [~] （2026-12-01 メールの送受信OKを本人が確認済み。サイトはNetlifyのまま表示OK）切り替え後の確認：サイト表示（https）、メールの送受信、Search Consoleの所有権
+7b. [x] （2026-12-01 16:20頃 完了）住所録の切り替えが落ち着いたら、Cloudflare Pagesに独自ドメイン（dmtc-biz.com・www）を設定し、サイトをCloudflareへ移す
+8. [x] （2026-12-01 メール送受信OK。サイトはCloudflareから配信：全25ページ・PDF・画像200、https有効、noteの新着欄OK、確認ファイル200、存在しない住所は404、.html付きは拡張子なしへ転送、www付き・http はhttps://dmtc-biz.com へ301転送）切り替え後の確認：サイト表示（https）、メールの送受信、Search Consoleの所有権
 9. [ ] 1週間ほど様子を見てから、Netlifyのサイトを停止する
 
 ## 確認結果（2026-12-01、cloudflare-move.dmtc-biz.pages.dev）
@@ -48,6 +48,12 @@
 - .html付きの住所：拡張子なしへ転送OK
 - 対応済み：存在しないページが404を返すよう 404.html を追加／Search Console確認ファイルを転送なしで返すよう functions/ に追加
 
-## 12月18日の公開（naisei-page）との関係
-- 引っ越し完了が18日より前なら、Cloudflareで公開する
-- 間に合わなければ、Netlifyのクレジット回復を待って予定どおり公開し、引っ越しはその後に行う
+## 引っ越し後の構成（2026-12-01〜）
+- 公開：Cloudflare Pages（プロジェクト dmtc-biz、本番ブランチ main、出力フォルダは上記）。mainに上げると自動で公開される
+- 住所録：Cloudflare（dmtc-biz.com・www とも CNAME dmtc-biz.pages.dev、プロキシ有効）。メール3件は従来どおり
+- www付きの住所 → https://dmtc-biz.com へ301転送（Cloudflareの Redirect Rules）
+- Netlifyのクレジットは今後は関係しない
+
+## 12月18日の公開（naisei-page）
+- naisei-page を main に合流させれば、Cloudflareから公開される（functions/・404.html とは別ファイルなので衝突しない）
+- 公開後に Bing Webmaster Tools の登録を行う（予定どおり）
