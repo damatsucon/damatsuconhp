@@ -37,7 +37,7 @@
      - www.dmtc-biz.com：CNAME jolly-cuchufli-9329b2.netlify.app
    - DNSSEC：オフ（DSレコードなし）を確認済み
    - Cloudflareの指定ネームサーバー：etta.ns.cloudflare.com／yadiel.ns.cloudflare.com
-7. [ ] お名前.comでネームサーバーをCloudflareの指定値（etta／yadiel）に切り替える（元に戻すときは dns1〜dns4.p07.nsone.net）
+7. [x] （2026-12-01 12:00頃 完了。数分で反映し、Cloudflareのゾーンは active。サイト・MX・SPF・DMARCとも新しい住所録で正しく返ることを確認）お名前.comでネームサーバーをCloudflareの指定値（etta／yadiel）に切り替える（元に戻すときは dns1〜dns4.p07.nsone.net）
 7b. [ ] 住所録の切り替えが落ち着いたら、Cloudflare Pagesに独自ドメイン（dmtc-biz.com・www）を設定し、サイトをCloudflareへ移す
 8. [ ] 切り替え後の確認：サイト表示（https）、メールの送受信、Search Consoleの所有権
 9. [ ] 1週間ほど様子を見てから、Netlifyのサイトを停止する
