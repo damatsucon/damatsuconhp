@@ -745,6 +745,41 @@
     a.profile-photo-link:hover .profile-photo-cap{background:var(--green); text-decoration:underline; text-underline-offset:3px;}
     /* 現在地：メニューの選択中の棚に下線（2026-12 メニュー整理） */
     .nav a[aria-current]:not(.cta){color:var(--ink); font-weight:700; text-decoration:underline; text-decoration-thickness:2px; text-decoration-color:var(--accent); text-underline-offset:8px;}
+    /* ご相談の入口（相談相手別の3つの入口。2026-12、旧「支援内容」の5枚を組み替え） */
+    .door-grid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); grid-template-rows:auto auto; gap:18px;}
+    .door{background:#fff; border:1px solid var(--line-strong); border-radius:14px; padding:26px 28px;}
+    .door-main{grid-row:span 2; background:var(--panel, #fffaf3); border:1px solid var(--green); padding:34px 36px;}
+    .door-k{font-size:13px; color:var(--ink-soft); margin:0 0 6px;}
+    .door-t{font-family:var(--serif); font-size:24px; line-height:1.4; font-weight:700; margin:0 0 12px; word-break:auto-phrase;}
+    .door-main .door-t{font-size:32px;}
+    .door-t a{color:var(--ink); text-decoration:none;}
+    .door-t a:hover{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:6px;}
+    .door-d{font-size:15px; line-height:1.85; color:var(--ink-soft); margin:0 0 18px;}
+    .door-links{list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+    .door-links a{display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:48px; padding:10px 0; border-bottom:1px solid var(--line); color:var(--ink); font-size:15px; font-weight:700; text-decoration:none;}
+    .door-links a span{color:var(--accent);}
+    .door-links a:hover{color:var(--green); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px;}
+    .door-links-s{border-top:0; display:flex; flex-wrap:wrap; column-gap:0;}
+    .door-links-s li{display:flex; align-items:center;}
+    .door-links-s li:not(:last-child)::after{content:'・'; color:var(--ink-soft); padding:0 4px;}
+    .door-links-s a{display:inline-flex; min-height:44px; padding:0; border-bottom:0; font-size:14.5px; font-weight:400; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:4px;}
+    .door{display:flex; flex-direction:column;}
+    .door-more{margin-top:auto; padding-top:14px; align-self:flex-start;}
+    .door-btn{margin-top:auto; align-self:flex-start;}
+    .door-main .door-links{margin-bottom:28px;}
+    .door-more{display:inline-block; padding-bottom:10px; font-size:14px; font-weight:700; color:var(--green); text-decoration:underline; text-underline-offset:4px;}
+    .door-more:hover{color:var(--accent);}
+    .door-lecturer{display:flex; justify-content:space-between; align-items:center; gap:18px; margin-top:18px; padding:18px 0; border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong);}
+    .door-lecturer p{margin:0; font-size:14.5px; line-height:1.8; color:var(--ink-soft);}
+    .door-lecturer-k{display:inline-block; margin-right:14px; font-weight:700; color:var(--ink);}
+    .door-lecturer a{flex:0 0 auto; padding:10px 0; font-size:14px; font-weight:700; color:var(--green); text-decoration:underline; text-underline-offset:4px;}
+    @media (max-width: 860px){
+      .door-grid{grid-template-columns:1fr;}
+      .door-main{grid-row:auto; padding:26px 22px;}
+      .door{padding:22px;}
+      .door-main .door-t{font-size:26px;}
+      .door-lecturer{flex-direction:column; align-items:flex-start; gap:4px;}
+    }
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：欄ごとに白と生成りを交互にする（DESIGN.md「背景の使い分け」） */
     .section-tight, #services, #cases{background:#ffffff;}
@@ -863,7 +898,7 @@
           <h1><span>企業経営に、</span><span>静かな推進力を。</span></h1>
           <p class="lead">経営戦略を考えるだけで終わらせず、販路開拓、人材育成、研修、補助金活用まで。ダーマツコンサルティングは、経営者の構想を現場で動くかたちへと整え、実行まで丁寧に伴走します。</p>
           <div class="entry-grid">
-            <a href="#services" class="entry">
+            <a href="/keieisha" class="entry">
               <span class="entry-k">経営者の方へ</span>
               <span class="entry-t">経営の相談をしたい</span>
               <span class="entry-d">戦略・販路開拓・人材育成・補助金活用</span>
@@ -960,67 +995,59 @@
       </div>
     </section>
 
-    <section class="section services-area" id="services">
+    <section class="section" id="services" aria-labelledby="services-h">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <h2>支援内容</h2>
+            <span class="eyebrow">ご相談の入口</span>
+            <h2 id="services-h">どなたからの<br>ご相談ですか</h2>
           </div>
-          <p>戦略の設計、売れる仕組みづくり、動ける人材の育成、そして講師業を支えるコンテンツづくりまで。単発のご相談でも、中長期の伴走でも、ご状況に応じて支援内容を設計します。</p>
+          <p>経営者の方、支援機関のご担当者さま、企業の研修ご担当者さまで、ご案内するページを分けています。</p>
         </div>
 
-        <div class="services-banner reveal"><picture><source type="image/webp" srcset="images/services-hero-640.webp 640w, images/services-hero-1024.webp 1024w" sizes="(max-width: 1180px) 100vw, 1180px"><img loading="lazy" decoding="async" width="1024" height="472" src="images/services-hero.jpg" alt="登壇するダーマツコンサルティング代表 松田周司" /></picture></div>
+        <div class="door-grid">
+          <article class="door door-main">
+            <p class="door-k">中小企業・小規模事業者の</p>
+            <h3 class="door-t"><a href="/keieisha">経営者の方へ</a></h3>
+            <p class="door-d">銀行に提出する経営計画づくりや、販路開拓・営業のご相談をお受けしています。初回のご相談は無料です（おおむね2時間）。</p>
+            <ul class="door-links">
+              <li><a href="/keiei">経営計画・事業計画づくり<span aria-hidden="true">→</span></a></li>
+              <li><a href="/hanbai">販路開拓・営業強化<span aria-hidden="true">→</span></a></li>
+              <li><a href="/cases">支援事例（会社名は伏せています）<span aria-hidden="true">→</span></a></li>
+              <li><a href="/faq#faq-owner">料金・進め方などのよくある質問<span aria-hidden="true">→</span></a></li>
+            </ul>
+            <a class="btn btn-primary door-btn" href="/keieisha">経営者の方へのご案内を見る</a>
+          </article>
 
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <span class="index">01</span>
-            <h3>経営戦略・事業計画</h3>
-            <p>現状分析から課題整理、中長期の方向性づくり、事業計画の言語化まで。経営者の頭の中にある構想を、社内外に伝わる戦略へと整えます。</p>
-<div class="service-foot"><a class="service-more" href="/keiei">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（3件）</summary><ul class="service-links"><li><a href="/cases#case1">支援事例：経営改善計画づくり →</a></li><li><a href="/cases#case3">支援事例：経営診断と戦略的な提言 →</a></li><li><a href="/column-senryaku">コラム：戦略を策定している場合ではない!? →</a></li></ul></details></div>
+          <article class="door">
+            <p class="door-k">商工会議所・商工会・支援機関の</p>
+            <h3 class="door-t"><a href="/shienkikan">支援機関の皆様へ</a></h3>
+            <ul class="door-links door-links-s">
+              <li><a href="/sougyou">創業塾の企画と講師</a></li>
+              <li><a href="/keikaku">経営計画策定セミナー</a></li>
+              <li><a href="/hattatsu">経営発達支援計画の事業支援</a></li>
+              <li><a href="/training">講演・研修テーマ</a></li>
+            </ul>
+            <a class="door-more" href="/shienkikan">支援機関の皆様へのご案内を見る →</a>
           </article>
-          <article class="service-card reveal">
-            <span class="index">02</span>
-            <h3>販路開拓・営業強化</h3>
-            <p>新規顧客の獲得、新市場への展開、営業活動の見直しなど、「売るための筋道」を明確にし、現場で動く打ち手まで伴走します。</p>
-<div class="service-foot"><a class="service-more" href="/hanbai">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（2件）</summary><ul class="service-links"><li><a href="/cases#case2">支援事例：販売チャネルと組織の立て直し →</a></li><li><a href="/hanro">売れるものづくり・販路開拓セミナー →</a></li></ul></details></div>
-          </article>
-          <article class="service-card reveal">
-            <span class="index">03</span>
-            <h3>人材育成・研修</h3>
-            <p>戦略を実行できる人材を育てるために、階層別研修、幹部候補育成、プレゼンテーション研修などを、課題に合わせて設計します。</p>
-<div class="service-foot"><a class="service-more" href="/training">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（2件）</summary><ul class="service-links"><li><a href="/naisei">研修内製化支援（社内研修づくり） →</a></li><li><a href="/column-kyouiku-sekkei">コラム：社内研修をつくるための3つの理論 →</a></li></ul></details></div>
-          </article>
-          <article class="service-card reveal">
-            <span class="index">04</span>
-            <h3>講演・補助金活用支援</h3>
-            <p>商工会議所・金融機関・支援機関向けのセミナー登壇に加え、補助金を活用する事業計画づくりをお手伝いします。申請書の作成代行ではなく、経営者ご自身が書き上げる計画を一緒に整えます。</p>
-<div class="service-foot"><a class="service-more" href="/shienkikan">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（3件）</summary><ul class="service-links"><li><a href="/koushi">講師紹介文と写真（告知用） →</a></li><li><a href="/column-hojokin">コラム：補助金のための事業計画は、なぜ実行されないのか →</a></li><li><a href="/faq#faq-owner">よくある質問（補助金のご相談について） →</a></li></ul></details></div>
+
+          <article class="door">
+            <p class="door-k">企業の人事・研修の</p>
+            <h3 class="door-t"><a href="/naisei">研修のご担当者へ</a></h3>
+            <ul class="door-links door-links-s">
+              <li><a href="/naisei">研修内製化支援</a></li>
+              <li><a href="/trainer">社内トレーナー養成プログラム</a></li>
+              <li><a href="/ojt">OJT・新入社員研修</a></li>
+              <li><a href="/naisei#themes">そのほかの研修テーマ</a></li>
+            </ul>
+            <a class="door-more" href="/naisei">研修のご担当者へのご案内を見る →</a>
           </article>
         </div>
 
-        <article class="service-feature reveal">
-          <div>
-            <span class="index">05</span>
-            <h3>研修・セミナー講師向け<br>コンテンツ作成支援</h3>
-            <p>研修の全体構成、訓練主題の明確化、ハンドアウトの作成、説明用スライド資料、話す内容をまとめたスクリプトまで。研修・セミナーの登壇を控えた講師の方が、一人で抱え込みがちなコンテンツづくりに伴走します。</p>
-            <div class="service-foot"><a class="service-more" href="/naisei">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連ページ（3件）</summary><ul class="service-links"><li><a href="/trainer">社内トレーナー養成プログラム（全6回） →</a></li><li><a href="/training">講演・研修テーマの一覧 →</a></li><li><a href="/column-kyouiku-sekkei">コラム：社内研修をつくるための3つの理論 →</a></li></ul></details></div>
-          </div>
-          <div class="feature-sources">
-            <div class="feature-source">
-              <span class="k">理論</span>
-              <div class="v">MBAで培った理論構成力を、研修の骨格づくりに生かします。</div>
-            </div>
-            <div class="feature-source">
-              <span class="k">伝え方</span>
-              <div class="v">グローバルプレゼンテーション協会で磨いたプレゼンテーションスキルを、伝わるスライド・話し方に反映します。</div>
-            </div>
-            <div class="feature-source">
-              <span class="k">課題抽出</span>
-              <div class="v">コンサルティング現場で鍛えた課題抽出力で、受講者に響く訓練主題を見極めます。</div>
-            </div>
-          </div>
-        </article>
-        <p class="services-faq" style="margin-top:28px; font-size:14.5px; color:var(--ink-soft);">料金や進め方は、<a href="/faq" style="text-decoration:underline; font-weight:700;">よくある質問</a>をご覧ください。</p>
+        <div class="door-lecturer">
+          <p><span class="door-lecturer-k">研修・セミナーの講師の方へ</span>研修の全体構成、ハンドアウト、スライド、話す内容の台本まで、登壇前のコンテンツづくりをお手伝いします。</p>
+          <a href="/contact">ご相談はこちら →</a>
+        </div>
       </div>
     </section>
 
