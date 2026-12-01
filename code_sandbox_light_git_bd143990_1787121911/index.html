@@ -29,7 +29,7 @@
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","@id":"https://dmtc-biz.com/#website","url":"https://dmtc-biz.com/","name":"ダーマツコンサルティング","alternateName":["松田周司 中小企業診断士事務所","Da-matsu Consulting"],"inLanguage":"ja","publisher":{"@id":"https://dmtc-biz.com/#org"}},
     {"@type":"ProfessionalService","@id":"https://dmtc-biz.com/#org","name":"ダーマツコンサルティング","alternateName":["松田周司 中小企業診断士事務所","Da-matsu Consulting"],"url":"https://dmtc-biz.com/","image":"https://dmtc-biz.com/images/ogp.jpg","logo":"https://dmtc-biz.com/images/damatsu-logo.png","description":"中小企業診断士 松田周司による経営コンサルティング。経営戦略、販路開拓、人材育成、講演・研修、補助金活用を支援。","foundingDate":"1996","founder":{"@id":"https://dmtc-biz.com/#matsuda"},"address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"岡山県","addressLocality":"岡山市北区"},"areaServed":[{"@type":"AdministrativeArea","name":"岡山県"},{"@type":"Country","name":"日本"}],"hasMap":"https://share.google/ZuFpXUfzhDyEG0DGn","sameAs":["https://share.google/ZuFpXUfzhDyEG0DGn","https://note.com/damatsucon","https://lin.ee/iVjM74Q"],"knowsAbout":["経営戦略","経営計画","販路開拓","人材育成","創業支援","補助金活用","企業研修","リーダーシップ"]},
-    {"@type":"Person","@id":"https://dmtc-biz.com/#matsuda","name":"松田 周司","alternateName":["松田周司","まつだ しゅうじ"],"jobTitle":"中小企業診断士・経営コンサルタント（岡山）","url":"https://dmtc-biz.com/","image":"https://dmtc-biz.com/images/hero-photo.jpg","worksFor":{"@id":"https://dmtc-biz.com/#org"},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"中小企業診断士"},{"@type":"EducationalOccupationalCredential","name":"修士（経営学）"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"岡山大学大学院"},{"@type":"CollegeOrUniversity","name":"東京理科大学"}],"sameAs":["https://note.com/damatsucon"]}
+    {"@type":"Person","@id":"https://dmtc-biz.com/#matsuda","name":"松田 周司","alternateName":["松田周司","まつだ しゅうじ"],"jobTitle":"中小企業診断士・経営コンサルタント（岡山）","url":"https://dmtc-biz.com/profile","image":"https://dmtc-biz.com/images/portrait.jpg","worksFor":{"@id":"https://dmtc-biz.com/#org"},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"中小企業診断士"},{"@type":"EducationalOccupationalCredential","name":"修士（経営学）"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"岡山大学大学院"},{"@type":"CollegeOrUniversity","name":"東京理科大学"}],"sameAs":["https://note.com/damatsucon"]}
   ]}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -743,6 +743,10 @@
       .feature-band{grid-template-columns:1fr; gap:28px;}
       .fb-bar div{height:30px; font-size:0;}
     }
+    .profile-photo-portrait{aspect-ratio:3 / 4 !important; max-width:440px;}
+    .profile-photo-portrait img{object-position:center top;}
+    .approach-note{margin-top:28px; font-size:15px; line-height:1.9; color:var(--ink-soft);}
+    .approach-note a{margin-left:8px; font-weight:700; color:var(--green); border-bottom:1px solid currentColor; padding-bottom:1px;}
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -759,13 +763,13 @@
         <span></span>
       </button>
       <nav class="nav" id="siteNav">
-        <a href="#profile">プロフィール</a>
+        <a href="/profile">プロフィール</a>
         <a href="#philosophy">仕事観</a>
         <a href="#services">支援内容</a>
         <a href="/cases">支援事例</a>
         <a href="#achievements">実績</a>
         <a href="/shienkikan">支援機関の皆様へ</a>
-        <a href="#publications">著書・論文</a>
+        <a href="/profile#publications">著書・論文</a>
         <a href="/column" target="_blank" rel="noopener">コラム</a>
         <a href="#contact" class="cta">ご相談はこちら</a>
       </nav>
@@ -863,7 +867,7 @@
 
         <div class="profile-grid">
           <div class="reveal">
-            <a class="profile-photo profile-photo-link" href="/cardwork" aria-label="付箋を使ったカードワーク（KJ法）の紹介ページへ"><picture><source type="image/webp" srcset="images/profile-photo-640.webp 640w, images/profile-photo-1024.webp 1024w" sizes="(max-width: 1080px) 100vw, 640px"><img loading="lazy" decoding="async" width="1024" height="576" src="images/profile-photo.jpg" alt="付箋を使ったミーティングのイメージ" style="max-width:100%;" /></picture><span class="profile-photo-cap">付箋で考えを引き出す「カードワーク（KJ法）」とは →</span></a>
+            <a class="profile-photo profile-photo-link profile-photo-portrait" href="/profile" aria-label="松田周司の詳しいプロフィールへ"><picture><source type="image/webp" srcset="images/portrait-600.webp 600w, images/portrait-900.webp 900w" sizes="(max-width: 1080px) 80vw, 440px"><img loading="lazy" decoding="async" width="900" height="1200" src="images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture><span class="profile-photo-cap">詳しいプロフィールを見る →</span></a>
           </div>
 
           <div class="profile-copy reveal">
@@ -873,10 +877,7 @@
             </div>
 
             <div class="body">
-              <p>東京理科大学 理工学部 経営工学科を卒業後、百貨店での勤務を経て1996年に経営コンサルタントとして独立。1998年に中小企業診断士として登録し、以来約30年にわたり、中小企業の経営戦略、販路開拓、組織づくり、人材育成に携わってきました。</p>
-              <p>その後、経営コンサルティング会社にて経営指導の実務経験を重ね、執行役員としてエグゼクティブ・コンサルタントの立場から中小企業の経営指導にも従事。実務の現場で得た知見を積み重ねてきました。</p>
-              <p>岡山大学大学院 経営政策科学専攻にて修士（経営学）を取得。修士論文では中小製造業の持続的競争優位をテーマに研究し、実務だけでなく学術的な視点も取り入れながら、経営課題を構造的に捉えることを大切にしています。</p>
-              <p>商工会議所や支援機関、企業研修の場で登壇。岡山理科大学では非常勤講師として、プレゼンテーション、インターンシップ概論、キャリアデザインの教育にも携わっています。</p>
+              <p>東京理科大学を卒業後、百貨店勤務を経て1996年に独立。1998年に中小企業診断士として登録し、約30年にわたり中小企業の経営戦略、販路開拓、組織づくり、人材育成に携わってきました。岡山大学大学院で修士（経営学）を取得し、岡山理科大学では非常勤講師も務めています。</p>
             </div>
 
             <div class="detail-list">
@@ -890,13 +891,15 @@
               </div>
               <div class="detail-item">
                 <span class="label">対応形式</span>
-                <div class="value">オンライン / 訪問ともに全国対応</div>
+                <div class="value">オンラインは全国対応 / 訪問は応相談</div>
               </div>
               <div class="detail-item">
                 <span class="label">得意領域</span>
                 <div class="value">戦略立案・販路開拓・人材育成・講師登壇・補助金支援</div>
               </div>
             </div>
+
+            <p><a class="btn btn-secondary" href="/profile">詳しいプロフィールと著書・論文 →</a></p>
           </div>
         </div>
       </div>
@@ -1016,6 +1019,7 @@
             <p>現場で無理なく動かせる施策へと変換し、実行と改善を支援します。研修や会議の場づくりまで含めて対応可能です。</p>
           </div>
         </div>
+        <p class="approach-note">現場の打ち合わせでは、付箋を使った「カードワーク（KJ法）」で、社員の皆さんの考えを引き出して整理します。<a href="/cardwork">カードワークとは →</a></p>
       </div>
     </section>
 
@@ -1138,34 +1142,6 @@
             <div class="timeline-item"><div class="year">連携事業</div><div class="text">戦略的大学連携支援プログラム「ビジネスマインド集中講座」担当、岡山県教育庁委託「ハイスクールカンパニー運営事業」に従事</div></div>
             <div class="timeline-item"><div class="year">理事</div><div class="text">グローバルプレゼンテーション協会 理事として運営に参画</div></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="publications">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <h2>著書・論文</h2>
-          </div>
-          <p>実務で得た知見は、ケース教材や論文というかたちでも発信してきました。</p>
-        </div>
-
-        <div class="publication-list publication-list-wide reveal">
-          <div class="publication-item publication-item-journal"><b>特別寄稿「経営計画の策定と活用 ～行ったり来たりしながら描く地図～」</b> 龍野商工会議所 会報「龍野」2026年11月号（前編）・12月号（後編）に掲載。<br>「なんとなく今年も乗り切れた」は、経営ではなく漂流かもしれません。経営計画は未来を当てる予言書ではなく、現在地と目的地を示す地図です。前編では計画づくりの6つのステップとKGI・KPIへの落とし込みを、後編では月次レビューで計画を育て、現場の気づきを戦略に変えていく方法をお伝えしています。<br><a href="pdf/tatsuno-cci-202611-keiei-keikaku-1.pdf" target="_blank" rel="noopener">前編を読む（PDF）</a>　／　後編は12月号の発行後に掲載します。</div>
-          <div class="publication-item publication-item-book">
-            <a href="https://amzn.asia/d/0bgvLU1Y" target="_blank" class="publication-cover"><img loading="lazy" decoding="async" width="353" height="500" src="images/casebook-chiiki-kigyo.jpg" alt="ケースブック地域企業の経営戦略" /></a>
-            <div class="publication-text"><a href="https://amzn.asia/d/0bgvLU1Y" target="_blank"><b>『ケースブック地域企業の経営戦略』</b></a>（大学教育出版, 2010年）に、中小製造業の事業システムを扱ったケース教材2編（単著）と、海外子会社経営に関するケース教材1編（共著）を寄稿。</div>
-          </div>
-          <div class="publication-item publication-item-book">
-            <a href="https://amzn.asia/d/08qKgso9" target="_blank" class="publication-cover"><img loading="lazy" decoding="async" width="500" height="375" src="images/da-matsu-everywhere.jpg" alt="Da-matsu EVERYWHERE" /></a>
-            <div class="publication-text"><a href="https://amzn.asia/d/08qKgso9" target="_blank"><b>『Da-matsu EVERYWHERE』</b></a> 普段の経営コンサルタントとしての顔とは少し違う、くだけた語り口で、日々インプットしたことを整理しています。取り上げた内容は、大学生向けのマーケティングの講義でも題材にしています。</div>
-          </div>
-          <div class="publication-item publication-item-journal"><b>「広告産業の発展と広告代理店」</b> 関西学院大学国際学部研究会『国際学研究』創刊号（2012年、共著）に掲載。</div>
-        </div>
-
-        <div class="reveal" style="text-align:center; margin-top:34px;">
-          <a href="/column" target="_blank" rel="noopener" class="btn btn-secondary">コラムを読む</a>
         </div>
       </div>
     </section>
