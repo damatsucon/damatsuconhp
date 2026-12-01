@@ -11,7 +11,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>研修内製化支援（社内研修の設計・教材づくり） | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング</title>
-  <meta name="description" content="社内研修・勉強会を自社で実施できるように。岡山の中小企業診断士 松田周司が、研修のゴール設定から構成・ワーク・教材・社内講師の台本までを一緒に設計し、研修の内製化を支援します。" />
+  <meta name="description" content="社内研修・勉強会を自社で実施できるように。岡山の中小企業診断士 松田周司が、研修のゴール設定から構成・ワーク・教材・社内講師の台本までを一緒に設計し、社内トレーナー（社内講師）の養成まで、研修の内製化を支援します。" />
   <link rel="canonical" href="https://dmtc-biz.com/naisei" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="apple-touch-icon" href="images/favicon.png" />
@@ -113,6 +113,47 @@
     .num-v .pre{font-size:18px; margin-right:2px;}
     .num p{font-size:13.5px; line-height:1.7; color:var(--ink-soft); margin-top:10px;}
     @media (max-width: 860px){ .nums{grid-template-columns:1fr; gap:10px;} .num-v{font-size:38px;} }
+    /* 研修内製化支援ページ専用：問題の構造（ロジック・ツリー） */
+    .lt{display:grid; grid-template-columns:1fr 2.4fr 1fr; gap:28px; align-items:center; margin-top:20px;}
+    .lt-root,.lt-node,.lt-goal{font-family:var(--serif); font-weight:700; font-size:16px; line-height:1.5; border-radius:14px; padding:16px; text-align:center; position:relative;}
+    .lt-root{background:var(--bg-deep);}
+    .lt-mid{display:grid; gap:16px; position:relative;}
+    .lt-mid::before{content:""; position:absolute; left:-16px; top:25%; bottom:25%; border-left:2px solid var(--line-strong);}
+    .lt-branch{display:grid; grid-template-columns:1fr 1.2fr; gap:16px; align-items:center; position:relative;}
+    .lt-branch::before{content:""; position:absolute; left:-16px; top:50%; width:16px; border-top:2px solid var(--line-strong);}
+    .lt-node{background:var(--bg);}
+    .lt-tag{display:block; font-family:var(--sans); font-size:11px; letter-spacing:.06em; color:var(--accent); margin-bottom:4px;}
+    .lt-leaves{list-style:none; padding:0; margin:0; display:grid; gap:8px;}
+    .lt-leaves li{font-size:14px; line-height:1.6; border:1px solid var(--line-strong); border-radius:10px; padding:10px 12px; background:var(--white);}
+    .lt-goal{background:var(--green); color:#fff;}
+    .lt-goal .lt-tag{color:var(--accent-soft);}
+    .lt-goal::before{content:"→"; position:absolute; left:-24px; top:50%; transform:translateY(-50%); color:var(--accent); font-size:20px;}
+    @media (max-width: 860px){
+      .lt{grid-template-columns:1fr; gap:14px;}
+      .lt-mid::before,.lt-branch::before{display:none;}
+      .lt-branch{grid-template-columns:1fr; gap:8px; background:var(--bg); border-radius:14px; padding:12px;}
+      .lt-node{padding:6px; background:none;}
+      .lt-goal::before{content:"↓"; left:50%; top:-20px; transform:translateX(-50%);}
+      .lt-goal{margin-top:10px;}
+    }
+    /* 研修内製化支援ページ専用：社内トレーナー養成プログラム */
+    .tp-spec{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 22px;}
+    .tp-spec div{background:var(--bg); border-radius:12px; padding:14px 16px;}
+    .tp-spec dt{font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.06em; margin-bottom:4px;}
+    .tp-spec dd{margin:0; font-size:14px; line-height:1.7;}
+    .tp{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+    .tp-item{border:1px solid var(--line-strong); border-radius:14px; padding:18px 18px 20px; background:var(--white);}
+    .tp-item.is-last{background:var(--green); color:#fff; border-color:transparent;}
+    .tp-n{font-family:var(--serif); font-size:13px; font-weight:700; color:var(--accent); letter-spacing:.06em;}
+    .tp-item.is-last .tp-n{color:var(--accent-soft);}
+    .tp-item h3{font-family:var(--serif); font-size:19px; font-weight:700; line-height:1.4; margin:4px 0 8px;}
+    .tp-aim{font-size:13.5px; line-height:1.7; color:var(--ink-soft); padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line);}
+    .tp-item.is-last .tp-aim{color:rgba(255,255,255,.8); border-bottom-color:rgba(255,255,255,.25);}
+    .tp-item ul{list-style:none; padding:0; margin:0;}
+    .tp-item li{font-size:14px; line-height:1.65; padding:3px 0 3px 16px; position:relative;}
+    .tp-item li::before{content:""; position:absolute; left:2px; top:11px; width:6px; height:6px; border-radius:50%; background:var(--accent);}
+    .tp-item.is-last li::before{background:var(--accent-soft);}
+    @media (max-width: 860px){ .tp-spec,.tp{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
@@ -158,11 +199,13 @@
         <nav class="case-index" aria-label="このページの内容">
           <a href="#trouble"><span class="n">01</span><span class="ttl">こんなことでお困りでは</span></a>
           <a href="#idea"><span class="n">02</span><span class="ttl">考え方</span></a>
-          <a href="#steps"><span class="n">03</span><span class="ttl">進め方の5つのステップ</span></a>
-          <a href="#example"><span class="n">04</span><span class="ttl">設計例：60分の社内勉強会</span></a>
-          <a href="#menu"><span class="n">05</span><span class="ttl">支援メニュー</span></a>
-          <a href="#reason"><span class="n">06</span><span class="ttl">お手伝いできる理由</span></a>
-          <a href="#faq"><span class="n">07</span><span class="ttl">よくあるご質問</span></a>
+          <a href="#why"><span class="n">03</span><span class="ttl">研修の効果が出ない理由</span></a>
+          <a href="#steps"><span class="n">04</span><span class="ttl">進め方の5つのステップ</span></a>
+          <a href="#example"><span class="n">05</span><span class="ttl">設計例：60分の社内勉強会</span></a>
+          <a href="#menu"><span class="n">06</span><span class="ttl">支援メニュー</span></a>
+          <a href="#trainer"><span class="n">07</span><span class="ttl">社内トレーナー養成プログラム</span></a>
+          <a href="#reason"><span class="n">08</span><span class="ttl">お手伝いできる理由</span></a>
+          <a href="#faq"><span class="n">09</span><span class="ttl">よくあるご質問</span></a>
         </nav>
 
         <div class="case-list">
@@ -179,6 +222,7 @@
                 <li>社内勉強会を始めたが、話す側が一方的に説明して終わっている</li>
                 <li>新入社員研修やOJTの中身が、前年の資料の使い回しになっている</li>
                 <li>研修担当を任されたが、本業と兼務で、設計に時間をかけられない</li>
+                <li>研修を受けたその場では分かっても、職場に戻るとフォローがなく、元のやり方に戻ってしまう</li>
               </ul>
               <p style="margin-top:12px;">原因は、教える中身よりも「どう教えるか」の設計がないことにある場合がほとんどです。</p>
             </div>
@@ -191,15 +235,45 @@
             </header>
             <div class="case-block">
               <span class="k"></span>
-              <p>スライドづくりから始めた研修は、たいてい話す側の説明会になります。先に決めるのは、「終わったあと、受講者が現場で何をできるようになっていればよいか」です。そこから逆算して、話すこと、やってみること、振り返ることを時間内に配置します。</p>
+              <p>人材育成は、精神論や「なりゆき任せのOJT」で済ませるものではなくなりました。社員の知識・能力と、それを高めて生かす仕組みは、ライバルから見えにくく、まねされにくい競争力の源泉です。経営戦略と人材育成を結びつけて進める考え方を、戦略的人的資源管理（戦略的HRM）といいます。研修も、経営戦略の実現に必要なことから逆算して企画するものです。</p>
+              <p style="margin-top:12px;">スライドづくりから始めた研修は、たいてい話す側の説明会になります。先に決めるのは、「終わったあと、受講者が現場で何をできるようになっていればよいか」です。そこから逆算して、話すこと、やってみること、振り返ることを時間内に配置します。</p>
               <p style="margin-top:12px;">中身は貴社の現場が一番よく知っています。私の役割は、その中身を伝わる形に組み立てることと、社内講師が自信を持って前に立てるようにすることです。教材だけでなく、講師役の台本や進行の手引きまで残し、私がいなくても研修を続けられる状態をゴールにします。</p>
               <p style="margin-top:12px;">これまでも、お客様のご要望を受けて、企業の管理職向けに部下への教え方の研修を行うなど、この仕事をお引き受けしてきました。「教え方」を学びたいというご相談が増えてきたことから、あらためてサービスとしてまとめました。</p>
             </div>
           </article>
 
-          <article class="case" id="steps">
+          <article class="case" id="why">
             <header class="case-head">
               <span class="case-n">03</span>
+              <h2 class="theme-h">研修の効果が出ない理由</h2>
+            </header>
+            <div class="case-block">
+              <span class="k"></span>
+              <p>OJTもOff-JT（集合研修）も実施しているのに、効果が限られている。多くの企業に共通するこの問題を分解すると、「そもそも内容が理解しにくい」と「内容が職場に定着しない」の2つに行き着きます。</p>
+            </div>
+            <div class="lt" role="group" aria-label="問題の構造。研修の効果が限られている原因は、理解しにくいこと（内容の検討不足、伝え方が合っていない）と、定着しにくいこと（現場でのフォロー不足、OJTに計画性がない）。解くべき課題は社内トレーナーの養成。">
+              <div class="lt-root">研修の効果が<br>限られている</div>
+              <div class="lt-mid">
+                <div class="lt-branch">
+                  <div class="lt-node"><span class="lt-tag">原因 1</span>内容が<br>理解しにくい</div>
+                  <ul class="lt-leaves"><li>内容の検討が不十分</li><li>伝え方が合っていない</li></ul>
+                </div>
+                <div class="lt-branch">
+                  <div class="lt-node"><span class="lt-tag">原因 2</span>内容が<br>定着しにくい</div>
+                  <ul class="lt-leaves"><li>現場でのフォローが乏しい</li><li>OJTに計画性がない</li></ul>
+                </div>
+              </div>
+              <div class="lt-goal"><span class="lt-tag">解くべき課題</span>社内トレーナーの<br>養成</div>
+            </div>
+            <div class="case-block" style="margin-top:20px;">
+              <span class="k"></span>
+              <p>4つの原因に共通する打ち手は、現場の仕事に精通し、OJTと集合研修の両方に関われる教え手、つまり社内トレーナー（社内講師）を育てることです。教える内容を整理する力、伝える力、そして職場に戻ってからのフォローと計画的なOJTを、社内の人が担えるようにします。</p>
+            </div>
+          </article>
+
+          <article class="case" id="steps">
+            <header class="case-head">
+              <span class="case-n">04</span>
               <h2 class="theme-h">進め方の5つのステップ</h2>
             </header>
             <div class="nzf">
@@ -220,7 +294,7 @@
 
           <article class="case" id="example">
             <header class="case-head">
-              <span class="case-n">04</span>
+              <span class="case-n">05</span>
               <h2 class="theme-h">設計例：60分の社内勉強会</h2>
             </header>
             <div class="case-block">
@@ -244,7 +318,7 @@
 
           <article class="case" id="menu">
             <header class="case-head">
-              <span class="case-n">05</span>
+              <span class="case-n">06</span>
               <h2 class="theme-h">支援メニュー</h2>
             </header>
             <div class="case-block">
@@ -288,9 +362,34 @@
             <p class="case-disclaimer">対応できる研修の例：新入社員研修、<a href="/ojt" style="text-decoration:underline;">OJT（部下の育て方）</a>、<a href="/training#program" style="text-decoration:underline;">現場リーダー研修</a>、<a href="/presentation" style="text-decoration:underline;">企画力・資料作成</a>、社内勉強会・ノウハウ共有会。費用は内容を伺ったうえでお見積もりします。</p>
           </article>
 
+          <article class="case" id="trainer">
+            <header class="case-head">
+              <span class="case-n">07</span>
+              <h2 class="theme-h">社内トレーナー養成プログラム（全6回）</h2>
+            </header>
+            <div class="case-block">
+              <span class="k"></span>
+              <p>研修を一つ作るだけでなく、社内で研修を企画し、教え、職場で定着させられる人を育てたい企業向けのプログラムです。月に1回、半日の研修を6か月続け、回ごとの課題に取り組みながら、少しずつ身につけていきます。</p>
+            </div>
+            <dl class="tp-spec">
+              <div><dt>対象</dt><dd>社内トレーナー・社内講師（その候補の方）</dd></div>
+              <div><dt>期間</dt><dd>約6か月（半日・約3時間 × 月1回 × 6回）</dd></div>
+              <div><dt>進め方</dt><dd>講義、個人ワーク・グループワーク、ロールプレイ、課題への取り組みとフィードバック</dd></div>
+            </dl>
+            <ol class="tp">
+              <li class="tp-item"><span class="tp-n">第1回</span><h3>キックオフ</h3><p class="tp-aim">目指すトレーナー像を明らかにし、心構えを新たにする</p><ul><li>戦略的HRMとは</li><li>トレーナー（研修講師）の技術とは</li><li>ワーク：こんな社内トレーナーを目指す（カードワークを体験）</li></ul></li>
+              <li class="tp-item"><span class="tp-n">第2回</span><h3>何を伝えるのか</h3><p class="tp-aim">教える内容を具体的に整理する方法を身につける</p><ul><li>ロジカルシンキングの2つの道具（ロジック・ツリーとフレームワーク）</li><li>ワーク：カードワークで研修の内容を検討する</li></ul></li>
+              <li class="tp-item"><span class="tp-n">第3回</span><h3>どう伝えるのか</h3><p class="tp-aim">具体的な教え方を身につける</p><ul><li>プレゼンテーションの基礎</li><li>スライド・配布資料づくりの基礎</li><li>講義、グループワーク、ゲーム、アクティブ・ラーニングなどの使い分け</li></ul></li>
+              <li class="tp-item"><span class="tp-n">第4回</span><h3>どのように話すのか</h3><p class="tp-aim">好印象で、伝わる話し方を身につける</p><ul><li>声を鍛える</li><li>相手に届く話し方</li><li>話し方のクセを見直す</li><li>ワーク：研修中の会話の好感度を上げる</li></ul></li>
+              <li class="tp-item"><span class="tp-n">第5回</span><h3>OJTをどう進めるか</h3><p class="tp-aim">職場での指導を、体系的・計画的に進める方法を身につける</p><ul><li>リーダーシップの2つの目的</li><li>受講者のやる気をどう高めるか</li><li>OJT計画書の考え方</li><li>ワーク：「努力の見える化シート」をつくる</li></ul></li>
+              <li class="tp-item is-last"><span class="tp-n">第6回</span><h3>仕上げ：模擬研修</h3><p class="tp-aim">第1〜5回の内容を応用し、定着させる</p><ul><li>社内トレーナー用のチェックリストづくり</li><li>自分らしい表情・目線・ジェスチャー</li><li>ワーク：模擬研修（ロールプレイ）</li><li>社内トレーナーとしての決意表明</li></ul></li>
+            </ol>
+            <p class="case-disclaimer">回数、時間、日程、会場はご要望に合わせて調整します。あわせて、社内トレーナーが教えるときの拠り所となる「社内マニュアルづくり」に取り組むと、現場のノウハウを言葉にして残すことができ、効果がさらに高まります。</p>
+          </article>
+
           <article class="case" id="reason">
             <header class="case-head">
-              <span class="case-n">06</span>
+              <span class="case-n">08</span>
               <h2 class="theme-h">お手伝いできる理由</h2>
             </header>
             <div class="nums">
@@ -309,12 +408,13 @@
 
           <article class="case" id="faq">
             <header class="case-head">
-              <span class="case-n">07</span>
+              <span class="case-n">09</span>
               <h2 class="theme-h">よくあるご質問</h2>
             </header>
             <div class="theme-rows">
               <div class="theme-row"><span class="k">社員が少ない会社でも頼めますか</span><p>はい。受講者が数名でも、毎年繰り返す研修なら内製化する意味があります。</p></div>
               <div class="theme-row"><span class="k">教える内容がまだ固まっていません</span><p>問題ありません。ベテランの方への聞き取りからご一緒します。</p></div>
+              <div class="theme-row"><span class="k">研修をつくるより、教える人を育てたいのですが</span><p>「社内トレーナー養成プログラム（全6回）」をご用意しています。内容の整理、伝え方、話し方、OJTの進め方を順に身につけ、最後に模擬研修で仕上げます。</p></div>
               <div class="theme-row"><span class="k">研修当日の講師もお願いできますか</span><p>初回だけ私が講師を務め、社内講師の方に見ていただくこともできます。次回からは社内で実施していただく形をおすすめしています。</p></div>
               <div class="theme-row"><span class="k">資料やテキストの作成だけでも頼めますか</span><p>資料を代わりに作るだけのお仕事はお受けしていません。資料は研修の目的や流れから決まるものなので、ご依頼をいただくと、結局は研修全体を一緒に見直すことになります。その分、使い続けられる研修になります。</p></div>
               <div class="theme-row"><span class="k">岡山以外でも対応できますか</span><p>打ち合わせはオンラインでも行えます。研修当日の訪問についてはご相談ください。</p></div>
