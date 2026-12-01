@@ -251,6 +251,25 @@
     .service-links{list-style:none; margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--line); display:grid; gap:8px;}
     .service-links a{font-size:14px; font-weight:700; color:var(--green); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s ease;}
     .service-links a:hover{border-bottom-color:currentColor;}
+    .service-card{display:flex; flex-direction:column;}
+    .service-foot{margin-top:auto; padding-top:18px;}
+    .service-card .service-foot{border-top:1px solid var(--line); margin-top:auto;}
+    .service-card p{margin-bottom:0;}
+    .service-more{display:inline-block; font-size:15px; font-weight:700; color:var(--green); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:1px;}
+    .service-more:hover{color:var(--accent);}
+    .service-rel{margin-top:12px;}
+    .service-rel summary{cursor:pointer; list-style:none; font-size:13px; color:var(--muted, #7a7368); display:inline-flex; align-items:center; gap:6px;}
+    .service-rel summary::-webkit-details-marker{display:none;}
+    .service-rel summary::after{content:"＋"; font-size:12px;}
+    .service-rel[open] summary::after{content:"－";}
+    .service-rel summary:hover{color:var(--ink);}
+    .service-rel .service-links{margin-top:10px; padding-top:0; border-top:0;}
+    .service-feature .service-foot{padding-top:8px;}
+    .service-feature .service-more{color:#fff;}
+    .service-feature .service-more:hover{color:var(--accent-soft);}
+    .service-feature .service-rel summary{color:rgba(255,255,255,.6);}
+    .service-feature .service-rel summary:hover{color:#fff;}
+    .service-feature .service-links a{color:rgba(255,255,255,.88);}
 
     .service-feature{
       margin-top:18px; padding:36px; border-radius:28px; background:linear-gradient(135deg, var(--green) 0%, #1a2923 60%, #121916 100%);
@@ -974,25 +993,25 @@
             <span class="index">01</span>
             <h3>経営戦略・事業計画</h3>
             <p>現状分析から課題整理、中長期の方向性づくり、事業計画の言語化まで。経営者の頭の中にある構想を、社内外に伝わる戦略へと整えます。</p>
-<ul class="service-links"><li><a href="/keiei">経営計画・事業計画づくりの支援 →</a></li><li><a href="/cases#case1">支援事例：経営改善計画づくり →</a></li><li><a href="/cases#case3">支援事例：経営診断と戦略的な提言 →</a></li><li><a href="/column-senryaku">コラム：戦略を策定している場合ではない!? →</a></li></ul>
+<div class="service-foot"><a class="service-more" href="/keiei">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（3件）</summary><ul class="service-links"><li><a href="/cases#case1">支援事例：経営改善計画づくり →</a></li><li><a href="/cases#case3">支援事例：経営診断と戦略的な提言 →</a></li><li><a href="/column-senryaku">コラム：戦略を策定している場合ではない!? →</a></li></ul></details></div>
           </article>
           <article class="service-card reveal">
             <span class="index">02</span>
             <h3>販路開拓・営業強化</h3>
             <p>新規顧客の獲得、新市場への展開、営業活動の見直しなど、「売るための筋道」を明確にし、現場で動く打ち手まで伴走します。</p>
-<ul class="service-links"><li><a href="/hanbai">販路開拓・営業強化の支援 →</a></li><li><a href="/cases#case2">支援事例：販売チャネルと組織の立て直し →</a></li><li><a href="/hanro">売れるものづくり・販路開拓セミナー →</a></li></ul>
+<div class="service-foot"><a class="service-more" href="/hanbai">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（2件）</summary><ul class="service-links"><li><a href="/cases#case2">支援事例：販売チャネルと組織の立て直し →</a></li><li><a href="/hanro">売れるものづくり・販路開拓セミナー →</a></li></ul></details></div>
           </article>
           <article class="service-card reveal">
             <span class="index">03</span>
             <h3>人材育成・研修</h3>
             <p>戦略を実行できる人材を育てるために、階層別研修、幹部候補育成、プレゼンテーション研修などを、課題に合わせて設計します。</p>
-<ul class="service-links"><li><a href="/training">講演・研修テーマの一覧 →</a></li><li><a href="/naisei">研修内製化支援（社内研修づくり） →</a></li></ul>
+<div class="service-foot"><a class="service-more" href="/training">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（2件）</summary><ul class="service-links"><li><a href="/naisei">研修内製化支援（社内研修づくり） →</a></li><li><a href="/column-kyouiku-sekkei">コラム：社内研修をつくるための3つの理論 →</a></li></ul></details></div>
           </article>
           <article class="service-card reveal">
             <span class="index">04</span>
             <h3>講演・補助金活用支援</h3>
             <p>商工会議所・金融機関・支援機関向けのセミナー登壇に加え、補助金を活用する事業計画づくりをお手伝いします。申請書の作成代行ではなく、経営者ご自身が書き上げる計画を一緒に整えます。</p>
-<ul class="service-links"><li><a href="/shienkikan">支援機関の皆様へ →</a></li><li><a href="/column-hojokin">コラム：補助金のための事業計画は、なぜ実行されないのか →</a></li><li><a href="/faq#faq-owner">よくある質問（補助金のご相談について） →</a></li></ul>
+<div class="service-foot"><a class="service-more" href="/shienkikan">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連する事例・コラム（3件）</summary><ul class="service-links"><li><a href="/koushi">講師紹介文と写真（告知用） →</a></li><li><a href="/column-hojokin">コラム：補助金のための事業計画は、なぜ実行されないのか →</a></li><li><a href="/faq#faq-owner">よくある質問（補助金のご相談について） →</a></li></ul></details></div>
           </article>
         </div>
 
@@ -1001,8 +1020,7 @@
             <span class="index">05</span>
             <h3>研修・セミナー講師向け<br>コンテンツ作成支援</h3>
             <p>研修の全体構成、訓練主題の明確化、ハンドアウトの作成、説明用スライド資料、話す内容をまとめたスクリプトまで。研修・セミナーの登壇を控えた講師の方が、一人で抱え込みがちなコンテンツづくりに伴走します。</p>
-            <p>MBAで培った理論構成力、グローバルプレゼンテーション協会で磨いたプレゼンテーションスキル、そしてコンサルティングの現場で鍛えた課題抽出力。これら三つを統合し、伝わる研修・セミナー内容の策定をご支援します。</p>
-            <p><a href="/naisei" style="text-decoration:underline; font-weight:700;">中小企業の研修内製化支援について詳しく見る →</a></p>
+            <div class="service-foot"><a class="service-more" href="/naisei">詳しく見る<span aria-hidden="true"> →</span></a><details class="service-rel"><summary>関連ページ（2件）</summary><ul class="service-links"><li><a href="/training">講演・研修テーマの一覧 →</a></li><li><a href="/column-kyouiku-sekkei">コラム：社内研修をつくるための3つの理論 →</a></li></ul></details></div>
           </div>
           <div class="feature-sources">
             <div class="feature-source">
