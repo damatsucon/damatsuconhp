@@ -1,4 +1,6 @@
 /* 読み物（エディトリアル）レイアウト：研修内製化支援・社内トレーナー養成ページ用 */
+body.ed-page{background:#fff;}
+body.ed-page .site-header{background:rgba(255,255,255,.92);}
 .ed{padding:48px 0 88px;}
 .ed-back{display:inline-block; margin-bottom:28px; font-size:13px; font-weight:700; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); padding-bottom:2px;}
 .ed-hero{max-width:860px; padding-bottom:40px; border-bottom:1px solid var(--ink);}
