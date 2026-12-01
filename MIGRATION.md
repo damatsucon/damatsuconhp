@@ -19,7 +19,17 @@
    - ビルドコマンド：なし
    - 出力フォルダ：`code_sandbox_light_git_bd143990_1787121911`
 4. [x] 仮の住所（〜.pages.dev）で確認：全ページの表示、noteの新着欄、.html付き住所の転送、PDF・画像
-5. [ ] お名前.comで今のネームサーバーとDNSレコードの一覧を控える（MX・TXT・CNAMEなど全部）
+5. [x] 今のネームサーバーとDNSレコードの一覧を控える（2026-12-01）
+   - お名前.comのネームサーバー：dns1〜dns4.p07.nsone.net（＝Netlify DNS。DNSの中身はNetlifyにある）
+   - Netlify DNSのレコード（全5件）：
+     | 名前 | 種類 | 値 | 引っ越し後 |
+     |---|---|---|---|
+     | dmtc-biz.com | MX | 10 bluefrog520.sakura.ne.jp | そのまま写す（さくらメールの受信） |
+     | dmtc-biz.com | TXT | v=spf1 a:bluefrog520.sakura.ne.jp ~all | そのまま写す（なりすまし防止） |
+     | _dmarc.dmtc-biz.com | TXT | v=DMARC1; p=none; | そのまま写す（なりすまし防止） |
+     | dmtc-biz.com | NETLIFY | jolly-cuchufli-9329b2.netlify.app | Cloudflare Pages（dmtc-biz）に向け直す |
+     | www.dmtc-biz.com | NETLIFY | jolly-cuchufli-9329b2.netlify.app | Cloudflare Pagesに向け直す |
+   - 注意：Netlify DNSのゾーンは、切り替えが落ち着くまで絶対に削除しない（消すとメールも止まる）
 6. [ ] Cloudflareにドメインを追加し、読み込まれたレコードを5.の控えと1行ずつ照合
    - さくらメールのMX、SPF（TXT）、Search Console等の確認用TXT
    - サイト用のレコードはCloudflare Pagesに向ける
