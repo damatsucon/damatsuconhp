@@ -39,7 +39,8 @@ shadow: "none"
 修正を頼むときは「DESIGN.md を読んでから」と一言添えてください。
 
 ## ファイル構成
-- 公開しているのは `code_sandbox_light_git_bd143990_1787121911/` の中身（GitHub → Netlify）。
+- 公開しているのは `code_sandbox_light_git_bd143990_1787121911/` の中身（GitHub → Cloudflare Pages。2026年12月にNetlifyから移行。詳しくは MIGRATION.md）。
+- `css/column.css` を直したときは、全ページの読み込み `css/column.css?v=YYYYMMDD` の日付も新しくする（ブラウザが古い装飾ファイルを最大4時間使い続けるため）。
 - トップページは `index.html` の中の `<style>`、それ以外のページは `css/column.css` で見た目を決めている。
 - 両方の末尾に「DESIGN.md（デザイン規約）による上書き」のブロックがある。規約に関わる修正はこのブロックで行う。
 
