@@ -311,10 +311,9 @@
       position:relative; overflow:hidden; border-radius:34px; padding:44px; background:linear-gradient(135deg, var(--green) 0%, #1a2923 55%, #121916 100%);
       color:#fff; box-shadow:none;
     }
-    .cta-panel::before{content:''; position:absolute; inset:auto -80px -100px auto; width:280px; height:280px; border-radius:50%; background:rgba(255,255,255,.06);}
     .cta-panel::after{content:''; position:absolute; inset:28px; border:1px solid rgba(255,255,255,.10); border-radius:26px; pointer-events:none;}
-    .cta-grid{position:relative; z-index:2; display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:end;}
-    .cta-copy h2{font-family:var(--serif); font-size:clamp(40px, 5vw, 66px); line-height:.96; font-weight:700; letter-spacing:-.02em; margin:18px 0 18px;}
+    .cta-grid{position:relative; z-index:2; display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:start;}
+    .cta-copy h2{font-family:var(--serif); font-size:clamp(40px, 5vw, 66px); line-height:.96; font-weight:700; letter-spacing:-.02em; margin:28px 0 18px;}
     .cta-copy p{max-width:560px; color:rgba(255,255,255,.78);}
     .contact-info{display:grid; gap:14px;}
     .contact-box{padding:18px 20px; border-radius:22px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.10);}
@@ -328,6 +327,29 @@
     .btn-line{padding:9px 18px;}
     .btn-line img{height:16px; width:auto; display:block;}
     .cta-note{font-size:12px; color:rgba(255,255,255,.56); margin-top:12px;}
+    /* お問い合わせ欄（B案：顔写真＋一覧） */
+    .cta-person{display:flex; align-items:center; gap:18px; color:#fff; text-decoration:none;}
+    .cta-person picture{flex:0 0 auto;}
+    .cta-person img{width:88px; height:88px; object-fit:cover; object-position:center top; border-radius:14px; display:block;}
+    .cta-person-text{display:flex; flex-direction:column; gap:6px;}
+    .cta-person-name{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.3;}
+    .cta-person-name small{font-family:inherit; font-size:12px; font-weight:400; color:rgba(255,255,255,.65); margin-left:10px;}
+    .cta-person-msg{font-size:14px; line-height:1.7; color:rgba(255,255,255,.85);}
+    .cta-copy .contact-actions{margin-top:28px;}
+    .btn-line-green{background:#06c755; color:#fff; border-color:#06c755;}
+    .btn-line-green:hover{background:#05b34c; border-color:#05b34c;}
+    .contact-side{padding-top:6px;}
+    .contact-list{margin:0; border-top:1px solid rgba(255,255,255,.16);}
+    .contact-list > div{display:grid; grid-template-columns:7.5em 1fr; gap:16px; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.16);}
+    .contact-list dt{font-size:12px; letter-spacing:.08em; color:rgba(255,255,255,.6); padding-top:2px;}
+    .contact-list dd{margin:0; font-size:14px; line-height:1.75; color:#fff;}
+    .contact-list a, .contact-note a{color:#fff; text-decoration:underline; text-underline-offset:3px;}
+    .contact-note{margin:18px 0 0; font-size:13px; color:rgba(255,255,255,.65);}
+    .contact-note a{margin-left:6px;}
+    @media (max-width: 640px){
+      .contact-list > div{grid-template-columns:1fr; gap:4px;}
+      .cta-person img{width:72px; height:72px;}
+    }
 
     footer{padding:24px 0 42px;}
     .footer-inner{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft); border-top:1px solid rgba(31,29,26,.08); padding-top:20px;}
@@ -1164,36 +1186,28 @@
         <div class="cta-panel reveal">
           <div class="cta-grid">
             <div class="cta-copy">
+              <a class="cta-person" href="/profile">
+                <picture><source type="image/webp" srcset="images/portrait-600.webp"><img loading="lazy" decoding="async" width="600" height="800" src="images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture>
+                <span class="cta-person-text">
+                  <span class="cta-person-name">松田 周司<small>中小企業診断士</small></span>
+                  <span class="cta-person-msg">お話は私が直接伺います。<br>初回のご相談は無料です（おおむね2時間）。</span>
+                </span>
+              </a>
               <h2>ご相談・お問い合わせ</h2>
               <p>経営戦略の見直し、販路開拓の方向性整理、研修のご相談、補助金申請に向けた壁打ちまで。初期段階のご相談でも問題ありません。状況を伺いながら、進め方をご一緒に考えます。</p>
-            </div>
-            <div class="contact-info">
-              <div class="contact-box">
-                <span class="k">事務所</span>
-                <div class="v">ダーマツコンサルティング（代表：松田 周司／中小企業診断士）<br>岡山県岡山市北区</div>
-              </div>
-              <div class="contact-box">
-                <span class="k">対応エリア</span>
-                <div class="v">オンラインは全国対応 / 訪問は応相談</div>
-              </div>
-              <div class="contact-box">
-                <span class="k">料金</span>
-                <div class="v">内容に応じて個別にお見積もりします。初回のご相談は無料です（おおむね2時間）。<br><a href="/faq" style="text-decoration:underline;">よくある質問を見る →</a></div>
-              </div>
-              <div class="contact-box">
-                <span class="k">ご相談内容</span>
-                <div class="v">経営戦略・販路開拓・人材育成・研修・講演・研修コンテンツ作成・補助金活用</div>
-              </div>
-              <div class="contact-box">
-                <span class="k">お知らせ</span>
-                <div class="v">日々のコラムは note にて発信しています。<br><a href="https://note.com/damatsucon" target="_blank" rel="noopener" style="text-decoration:underline;">note.com/damatsucon</a></div>
-              </div>
               <div class="contact-actions">
-                <a href="https://forms.gle/jADJt8vbZG35JJWFA" target="_blank" class="btn btn-light">お問い合わせ（Googleフォーム）</a>
-                <a href="https://note.com/damatsucon" target="_blank" rel="noopener" class="btn btn-ghost">noteを見る</a>
-                <a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener" class="btn btn-ghost btn-line"><img loading="lazy" decoding="async" width="300" height="101" src="images/line-official-account.png" alt="LINE公式アカウント" /></a>
+                <a href="https://forms.gle/jADJt8vbZG35JJWFA" target="_blank" rel="noopener" class="btn btn-light">フォームで相談する</a>
+                <a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener" class="btn btn-line-green">LINEで相談する</a>
               </div>
-              <div class="cta-note"><br /></div>
+            </div>
+            <div class="contact-side">
+              <dl class="contact-list">
+                <div><dt>事務所</dt><dd>ダーマツコンサルティング<br>（代表：松田 周司／中小企業診断士）<br>岡山県岡山市北区</dd></div>
+                <div><dt>対応エリア</dt><dd>オンラインは全国対応／訪問は応相談</dd></div>
+                <div><dt>料金</dt><dd>内容に応じて個別にお見積もりします。<br><a href="/faq">よくある質問を見る →</a></dd></div>
+                <div><dt>ご相談内容</dt><dd>経営戦略・販路開拓・人材育成・研修・講演・研修コンテンツ作成・補助金活用</dd></div>
+              </dl>
+              <p class="contact-note">日々のコラムは note で発信しています。<a href="https://note.com/damatsucon" target="_blank" rel="noopener">note.com/damatsucon →</a></p>
             </div>
           </div>
         </div>
