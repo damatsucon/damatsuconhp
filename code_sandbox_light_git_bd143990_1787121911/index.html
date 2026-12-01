@@ -772,6 +772,10 @@
     }
     .profile-photo-portrait{aspect-ratio:3 / 4 !important; max-width:440px;}
     .profile-photo-portrait img{object-position:center top;}
+    @media (min-width: 1081px){
+      #profile .profile-grid{grid-template-columns:minmax(240px, 340px) 1fr; gap:64px; align-items:center;}
+      #profile .profile-photo-portrait{max-width:340px;}
+    }
     .approach-note{margin-top:28px; font-size:15px; line-height:1.9; color:var(--ink-soft);}
     .approach-note a{margin-left:8px; font-weight:700; color:var(--green); border-bottom:1px solid currentColor; padding-bottom:1px;}
 </style>
