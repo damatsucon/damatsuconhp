@@ -456,7 +456,9 @@
     .entry:first-child{background:var(--green); border-color:var(--green); color:#fff;}
     .entry:first-child .entry-k{color:var(--accent-soft);}
     .entry:first-child .entry-d{color:rgba(255,255,255,.75);}
-    .entry:first-child:hover{background:var(--green-soft);}
+    .entry:first-child:hover{background:rgba(255,255,255,.85); border-color:var(--green); color:var(--green);}
+    .entry:first-child:hover .entry-k{color:var(--accent);}
+    .entry:first-child:hover .entry-d{color:var(--ink-soft);}
 
     .hero-figure{margin:0;}
     .hero-figure img{width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:30% center; border-radius:6px; box-shadow:none;}
