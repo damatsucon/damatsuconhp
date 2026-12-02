@@ -61,6 +61,7 @@
     .sim-out{display:grid; gap:24px;}
     .sim-grid > *, .sim-out > *, .sim-gauges > *{min-width:0;}
     .sim-verdict{background:var(--green); color:#fff; border-radius:14px; padding:20px 24px; display:grid; gap:6px;}
+    .sim-verdict .k{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--accent-soft);}
     .sim-verdict .t{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5;}
     .sim-verdict ul{list-style:none; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px;}
     .sim-verdict li b{font-weight:700;}
@@ -110,6 +111,23 @@
     .sim-table thead th{font-size:12px; color:var(--ink-soft); font-weight:700;}
     .sim-table tr.is-key td{color:var(--green); font-weight:700;}
 
+    .sim-x{margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.7; color:var(--ink);}
+    .sim-x b{font-weight:700;}
+    .sim-explain p{font-size:15px; line-height:1.85;}
+    .sim-chain{list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 6px;}
+    .sim-chain li{display:flex; flex-direction:column; align-items:center; min-width:62px; padding:8px 10px; border:1px solid var(--line-strong); border-radius:10px; background:var(--bg); font-size:12px; color:var(--ink-soft); line-height:1.4;}
+    .sim-chain li b{font-family:var(--serif); font-size:17px; color:var(--ink);}
+    .sim-chain li.last{background:var(--green); border-color:var(--green); color:rgba(255,255,255,.82);}
+    .sim-chain li.last b{color:#fff;}
+    .sim-chain .op{min-width:0; padding:0; border:0; background:none; font-size:12px; color:var(--accent); font-weight:700;}
+    .sim-steps{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:10px; align-items:end; height:220px; padding:0 4px; border-bottom:1px solid var(--line-strong);}
+    .sim-step{position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center;}
+    .sim-step .bar{width:62%; background:var(--green); border-radius:5px 5px 0 0; transition:height .35s ease;}
+    .sim-step .bar.short{background:var(--accent);}
+    .sim-step .tgt{position:absolute; left:6%; right:6%; border-top:2.5px dashed var(--accent); transition:bottom .35s ease;}
+    .sim-step .val{font-size:11.5px; font-weight:700; margin-bottom:4px; white-space:nowrap;}
+    .sim-step-lbls{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:10px; padding:6px 4px 0; text-align:center; font-size:12px; color:var(--ink-soft);}
+    .sim-step-lbls span b{display:block; font-size:11px; font-weight:400;}
     .sim-how{margin-top:24px;}
     .sim-how ul{list-style:none; display:grid; gap:8px; margin-bottom:10px;}
     .sim-how li{position:relative; padding-left:20px; font-size:15px; line-height:1.85;}
@@ -130,7 +148,7 @@
       .sim-bar-row{grid-template-columns:2.6em 1fr 6.4em; gap:8px;}
     }
     @media (prefers-reduced-motion: reduce){
-      .g-needle, .sim-bar span, .sim-bar .target{transition:none;}
+      .g-needle, .sim-bar span, .sim-bar .target, .sim-step .bar, .sim-step .tgt{transition:none;}
     }
   </style>
 </head>
@@ -166,10 +184,10 @@
 
         <div class="section-head">
           <div>
-            <span class="eyebrow">補助金の要件を、経営計画として試算する</span>
+            <span class="eyebrow">新事業進出・ものづくり商業サービス補助金の要件を試算する</span>
             <h1 class="page-h1">付加価値・賃上げ<br>シミュレーター</h1>
           </div>
-          <p>付加価値額を年4.0％、1人あたり給与を年3.5％。補助金の要件を満たすには、5年後にいくら稼ぐ必要があるのか。左の条件を動かすと、右の計器が変わります。最初の数字は、コラム「<a href="/column-yakusoku" style="text-decoration:underline;">付加価値4％・賃上げ3.5％は「約束」である</a>」の例です。</p>
+          <p><b>新事業進出・ものづくり商業サービス補助金</b>では、3〜5年の事業計画で、付加価値額を年平均4.0％以上、1人あたり給与支給総額を年平均3.5％以上伸ばし、事業場内最低賃金を地域別最低賃金より30円以上高くすることが求められます。要件を満たすには、5年後にいくら稼ぐ必要があるのか。左の条件を動かすと、右の計器が変わります。最初の数字は、コラム「<a href="/column-yakusoku" style="text-decoration:underline;">付加価値4％・賃上げ3.5％は「約束」である</a>」の例です。</p>
         </div>
 
         <div class="sim-grid">
@@ -221,21 +239,31 @@
           <div class="sim-out">
             <div class="sim-verdict" id="verdict" aria-live="polite"></div>
 
+            <div class="sim-panel sim-explain">
+              <h2 class="sim-h">「年平均4.0％」の読み方</h2>
+              <p>毎年同じ割合で伸びたとしたら、1年あたり何％か、という数字です。年4.0％の伸びは、毎年「前の年の1.04倍」になることを意味します。1年ごとに掛け算が重なるので、<b id="exN">5</b>年後には<b id="exMul">約1.22倍</b>になります。</p>
+              <ol class="sim-chain" id="exChain"></ol>
+              <p class="sim-note">下の計器では、伸び率と一緒に「今→最終年の金額」と「何倍になるか」も示しています。</p>
+            </div>
+
             <div class="sim-gauges">
               <figure class="sim-gauge is-main" id="gVa">
-                <figcaption>付加価値額の伸び率<small>年平均</small></figcaption>
+                <figcaption>付加価値額の伸び<small>1年あたり（年平均）</small></figcaption>
                 <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
                 <p class="sim-read"><b class="v">–</b><span class="r">要件 4.0％以上</span></p>
+                <p class="sim-x" id="xVa"></p>
               </figure>
               <figure class="sim-gauge is-main" id="gPay">
-                <figcaption>1人あたり給与の伸び率<small>年平均</small></figcaption>
+                <figcaption>1人あたり給与の伸び<small>1年あたり（年平均）</small></figcaption>
                 <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
                 <p class="sim-read"><b class="v">–</b><span class="r">要件 3.5％以上</span></p>
+                <p class="sim-x" id="xPay"></p>
               </figure>
               <figure class="sim-gauge" id="gProf">
-                <figcaption>営業利益＋減価償却費の伸び率<small>年平均・計画</small></figcaption>
+                <figcaption>営業利益＋減価償却費の伸び<small>1年あたり（年平均）・計画</small></figcaption>
                 <svg viewBox="0 0 220 132" aria-hidden="true"></svg>
                 <p class="sim-read"><b class="v">–</b><span class="r">–</span></p>
+                <p class="sim-x" id="xProf"></p>
               </figure>
               <figure class="sim-gauge" id="gShare">
                 <figcaption>労働分配率<small>人件費 ÷ 付加価値額・最終年</small></figcaption>
@@ -252,6 +280,13 @@
                 <p class="sim-big" id="gapOut">–</p>
                 <p class="sim-mnote" id="gapNote"></p>
               </div>
+            </div>
+
+            <div class="sim-panel">
+              <h2 class="sim-h">毎年の階段：付加価値額の目標と計画</h2>
+              <p class="sim-note" style="margin:-8px 0 14px;">要件の目標は、毎年4.0％ずつ上がる階段です。計画の棒が、各年の目標の線に届いているかを見てください。</p>
+              <div class="sim-steps" id="steps"></div>
+              <p class="sim-legend"><span class="sw prof"></span>計画の付加価値額　<span class="sw tgt"></span>要件の目標（毎年4.0％ずつ）</p>
             </div>
 
             <div class="sim-panel sim-bars">
@@ -431,15 +466,24 @@
 
       setGauge('gVa', vaCagr, 4, '4.0%', okVa);
       setRead('gVa', pct(vaCagr) + '％', `要件 4.0％以上（${okVa ? '満たす' : '不足'}）`, okVa);
+      const mul = (a, b) => (a > 0 ? (b / a).toFixed(2) + '倍' : '—');
+      $('xVa').innerHTML = `今 ${yen(va0)}万円 → ${n}年後 <b>${yen(va1)}万円（${mul(va0, va1)}）</b><br>要件：${n}年後 ${yen(target)}万円（${Math.pow(1.04, n).toFixed(2)}倍）以上`;
 
       setGauge('gPay', val('payg'), 3.5, '3.5%', okPay);
-      setRead('gPay', pct(val('payg')) + '％', `要件 3.5％以上（${okPay ? '満たす' : '不足'}）・最終年 約${yen(pay1)}万円`, okPay);
+      setRead('gPay', pct(val('payg')) + '％', `要件 3.5％以上（${okPay ? '満たす' : '不足'}）`, okPay);
+      $('xPay').innerHTML = `今 ${yen(pay0)}万円 → ${n}年後 <b>${yen(pay1)}万円（${mul(pay0, pay1)}）</b><br>要件：${n}年後 ${yen(pay0 * Math.pow(1.035, n))}万円（${Math.pow(1.035, n).toFixed(2)}倍）以上`;
 
       const okProf = isFinite(profCagr) && isFinite(profNeedCagr) ? profCagr >= profNeedCagr - 0.0005 : prof1 >= profNeed;
       setGauge('gProf', profCagr, profNeedCagr, isFinite(profNeedCagr) ? '必要 ' + pct(profNeedCagr) + '%' : '', okProf);
       setRead('gProf', isFinite(profCagr) ? pct(profCagr) + '％' : (prof1 <= 0 ? '赤字' : '—'),
         isFinite(profNeedCagr) ? `要件に必要な伸び ${pct(profNeedCagr)}％（${yen(prof0)}→${yen(profNeed)}万円）` : `要件に必要な額 ${yen(profNeed)}万円`, okProf);
 
+      $('xProf').innerHTML = `今 ${yen(prof0)}万円 → ${n}年後 <b>${yen(prof1)}万円</b><br>要件に必要：${yen(profNeed)}万円`;
+      // 読み方の説明（掛け算の連なり）
+      $('exN').textContent = n; $('exMul').textContent = '約' + Math.pow(1.04, n).toFixed(2) + '倍';
+      let ch = '<li><span>今</span><b>1.00</b></li>';
+      for (let y = 1; y <= n; y++) ch += `<li class="op" aria-hidden="true">×1.04</li><li class="${y === n ? 'last' : ''}"><span>${y}年後</span><b>${Math.pow(1.04, y).toFixed(2)}</b></li>`;
+      $('exChain').innerHTML = ch;
       const okShare = share1 <= share0 + 0.05;
       setGauge('gShare', share1, share0, '今 ' + pct(share0, 0) + '%', okShare);
       const dShare = share1 - share0;
@@ -461,7 +505,7 @@
       // 判定
       const list = [['付加価値額 年4.0％', okVa], ['給与 年3.5％', okPay], ['最低賃金 +30円', okMw]];
       const cnt = list.filter((x) => x[1]).length;
-      $('verdict').innerHTML = `<p class="t">${cnt === 3 ? '3つの要件をすべて満たす計画です。' : `3つの要件のうち、${cnt}つを満たしています。`}</p><ul>${list.map(([l, ok]) => `<li class="${ok ? '' : 'ng'}">${ok ? '○' : '×'} ${l}：<b>${ok ? '満たす' : '不足'}</b></li>`).join('')}</ul>`;
+      $('verdict').innerHTML = `<p class="k">新事業進出・ものづくり商業サービス補助金の要件</p><p class="t">${cnt === 3 ? '3つの要件をすべて満たす計画です。' : `3つの要件のうち、${cnt}つを満たしています。`}</p><ul>${list.map(([l, ok]) => `<li class="${ok ? '' : 'ng'}">${ok ? '○' : '×'} ${l}：<b>${ok ? '満たす' : '不足'}</b></li>`).join('')}</ul>`;
 
       // 内訳の棒
       const scale = Math.max(va0, va1, target) * 1.04 || 1;
@@ -474,6 +518,20 @@
       $('barTarget').style.left = target / scale * 100 + '%';
       $('bar0v').textContent = yen(va0) + '万円';
       $('bar1v').textContent = yen(va1) + '万円';
+
+      // 毎年の階段
+      let st = '', sl = '';
+      const smax = Math.max(target, va1, va0) * 1.12 || 1;
+      for (let y = 0; y <= n; y++) {
+        const tv = va0 * Math.pow(1.04, y), pv = va0 > 0 ? va0 * Math.pow(va1 / va0, y / n) : 0;
+        const short = pv < tv - 0.5;
+        st += `<div class="sim-step"><span class="val">${yen(pv)}</span><div class="bar${short ? ' short' : ''}" style="height:${pv / smax * 100}%"></div>${y > 0 ? `<i class="tgt" style="bottom:${tv / smax * 100}%" title="目標 ${yen(tv)}万円"></i>` : ''}</div>`;
+        sl += `<span>${y === 0 ? '今' : y + '年後'}${y > 0 ? `<b>目標 ${yen(tv)}</b>` : '<b>&nbsp;</b>'}</span>`;
+      }
+      $('steps').innerHTML = st;
+      let lb = $('stepLbls');
+      if (!lb) { lb = document.createElement('div'); lb.id = 'stepLbls'; lb.className = 'sim-step-lbls'; $('steps').after(lb); }
+      lb.innerHTML = sl;
 
       // 年ごとの表
       let head = '<thead><tr><th>項目</th>', rows = {t: '', p: '', l: '', f: ''};
