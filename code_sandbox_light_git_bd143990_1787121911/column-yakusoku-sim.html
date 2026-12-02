@@ -244,7 +244,7 @@
             <div class="sim-group">
               <p class="sim-gk">最低賃金</p>
               <div class="sim-row" data-key="mwr"><label for="mwr">地域別最低賃金</label><input type="range" id="mwrr" min="900" max="1700" step="1" value="1280" aria-label="地域別最低賃金"><span class="sim-num"><input type="number" id="mwr" min="0" step="1" value="1280"><i>円</i></span></div>
-              <div class="sim-row" data-key="mwi"><label for="mwi">事業場内最低賃金</label><input type="range" id="mwir" min="900" max="1800" step="1" value="1300" aria-label="事業場内最低賃金"><span class="sim-num"><input type="number" id="mwi" min="0" step="1" value="1300"><i>円</i></span></div>
+              <div class="sim-row" data-key="mwi"><label for="mwi">事業場内最低賃金</label><input type="range" id="mwir" min="900" max="1800" step="1" value="1310" aria-label="事業場内最低賃金"><span class="sim-num"><input type="number" id="mwi" min="0" step="1" value="1310"><i>円</i></span></div>
               <div class="sim-row" data-key="mwru"><label for="mwru">地域別の上昇（毎年）</label><input type="range" id="mwrur" min="0" max="150" step="1" value="60" aria-label="地域別の上昇（毎年）"><span class="sim-num"><input type="number" id="mwru" min="0" step="1" value="60"><i>円/年</i></span></div>
               <div class="sim-row" data-key="mwiu"><label for="mwiu">事業場内の引き上げ（毎年）</label><input type="range" id="mwiur" min="0" max="150" step="1" value="60" aria-label="事業場内の引き上げ（毎年）"><span class="sim-num"><input type="number" id="mwiu" min="0" step="1" value="60"><i>円/年</i></span></div>
               <p class="sim-note">要件は「毎年」30円以上の上乗せです。地域別最低賃金は毎年上がるので、事業場内も追いかけて引き上げます。</p>
@@ -407,7 +407,7 @@
   </script>
   <script>
   (() => {
-    const DEF = {years:5, va0:5000, lab0:3000, pay0:400, head0:8, payg:3.5, head1:8, lv1:500, lv2:300, lv3:200, mwr:1280, mwi:1300, mwru:60, mwiu:60, capex:0, life:7, sub:1000};
+    const DEF = {years:5, va0:5000, lab0:3000, pay0:400, head0:8, payg:3.5, head1:8, lv1:500, lv2:300, lv3:200, mwr:1280, mwi:1310, mwru:60, mwiu:60, capex:0, life:7, sub:1000};
     const KEYS = ['va0','lab0','pay0','head0','payg','head1','lv1','lv2','lv3','mwr','mwi','mwru','mwiu','capex','life','sub'];
     const $ = (id) => document.getElementById(id);
     const yen = (v) => Math.round(v).toLocaleString('ja-JP');
