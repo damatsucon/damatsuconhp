@@ -476,7 +476,7 @@
       const okProf = isFinite(profCagr) && isFinite(profNeedCagr) ? profCagr >= profNeedCagr - 0.0005 : prof1 >= profNeed;
       setGauge('gProf', profCagr, profNeedCagr, isFinite(profNeedCagr) ? '必要 ' + pct(profNeedCagr) + '%' : '', okProf);
       setRead('gProf', isFinite(profCagr) ? pct(profCagr) + '％' : (prof1 <= 0 ? '赤字' : '—'),
-        isFinite(profNeedCagr) ? `要件に必要な伸び ${pct(profNeedCagr)}％（${yen(prof0)}→${yen(profNeed)}万円）` : `要件に必要な額 ${yen(profNeed)}万円`, okProf);
+        isFinite(profNeedCagr) ? `要件に必要な伸び ${pct(profNeedCagr)}％` : '—', okProf);
 
       $('xProf').innerHTML = `今 ${yen(prof0)}万円 → ${n}年後 <b>${yen(prof1)}万円</b><br>要件に必要：${yen(profNeed)}万円`;
       // 読み方の説明（掛け算の連なり）
