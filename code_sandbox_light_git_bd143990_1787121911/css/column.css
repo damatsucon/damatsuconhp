@@ -645,6 +645,15 @@
       .pf-ach{padding:28px 20px;}
       .pf-ach .map-labels text{font-size:17px;}
     }
+    /* コラム一覧のページ番号（9本ずつ。今いるページは灰色で押せない） */
+    .column-card[hidden]{display:none;}
+    .pager{display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px 4px; margin:40px 0 8px;}
+    .pager a, .pager-cur{display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px; padding:0 12px; font-size:18px; font-weight:700; letter-spacing:.04em; border-radius:10px;}
+    .pager a{color:var(--green); text-decoration:none;}
+    .pager a:hover{background:rgba(31,29,26,.05); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:6px;}
+    .pager-cur{color:#b5afa5;}
+    .pager .pager-step{font-size:15px; gap:6px;}
+    @media (max-width: 640px){ .pager{gap:4px 0;} .pager a, .pager-cur{min-width:44px; min-height:44px; padding:0 8px; font-size:17px;} .pager .pager-step{font-size:14px;} }
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：下層ページに白を取り入れる（DESIGN.md「背景の使い分け」）
        ・一覧や紹介ページは、生成りの地に白いカード
