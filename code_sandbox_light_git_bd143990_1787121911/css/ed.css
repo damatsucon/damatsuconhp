@@ -82,7 +82,7 @@
 .tl-do{background:var(--bg-deep); color:var(--ink);}
 .tl-band{display:flex; gap:3px;}
 .tl-band div{height:44px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden;}
-.tl-scale{display:flex; justify-content:space-between; font-size:11px; color:var(--ink-soft); margin:6px 2px 0;}
+.tl-scale{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-soft); margin:6px 2px 0;}
 .tl-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:18px; margin-top:20px;}
 .tl-item{border-top:3px solid var(--bg-deep); padding-top:10px;}
 .tl-item.is-talk{border-top-color:var(--green);}

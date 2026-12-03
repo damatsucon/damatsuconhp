@@ -654,6 +654,27 @@
     .pager-cur{color:#b5afa5;}
     .pager .pager-step{font-size:15px; gap:6px;}
     @media (max-width: 640px){ .pager{gap:4px 0;} .pager a, .pager-cur{min-width:44px; min-height:44px; padding:0 8px; font-size:17px;} .pager .pager-step{font-size:14px;} }
+
+    /* ----- UI UX Pro Max の点検による修正（2026-12-03） -----
+       1) スマホで押せる範囲を高さ44px以上に。見た目は変えず、文字リンクの上下に透明な押せる範囲（::before）を足す。
+       2) 12px未満の文字をなくす。
+       3) LINEボタンは緑のまま、文字を濃い色に（白文字は読みやすさの基準に届かないため）。 */
+    .nav-toggle{width:44px; height:44px;}
+    .brand{min-height:44px;}
+    .footer-inner a,
+    .news h2 a, .door-t a, .cases-more a, .contact-list dd a,
+    .theme-h a, .faq-more a,  .pf-more a, .ach-field-more a,
+    .publication-item a, .column-more a, .article-author a.more, .article-back,
+    .ed-list li > a{position:relative;}
+    .footer-inner a::before,
+    .news h2 a::before, .door-t a::before, .cases-more a::before, .contact-list dd a::before,
+    .theme-h a::before, .faq-more a::before,  .pf-more a::before, .ach-field-more a::before,
+    .publication-item a::before, .column-more a::before, .article-author a.more::before, .article-back::before,
+    .ed-list li > a::before{content:""; position:absolute; left:-4px; right:-4px; top:50%; height:44px; transform:translateY(-50%);}
+    .footer-inner a{white-space:nowrap;}
+    .detail-item .label{font-size:12px;}
+    .btn-line-green, .contact-page .btn-line-green{color:var(--ink, #1f1d1a);}
+    .btn-line-green:hover, .contact-page .btn-line-green:hover{color:var(--ink, #1f1d1a);}
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：下層ページに白を取り入れる（DESIGN.md「背景の使い分け」）
        ・一覧や紹介ページは、生成りの地に白いカード
