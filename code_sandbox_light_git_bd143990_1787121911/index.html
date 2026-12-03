@@ -876,6 +876,37 @@
     .door[data-shelf] .door-t a:hover, .door[data-shelf] .door-links a:hover{text-decoration-color:var(--c);}
     .door[data-shelf] .door-links a span{color:var(--c);}
     .door[data-shelf] .door-more{color:var(--c);}
+    /* ===== ご一緒する進め方：動詞3つ＋具体の動作（2026-12-03） =====
+       番号の丸と線はやめ、動詞を大きく。画面に入ると動詞の下線が順に引かれ、最後に「聴く」の線がもう一度引かれる（また聴く）。
+       動くのは下線だけで、文字は最初から表示。動きを減らす設定では線を最初から表示する。 */
+    .verbs.steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:0;}
+    .verbs.steps::before, .verbs.steps::after{content:none; display:none;}
+    .verbs .step{opacity:1 !important; padding:4px 36px 4px 0; transition:none !important;}
+    .verbs .step + .step{padding-left:36px; border-left:1px solid var(--line);}
+    .verbs .step h3{margin:0 0 14px; font-size:clamp(34px, 4vw, 46px); line-height:1.3; letter-spacing:.04em;}
+    .verbs .verb{position:relative; display:inline-block; padding-bottom:8px;}
+    .verbs .verb::after{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--green); transform-origin:left; transform:scaleX(1);}
+    .verbs .step p{font-size:15px; line-height:1.9; color:var(--ink-soft); max-width:330px;}
+    .verbs .step p a{color:var(--green); font-weight:700; text-decoration:underline; text-underline-offset:3px;}
+    .js .verbs .verb::after{transform:scaleX(0);}
+    .js .verbs.on .verb::after{animation:verbLine .7s cubic-bezier(.4,0,.2,1) forwards;}
+    .js .verbs.on .step:nth-child(2) .verb::after{animation-delay:.6s;}
+    .js .verbs.on .step:nth-child(3) .verb::after{animation-delay:1.2s;}
+    .js .verbs.on .step:nth-child(1) .verb::after{animation:verbLine .7s cubic-bezier(.4,0,.2,1) forwards, verbAgain 1.1s cubic-bezier(.4,0,.2,1) 2.3s;}
+    @keyframes verbLine{from{transform:scaleX(0);} to{transform:scaleX(1);}}
+    @keyframes verbAgain{0%{transform:scaleX(1); transform-origin:right;} 45%{transform:scaleX(0); transform-origin:right;} 46%{transform:scaleX(0); transform-origin:left;} 100%{transform:scaleX(1); transform-origin:left;}}
+    .verbs-again{margin-top:34px; padding-top:22px; border-top:1px solid var(--line); font-size:15px; line-height:1.9; color:var(--ink-soft);}
+    .verbs-again strong{font-family:var(--serif); font-size:19px; color:var(--ink); margin-right:12px;}
+    @media (max-width: 760px){
+      .verbs.steps{grid-template-columns:1fr; gap:26px;}
+      .verbs .step, .verbs .step + .step{display:block; padding:0; border-left:0;}
+      .verbs .step + .step{padding-top:24px; border-top:1px solid var(--line);}
+      .verbs .step p{max-width:none;}
+      .verbs-again strong{display:block; margin:0 0 4px;}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .js .verbs .verb::after, .js .verbs.on .verb::after{animation:none !important; transform:scaleX(1) !important;}
+    }
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1073,24 +1104,21 @@
           </div>
           <p>課題の整理から実行まで、次の3つのステップで進めます。状況や規模に応じて、途中のステップから始めることも可能です。</p>
         </div>
-        <div class="steps" id="steps">
+        <div class="steps verbs" id="steps">
           <div class="step">
-            <span class="step-n">01</span>
-            <h3>聴く</h3>
-            <p>課題だけでなく、背景、迷い、これまでの経緯まで丁寧に伺います。表に見える問題だけではなく、本質的な論点を見つけます。</p>
+            <h3><span class="verb">聴く</span></h3>
+            <p>初回は1時間ほど、社長のお話を伺います。そのうえで、今の状況を分析します。</p>
           </div>
           <div class="step">
-            <span class="step-n">02</span>
-            <h3>整える</h3>
-            <p>経営戦略、販路、組織、人材の観点から論点を整理し、優先順位を明確にします。必要に応じて計画や資料に落とし込みます。</p>
+            <h3><span class="verb">整える</span></h3>
+            <p>社員の皆さんと付箋を使った<a href="/cardwork">カードワーク</a>で論点を出し合い、計画書・KGI/KPI・行動計画にまとめます。</p>
           </div>
           <div class="step">
-            <span class="step-n">03</span>
-            <h3>動かす</h3>
-            <p>現場で無理なく動かせる施策へと変換し、実行と改善を支援します。研修や会議の場づくりまで含めて対応可能です。</p>
+            <h3><span class="verb">動かす</span></h3>
+            <p>月に1〜2回、計画どおりに進んだかを一緒に振り返り、次の手を決めます。</p>
           </div>
         </div>
-        <p class="approach-note">現場の打ち合わせでは、付箋を使った「カードワーク（KJ法）」で、社員の皆さんの考えを引き出して整理します。<a href="/cardwork">カードワークとは →</a></p>
+        <p class="verbs-again"><strong>動かしたら、また聴く。</strong>振り返りの場で伺ったことが、次の一巡の出発点になります。</p>
       </div>
     </section>
 
