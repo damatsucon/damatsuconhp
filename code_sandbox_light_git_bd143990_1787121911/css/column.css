@@ -1,7 +1,7 @@
     :root{
-      --bg:#f7f2ea;
-      --bg-deep:#ebe2d3;
-      --panel:#fffaf3;
+      --bg:#f1f4f2;
+      --bg-deep:#e1e7e3;
+      --panel:#f8faf9;
       --ink:#1f1d1a;
       --ink-soft:#5f5a52;
       --line:rgba(31,29,26,.12);
@@ -24,8 +24,8 @@
     body{
       font-family:var(--sans);
       background:
-        radial-gradient(circle at top left, rgba(154,109,57,.10), transparent 30%),
-        linear-gradient(180deg, #faf6ef 0%, var(--bg) 100%);
+        radial-gradient(circle at top left, rgba(34,55,47,.05), transparent 30%),
+        linear-gradient(180deg, #f7f9f8 0%, var(--bg) 100%);
       color:var(--ink);
       line-height:1.8;
       letter-spacing:.01em;
@@ -291,7 +291,7 @@
     .contact-box .v{font-size:14px; color:#fff;}
     .contact-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
     .btn-light{background:#fff; color:var(--green); border-color:#fff;}
-    .btn-light:hover{background:#f2eadf; border-color:#f2eadf;}
+    .btn-light:hover{background:#e7ece9; border-color:#e7ece9;}
     .btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.24);}
     .btn-ghost:hover{background:rgba(255,255,255,.06);}
     .btn-line{padding:9px 18px;}
@@ -590,7 +590,7 @@
     .contact-page .cta-copy p{margin-top:28px;}
     .contact-page .contact-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px;}
     .contact-page .btn-light{background:#fff; color:var(--green); border-color:#fff;}
-    .contact-page .btn-light:hover{background:#f2eadf; border-color:#f2eadf;}
+    .contact-page .btn-light:hover{background:#e7ece9; border-color:#e7ece9;}
     .contact-page .btn-line-green{background:#06c755; color:#fff; border-color:#06c755;}
     .contact-page .btn-line-green:hover{background:#05b34c; border-color:#05b34c;}
     .cta-person{display:flex; align-items:center; gap:18px; color:#fff; text-decoration:none;}
@@ -675,6 +675,16 @@
     .detail-item .label{font-size:12px;}
     .btn-line-green, .contact-page .btn-line-green{color:var(--ink, #1f1d1a);}
     .btn-line-green:hover, .contact-page .btn-line-green:hover{color:var(--ink, #1f1d1a);}
+
+    /* ----- Hallmark の点検による修正（2026-12-04）-----
+       小さな札・小見出しは字間を広げない・大文字にしない。見出し前の短い線の飾りもやめる。 */
+    .eyebrow, .hero-note .top, .mini-stat span, .detail-item .label, .feature-source .k, .approach-card span,
+    .metric-item span, .achievement-card h4, .timeline-item .year, .contact-box .k, .philosophy-card .tag,
+    .column-article .meta, .column-index .cat, .note-date, .column-card .cat, .article-cat, .article-lead .k,
+    .fig-title, .pm-y, .pm-x, .article-others .k, .article-others .cat, .case-index .ind, .case-n, .case-ind, .case .k,
+    .contact-list dt, .cases-teaser .ind, .entry-k, .news-new{letter-spacing:0; text-transform:none;}
+    .eyebrow::before{content:none;}
+    .eyebrow{gap:0;}
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：下層ページに白を取り入れる（DESIGN.md「背景の使い分け」）
        ・一覧や紹介ページは、生成りの地に白いカード

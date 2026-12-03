@@ -131,3 +131,6 @@
   .lt-goal::before{content:"↓"; left:50%; top:-22px; transform:translateX(-50%);}
   .lt-goal{margin-top:12px;}
 }
+
+/* Hallmark の点検による修正（2026-12-04）：小さな札の字間を広げない */
+.ed-kicker, .ed-cols .lbl, .ed-spec b, .ed-prog .n, .tl-time, .lt-tag{letter-spacing:0;}

@@ -35,9 +35,9 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
   <style>
     :root{
-      --bg:#f7f2ea;
-      --bg-deep:#ebe2d3;
-      --panel:#fffaf3;
+      --bg:#f1f4f2;
+      --bg-deep:#e1e7e3;
+      --panel:#f8faf9;
       --ink:#1f1d1a;
       --ink-soft:#5f5a52;
       --line:rgba(31,29,26,.12);
@@ -60,8 +60,8 @@
     body{
       font-family:var(--sans);
       background:
-        radial-gradient(circle at top left, rgba(154,109,57,.10), transparent 30%),
-        linear-gradient(180deg, #faf6ef 0%, var(--bg) 100%);
+        radial-gradient(circle at top left, rgba(34,55,47,.05), transparent 30%),
+        linear-gradient(180deg, #f7f9f8 0%, var(--bg) 100%);
       color:var(--ink);
       line-height:1.8;
       letter-spacing:.01em;
@@ -342,7 +342,7 @@
     .contact-box .v{font-size:14px; color:#fff;}
     .contact-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
     .btn-light{background:#fff; color:var(--green); border-color:#fff;}
-    .btn-light:hover{background:#f2eadf; border-color:#f2eadf;}
+    .btn-light:hover{background:#e7ece9; border-color:#e7ece9;}
     .btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.24);}
     .btn-ghost:hover{background:rgba(255,255,255,.06);}
     .btn-line{padding:9px 18px;}
@@ -746,7 +746,7 @@
     /* ご相談の入口（相談相手別の3つの入口。2026-12、旧「支援内容」の5枚を組み替え） */
     .door-grid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); grid-template-rows:auto auto; gap:18px;}
     .door{background:#fff; border:1px solid var(--line-strong); border-radius:14px; padding:26px 28px;}
-    .door-main{grid-row:span 2; background:var(--panel, #fffaf3); border:1px solid var(--green); padding:34px 36px;}
+    .door-main{grid-row:span 2; background:var(--panel, #f8faf9); border:1px solid var(--green); padding:34px 36px;}
     .door-k{font-size:13px; color:var(--ink-soft); margin:0 0 6px;}
     .door-t{font-family:var(--serif); font-size:24px; line-height:1.4; font-weight:700; margin:0 0 12px; word-break:auto-phrase;}
     .door-main .door-t{font-size:32px;}
@@ -812,6 +812,7 @@
     .contact-list dt, .news-new, .detail-item .label{letter-spacing:0; text-transform:none;}
     .eyebrow::before{content:none;}
     .eyebrow{gap:0;}
+    .entry{padding-right:20px;}
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：欄ごとに白と生成りを交互にする（DESIGN.md「背景の使い分け」） */
     .section-tight, #services, #cases{background:#ffffff;}
@@ -981,13 +982,11 @@
               <span class="entry-k">経営者の方へ</span>
               <span class="entry-t">経営の相談をしたい</span>
               <span class="entry-d">戦略・販路開拓・人材育成・補助金活用</span>
-              <span class="entry-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/shienkikan" class="entry">
               <span class="entry-k">支援機関・企業のご担当者へ</span>
               <span class="entry-t">講演・研修を依頼したい</span>
               <span class="entry-d">創業塾・経営計画セミナー・経営発達支援計画</span>
-              <span class="entry-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -1036,13 +1035,13 @@
           <h2 id="news-h">新着コラム・<br>更新情報<br><a href="/column">コラム一覧へ</a></h2>
           <ul class="news-list">
             <li class="news-lead"><a href="/column-yakusoku-sim"><span class="news-d">2026.12.02</span><span class="news-c">シミュレーター</span><span class="news-t">付加価値・賃上げシミュレーター ― 補助金の要件を試算する</span><span class="news-x">新事業進出・ものづくり商業サービス補助金の要件を、自社の数字で試せます。付加価値額や給与の伸び、最低賃金の条件を動かすと、計器と返還の見込み額が変わります。</span><span class="news-more">試してみる</span></a></li>
-            <li><a href="/column-nobel"><span class="news-d">2026.12.01</span><span class="news-c">コラム</span><span class="news-t">すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="/naisei"><span class="news-d">2026.11.30</span><span class="news-c">ご案内</span><span class="news-t">研修内製化支援のご案内ページを公開しました</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="/column-keiki-202611"><span class="news-d">2026.11.30</span><span class="news-c">景気ウォッチ</span><span class="news-t">景気ウォッチ 2026年11月 ― 中小企業の業況は持ち直し</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="/column-kyouiku-sekkei"><span class="news-d">2026.11.29</span><span class="news-c">コラム</span><span class="news-t">社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="/column-shinshijo"><span class="news-d">2026.11.28</span><span class="news-c">コラム</span><span class="news-t">3社に2社は落ちる ―「新市場・高付加価値」を説明できるか</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="/column-yakusoku"><span class="news-d">2026.11.27</span><span class="news-c">コラム</span><span class="news-t">付加価値4％・賃上げ3.5％は「約束」である ― 補助金の要件を、経営計画として読む</span><span aria-hidden="true">→</span></a></li>
-            <li><a href="/column-shinmono"><span class="news-d">2026.11.26</span><span class="news-c">コラム</span><span class="news-t">「ものづくり補助金」は、もうない ― 統合で変わった「枠選び」の考え方</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="/column-nobel"><span class="news-d">2026.12.01</span><span class="news-c">コラム</span><span class="news-t">すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span></a></li>
+            <li><a href="/naisei"><span class="news-d">2026.11.30</span><span class="news-c">ご案内</span><span class="news-t">研修内製化支援のご案内ページを公開しました</span></a></li>
+            <li><a href="/column-keiki-202611"><span class="news-d">2026.11.30</span><span class="news-c">景気ウォッチ</span><span class="news-t">景気ウォッチ 2026年11月 ― 中小企業の業況は持ち直し</span></a></li>
+            <li><a href="/column-kyouiku-sekkei"><span class="news-d">2026.11.29</span><span class="news-c">コラム</span><span class="news-t">社内研修をつくるための3つの理論 ― ADDIE、ガニェの9教授事象、ARCSモデル</span></a></li>
+            <li><a href="/column-shinshijo"><span class="news-d">2026.11.28</span><span class="news-c">コラム</span><span class="news-t">3社に2社は落ちる ―「新市場・高付加価値」を説明できるか</span></a></li>
+            <li><a href="/column-yakusoku"><span class="news-d">2026.11.27</span><span class="news-c">コラム</span><span class="news-t">付加価値4％・賃上げ3.5％は「約束」である ― 補助金の要件を、経営計画として読む</span></a></li>
+            <li><a href="/column-shinmono"><span class="news-d">2026.11.26</span><span class="news-c">コラム</span><span class="news-t">「ものづくり補助金」は、もうない ― 統合で変わった「枠選び」の考え方</span></a></li>
           </ul>
         </div>
       </div>
@@ -1090,10 +1089,10 @@
             <h3 class="door-t"><a href="/keieisha">経営者の方へ</a></h3>
             <p class="door-d">銀行に提出する経営計画づくりや、販路開拓・営業のご相談をお受けしています。初回のご相談は無料です（おおむね1時間）。</p>
             <ul class="door-links">
-              <li><a href="/keiei">経営計画・事業計画づくり<span aria-hidden="true">→</span></a></li>
-              <li><a href="/hanbai">販路開拓・営業強化<span aria-hidden="true">→</span></a></li>
-              <li><a href="/cases">支援事例（会社名は伏せています）<span aria-hidden="true">→</span></a></li>
-              <li><a href="/faq#faq-owner">料金・進め方などのよくある質問<span aria-hidden="true">→</span></a></li>
+              <li><a href="/keiei">経営計画・事業計画づくり</a></li>
+              <li><a href="/hanbai">販路開拓・営業強化</a></li>
+              <li><a href="/cases">支援事例（会社名は伏せています）</a></li>
+              <li><a href="/faq#faq-owner">料金・進め方などのよくある質問</a></li>
             </ul>
             <a class="btn btn-primary door-btn" href="/keieisha">経営者の方へのご案内を見る</a>
           </article>
@@ -1364,10 +1363,6 @@
           h.className = 'note-title';
           h.textContent = title;
           card.appendChild(h);
-          const arrow = document.createElement('span');
-          arrow.className = 'note-arrow';
-          arrow.textContent = '→';
-          card.appendChild(arrow);
           li.appendChild(card);
           grid.appendChild(li);
         });
