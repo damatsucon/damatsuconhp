@@ -802,6 +802,16 @@
     .entry-k{font-size:12px;}
     .news-new{font-size:12px; padding:0 6px;}
     .fb-scale{font-size:12px;}
+
+    /* ----- Hallmark（polish）による試作（2026-12-04） -----
+       AIが作ったように見える型を、配置は変えずに外す。
+       1) 小さな札・小見出しの字間を広げない、大文字にしない（Hallmark 67）。
+       2) 見出しの前の「線＋小さな文字」の飾りをやめる（Hallmark 54の目立つ形）。
+       3) リンクの文字の後ろに付けた「→」をやめる（Hallmark 63）。HTML側で削除。 */
+    .eyebrow, .hero-copy .eyebrow, .feature-band .eyebrow-f, .entry-k, .cases-teaser .ind,
+    .contact-list dt, .news-new, .detail-item .label{letter-spacing:0; text-transform:none;}
+    .eyebrow::before{content:none;}
+    .eyebrow{gap:0;}
     /* ===== DESIGN.md による上書き ここまで ===== */
     /* 背景：欄ごとに白と生成りを交互にする（DESIGN.md「背景の使い分け」） */
     .section-tight, #services, #cases{background:#ffffff;}
@@ -1025,7 +1035,7 @@
         <div class="news">
           <h2 id="news-h">新着コラム・<br>更新情報<br><a href="/column">コラム一覧へ</a></h2>
           <ul class="news-list">
-            <li class="news-lead"><a href="/column-yakusoku-sim"><span class="news-d">2026.12.02</span><span class="news-c">シミュレーター</span><span class="news-t">付加価値・賃上げシミュレーター ― 補助金の要件を試算する</span><span class="news-x">新事業進出・ものづくり商業サービス補助金の要件を、自社の数字で試せます。付加価値額や給与の伸び、最低賃金の条件を動かすと、計器と返還の見込み額が変わります。</span><span class="news-more">試してみる →</span></a></li>
+            <li class="news-lead"><a href="/column-yakusoku-sim"><span class="news-d">2026.12.02</span><span class="news-c">シミュレーター</span><span class="news-t">付加価値・賃上げシミュレーター ― 補助金の要件を試算する</span><span class="news-x">新事業進出・ものづくり商業サービス補助金の要件を、自社の数字で試せます。付加価値額や給与の伸び、最低賃金の条件を動かすと、計器と返還の見込み額が変わります。</span><span class="news-more">試してみる</span></a></li>
             <li><a href="/column-nobel"><span class="news-d">2026.12.01</span><span class="news-c">コラム</span><span class="news-t">すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span><span aria-hidden="true">→</span></a></li>
             <li><a href="/naisei"><span class="news-d">2026.11.30</span><span class="news-c">ご案内</span><span class="news-t">研修内製化支援のご案内ページを公開しました</span><span aria-hidden="true">→</span></a></li>
             <li><a href="/column-keiki-202611"><span class="news-d">2026.11.30</span><span class="news-c">景気ウォッチ</span><span class="news-t">景気ウォッチ 2026年11月 ― 中小企業の業況は持ち直し</span><span aria-hidden="true">→</span></a></li>
@@ -1059,7 +1069,7 @@
               <p>中小企業の現場での実務経験、大学院で学んだ経営理論、そして教育の場での指導経験。三つの視点を行き来しながら、目の前の会社に合った言葉で経営を語ることを心がけています。</p>
             </div>
 
-            <p><a class="btn btn-secondary" href="/profile">仕事観・実績・著書など、詳しいプロフィール →</a></p>
+            <p><a class="btn btn-secondary" href="/profile">仕事観・実績・著書など、詳しいプロフィール</a></p>
           </div>
         </div>
       </div>
@@ -1097,7 +1107,7 @@
               <li><a href="/hattatsu">経営発達支援計画の事業支援</a></li>
               <li><a href="/training">講演・研修テーマ</a></li>
             </ul>
-            <a class="door-more" href="/shienkikan">支援機関の皆様へのご案内を見る →</a>
+            <a class="door-more" href="/shienkikan">支援機関の皆様へのご案内を見る</a>
           </article>
 
           <article class="door" data-shelf="kenshu">
@@ -1109,13 +1119,13 @@
               <li><a href="/ojt">OJT・新入社員研修</a></li>
               <li><a href="/naisei#themes">そのほかの研修テーマ</a></li>
             </ul>
-            <a class="door-more" href="/naisei">研修のご担当者へのご案内を見る →</a>
+            <a class="door-more" href="/naisei">研修のご担当者へのご案内を見る</a>
           </article>
         </div>
 
         <div class="door-lecturer">
           <p><span class="door-lecturer-k">研修・セミナーの講師の方へ</span>研修の全体構成、ハンドアウト、スライド、話す内容の台本まで、登壇前のコンテンツづくりをお手伝いします。</p>
-          <a href="/contact">ご相談はこちら →</a>
+          <a href="/contact">ご相談はこちら</a>
         </div>
       </div>
     </section>
@@ -1160,7 +1170,7 @@
           <a href="/cases#case3"><span class="ind">老舗の薬店</span><span class="ttl">経営診断と戦略的な提言</span></a>
           <a href="/cases#case4"><span class="ind">遊技場</span><span class="ttl">事業の拡大期を支える継続的な伴走</span></a>
         </div>
-        <div class="cases-more reveal"><a href="/cases">支援事例をくわしく見る →</a></div>
+        <div class="cases-more reveal"><a href="/cases">支援事例をくわしく見る</a></div>
       </div>
     </section>
 
@@ -1173,7 +1183,7 @@
           <p>新聞記事を手がかりに、経営学や時事の背景を読み解くコラムを note で発信しています。</p>
         </div>
         <ul class="note-list" id="noteGrid"></ul>
-        <div class="note-more"><a href="https://note.com/damatsucon" target="_blank" rel="noopener" class="note-more-link">noteで読む →</a><a href="/column" class="btn btn-secondary">コラムをもっと読む</a></div>
+        <div class="note-more"><a href="https://note.com/damatsucon" target="_blank" rel="noopener" class="note-more-link">noteで読む</a><a href="/column" class="btn btn-secondary">コラムをもっと読む</a></div>
       </div>
     </section>
 
@@ -1185,7 +1195,7 @@
               <a class="cta-person" href="/profile" aria-label="松田周司のプロフィールを見る">
                 <picture><source type="image/webp" srcset="images/portrait-600.webp"><img loading="lazy" decoding="async" width="600" height="800" src="images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture>
                 <span class="cta-person-text">
-                  <span class="cta-person-name">松田 周司<small>中小企業診断士</small><span class="cta-person-more">プロフィール →</span></span>
+                  <span class="cta-person-name">松田 周司<small>中小企業診断士</small><span class="cta-person-more">プロフィール</span></span>
                   <span class="cta-person-msg">お話は私が直接伺います。<br>初回のご相談は無料です（おおむね1時間）。</span>
                 </span>
               </a>
@@ -1200,10 +1210,10 @@
               <dl class="contact-list">
                 <div><dt>事務所</dt><dd>ダーマツコンサルティング<br>代表 松田 周司（中小企業診断士）<br>岡山県岡山市北区</dd></div>
                 <div><dt>対応エリア</dt><dd>オンラインは全国対応／訪問は応相談</dd></div>
-                <div><dt>料金</dt><dd>内容に応じて個別にお見積もりします。<br><a href="/faq">よくある質問を見る →</a></dd></div>
+                <div><dt>料金</dt><dd>内容に応じて個別にお見積もりします。<br><a href="/faq">よくある質問を見る</a></dd></div>
                 <div><dt>ご相談内容</dt><dd>経営戦略・販路開拓・人材育成・研修・講演・研修コンテンツ作成・補助金活用</dd></div>
               </dl>
-              <p class="contact-note">日々のコラムは note で発信しています。<a href="https://note.com/damatsucon" target="_blank" rel="noopener">note.com/damatsucon →</a></p>
+              <p class="contact-note">日々のコラムは note で発信しています。<a href="https://note.com/damatsucon" target="_blank" rel="noopener">note.com/damatsucon</a></p>
             </div>
           </div>
         </div>
