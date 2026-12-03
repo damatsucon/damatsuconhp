@@ -860,6 +860,22 @@
     }
     .approach-note{margin-top:28px; font-size:15px; line-height:1.9; color:var(--ink-soft);}
     .approach-note a{margin-left:8px; font-weight:700; color:var(--green); border-bottom:1px solid currentColor; padding-bottom:1px;}
+    /* ===== 入口（棚）ごとの色分け（2026-12 試作）。css/column.css と同じ色 ===== */
+    :root{--c-owner:#9a3f2b; --c-kikan:#2b4c6f; --c-kenshu:#7d5a10; --accent:#22372f;}
+    .site-header{border-top:4px solid var(--green);}
+    .nav a[href="/keieisha"]{--c:var(--c-owner);}
+    .nav a[href="/shienkikan"]{--c:var(--c-kikan);}
+    .nav a[href="/naisei"]{--c:var(--c-kenshu);}
+    .nav a:not(.cta):hover{text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--c, var(--ink)); text-underline-offset:8px;}
+    /* 支援内容の3つの入口：上端の帯と小見出しを、それぞれの色に */
+    .door[data-shelf="owner"]{--c:var(--c-owner);}
+    .door[data-shelf="kikan"]{--c:var(--c-kikan);}
+    .door[data-shelf="kenshu"]{--c:var(--c-kenshu);}
+    .door[data-shelf]{border-top:4px solid var(--c);}
+    .door[data-shelf] .door-k{color:var(--c); font-weight:700;}
+    .door[data-shelf] .door-t a:hover, .door[data-shelf] .door-links a:hover{text-decoration-color:var(--c);}
+    .door[data-shelf] .door-links a span{color:var(--c);}
+    .door[data-shelf] .door-more{color:var(--c);}
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1004,7 +1020,7 @@
         </div>
 
         <div class="door-grid">
-          <article class="door door-main">
+          <article class="door door-main" data-shelf="owner">
             <p class="door-k">中小企業・小規模事業者の</p>
             <h3 class="door-t"><a href="/keieisha">経営者の方へ</a></h3>
             <p class="door-d">銀行に提出する経営計画づくりや、販路開拓・営業のご相談をお受けしています。初回のご相談は無料です（おおむね1時間）。</p>
@@ -1017,7 +1033,7 @@
             <a class="btn btn-primary door-btn" href="/keieisha">経営者の方へのご案内を見る</a>
           </article>
 
-          <article class="door">
+          <article class="door" data-shelf="kikan">
             <p class="door-k">商工会議所・商工会・支援機関の</p>
             <h3 class="door-t"><a href="/shienkikan">支援機関の皆様へ</a></h3>
             <ul class="door-links door-links-s">
@@ -1029,7 +1045,7 @@
             <a class="door-more" href="/shienkikan">支援機関の皆様へのご案内を見る →</a>
           </article>
 
-          <article class="door">
+          <article class="door" data-shelf="kenshu">
             <p class="door-k">企業の人事・研修の</p>
             <h3 class="door-t"><a href="/naisei">研修のご担当者へ</a></h3>
             <ul class="door-links door-links-s">

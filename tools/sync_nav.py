@@ -64,6 +64,8 @@ NAV_RE = re.compile(r'<nav class="nav" id="siteNav"[^>]*>.*?</nav>', re.S)
 CRUMB_RE = re.compile(r'[ \t]*<nav class="breadcrumb".*?</nav>\n?', re.S)
 BACK_TOP_RE = re.compile(r'[ \t]*<p[^>]*>\s*<a href="/"[^>]*>← トップに戻る</a>\s*</p>\n?')
 BACK_COLUMN_RE = re.compile(r'[ \t]*<a class="article-back" href="/column">← コラム一覧へ</a>\n?')
+BODY_RE = re.compile(r'<body([^>]*)>')
+SHELF_ATTR_RE = re.compile(r'\s*data-shelf="[^"]*"')
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
 
@@ -136,6 +138,16 @@ def update_ld(html, items):
     return LD_RE.sub(repl, html)
 
 
+def set_shelf(html, section):
+    """<body> に data-shelf="棚のキー" を付ける（色分けに使う）。棚がなければ外す。"""
+    def repl(m):
+        attrs = SHELF_ATTR_RE.sub("", m.group(1))
+        if section:
+            attrs += f' data-shelf="{section}"'
+        return f"<body{attrs}>"
+    return BODY_RE.sub(repl, html, count=1)
+
+
 def process(path):
     stem = path.stem
     html = path.read_text(encoding="utf-8")
@@ -164,6 +176,7 @@ def process(path):
                 if m:
                     html = html[:m.end()] + build_crumb(items, "        ") + html[m.end():]
             html = update_ld(html, items)
+            html = set_shelf(html, section)
         # 相談の行き先を /contact にそろえる
         html = html.replace('href="/#contact"', 'href="/contact"')
 

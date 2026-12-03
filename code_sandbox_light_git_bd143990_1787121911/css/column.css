@@ -775,3 +775,28 @@
       .pf-photo{max-width:200px;}
       .pf-list li{grid-template-columns:1fr; gap:4px;}
     }
+
+    /* ===== 入口（棚）ごとの色分け（2026-12 試作） =====
+       深緑はコーポレートカラー。相手別の3つの入口だけ色を変える。
+       <body data-shelf="…"> は tools/sync_nav.py が付ける。
+       --accent（小見出し・ラベル・下線の色）を棚の色に差し替えるだけで、各ページの金茶の部分がその色になる。 */
+    :root{
+      --c-owner:#9a3f2b;   /* 経営者の方へ：弁柄 */
+      --c-kikan:#2b4c6f;   /* 支援機関の皆様へ：藍 */
+      --c-kenshu:#7d5a10;  /* 研修のご担当者へ：黄土 */
+      --accent:#22372f;    /* それ以外の棚（支援事例・コラム・プロフィール・ご相談）は深緑 */
+      --shelf:#22372f;
+    }
+    body[data-shelf="owner"]{--accent:var(--c-owner); --shelf:var(--c-owner);}
+    body[data-shelf="kikan"]{--accent:var(--c-kikan); --shelf:var(--c-kikan);}
+    body[data-shelf="kenshu"]{--accent:var(--c-kenshu); --shelf:var(--c-kenshu);}
+    /* ヘッダーの上端に棚の色の帯 */
+    .site-header{border-top:4px solid var(--shelf);}
+    /* メニュー：3つの入口は、それぞれの色で下線（今いる棚は太く、マウスを乗せると細く） */
+    .nav a[href="/keieisha"]{--c:var(--c-owner);}
+    .nav a[href="/shienkikan"]{--c:var(--c-kikan);}
+    .nav a[href="/naisei"]{--c:var(--c-kenshu);}
+    .nav a[aria-current]:not(.cta){text-decoration-color:var(--c, var(--shelf));}
+    .nav a:not(.cta):not([aria-current]):hover{text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--c, var(--ink)); text-underline-offset:8px;}
+    /* パンくず：今いるページを棚の色で */
+    .breadcrumb li[aria-current]{color:var(--shelf); font-weight:700;}
