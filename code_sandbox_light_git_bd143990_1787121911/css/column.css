@@ -791,7 +791,7 @@
     body[data-shelf="kikan"]{--accent:var(--c-kikan); --shelf:var(--c-kikan);}
     body[data-shelf="kenshu"]{--accent:var(--c-kenshu); --shelf:var(--c-kenshu);}
     /* ヘッダーの上端に棚の色の帯 */
-    .site-header{border-top:4px solid var(--shelf);}
+    .site-header{border-top:6px solid var(--shelf);}
     /* メニュー：3つの入口は、それぞれの色で下線（今いる棚は太く、マウスを乗せると細く） */
     .nav a[href="/keieisha"]{--c:var(--c-owner);}
     .nav a[href="/shienkikan"]{--c:var(--c-kikan);}
@@ -800,3 +800,7 @@
     .nav a:not(.cta):not([aria-current]):hover{text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--c, var(--ink)); text-underline-offset:8px;}
     /* パンくず：今いるページを棚の色で */
     .breadcrumb li[aria-current]{color:var(--shelf); font-weight:700;}
+    /* 色を少し強める（2026-12-03）：ページ上部に棚の色の淡い面、メニューの今いる項目は文字も棚の色、小見出しの線を太く */
+    body[data-shelf] main{background:linear-gradient(180deg, color-mix(in srgb, var(--shelf) 11%, transparent) 0, color-mix(in srgb, var(--shelf) 4%, transparent) 300px, transparent 560px);}
+    .nav a[aria-current]:not(.cta){color:var(--c, var(--shelf)); text-decoration-thickness:3px;}
+    body[data-shelf] .eyebrow::before{height:3px; width:28px; opacity:1;}
