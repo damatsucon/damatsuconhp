@@ -898,8 +898,8 @@
     /* ----- ロゴの活用 ここまで ----- */
 
     /* ----- 支援機関の皆様へ（/shienkikan）：見出しの右に線で描かれるD、カードごとの図（2026-12-04） ----- */
-    #shienkikan, #kenshu{position:relative; overflow:hidden;}
-    #shienkikan > .wrap, #kenshu > .wrap{position:relative; z-index:1;}
+    #shienkikan, #kenshu, #keieisha{position:relative; overflow:hidden;}
+    #shienkikan > .wrap, #kenshu > .wrap, #keieisha > .wrap{position:relative; z-index:1;}
     .page-mark{position:absolute; z-index:0; right:max(0px, calc((100% - 1180px) / 2 - 40px)); top:62px; height:300px; width:auto; pointer-events:none;}
     .page-mark path{fill:none; stroke:var(--shelf); stroke-opacity:.09; stroke-width:113; stroke-dasharray:1; stroke-dashoffset:0;}
     .anim .page-mark path{stroke-dashoffset:1; animation:pmDraw 2.8s .2s cubic-bezier(.45,.05,.25,1) forwards;}
@@ -1007,3 +1007,49 @@
     @media (max-width: 860px){ .kfig-road ol[style*="--n:6"] li b{width:3.6em;} }
     /* ----- 研修のご担当者へ ここまで ----- */
     /* ----- 支援機関の皆様へ ここまで ----- */
+    /* ----- 経営者の方へ（/keieisha）の図（2026-12-04）。ほかの入口ページと形・動きが重ならないようにした ----- */
+    /* 01 つながりの木：KGI←KPI←行動。線が下から上へ描かれる */
+    .kt3{position:relative; height:200px;}
+    .kt3-lines{position:absolute; inset:14px 0 12px; width:100%; height:calc(100% - 26px); overflow:visible;}
+    .kt3-lines path{fill:none; stroke:color-mix(in srgb, var(--shelf) 55%, #fff); stroke-width:1.5; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset 1.4s ease .2s;}
+    .anim .case-fig:not(.on) .kt3-lines path{stroke-dashoffset:-1;}
+    .kt3-n{position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 12px; border-radius:6px; background:#fff; font-size:12px; line-height:1.35; color:var(--ink-soft); white-space:nowrap; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 4px 10px rgba(31,29,26,.07); transition:opacity .5s ease;}
+    .kt3-n b{font-size:13px; color:var(--shelf);}
+    .kt3-g{left:50%; top:13%; background:var(--shelf); color:#fff; padding:8px 18px;} .kt3-g b{color:#fff;}
+    .kt3-k1{left:25%; top:50%;} .kt3-k2{left:75%; top:50%;}
+    .kt3-a{top:86%; padding:5px 10px;} .kt3-a1{left:13.3%;} .kt3-a2{left:36.7%;} .kt3-a3{left:63.3%;} .kt3-a4{left:86.7%;}
+    .kt3-k1, .kt3-k2{transition-delay:.7s;} .kt3-g{transition-delay:1.2s;}
+    .anim .case-fig:not(.on) .kt3-k1, .anim .case-fig:not(.on) .kt3-k2, .anim .case-fig:not(.on) .kt3-g{opacity:.25;}
+    /* 02 大きな数字（実績）。数字は1.0から数え上がる（文字そのものはHTMLに最終の値で入っている） */
+    .kfig-num{align-items:flex-start;}
+    .kn2-k{font-size:13px; font-weight:700; color:var(--shelf);}
+    .kn2{margin:0; display:flex; align-items:baseline; gap:8px; line-height:1; color:var(--ink);}
+    .kn2-pre{font-size:15px; font-weight:700;}
+    .kn2-v{font-family:var(--serif); font-size:clamp(64px, 7vw, 92px); font-weight:700; color:var(--shelf); font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+    .kn2-x{font-family:var(--serif); font-size:28px; font-weight:700;}
+    .kn2-bar{display:block; width:100%; height:3px; background:color-mix(in srgb, var(--shelf) 15%, #fff); border-radius:2px; overflow:hidden;}
+    .kn2-bar i{display:block; height:100%; width:100%; background:var(--shelf); transform-origin:left; transition:transform 1.4s cubic-bezier(.2,.7,.2,1);}
+    .anim .case-fig:not(.on) .kn2-bar i{transform:scaleX(0);}
+    /* 03 講師が社内に育つ：枠の外の講師の印が、枠の中へ移る */
+    .ki{position:relative; height:170px;}
+    .ki-co{position:absolute; right:0; top:0; bottom:0; width:58%; border:1.5px dashed color-mix(in srgb, var(--shelf) 45%, transparent); border-radius:12px; background:#fff; padding:12px 14px;}
+    .ki-co-t{display:block; font-size:12px; font-weight:700; color:var(--shelf);}
+    .ki-co i{position:absolute; width:16px; height:16px; border-radius:50%; background:color-mix(in srgb, var(--shelf) 22%, #fff);}
+    .ki-co i:nth-of-type(1){left:22%; top:62%;} .ki-co i:nth-of-type(2){left:42%; top:70%;} .ki-co i:nth-of-type(3){left:62%; top:62%;} .ki-co i:nth-of-type(4){left:82%; top:70%;}
+    .ki-t{position:absolute; left:calc(42% + 58% * .5 - 26px); top:22%; width:52px; height:52px; border-radius:50%; background:var(--shelf); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; transition:transform 1.3s cubic-bezier(.45,.05,.25,1) .2s;}
+    .ki-t b{font-weight:700;}
+    .anim .case-fig:not(.on) .ki-t{transform:translateX(-330%);}
+    .ki-out{position:absolute; left:0; top:0; font-size:12px; font-weight:700; color:var(--ink-soft);}
+    .ki-out::after{content:""; display:block; width:40px; margin-top:8px; border-top:1.5px dashed color-mix(in srgb, var(--shelf) 35%, transparent);}
+    /* 04 事例の札：業種の一文字。順にめくれて現れる */
+    .ktl{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:10px; perspective:800px;}
+    .ktl a{display:flex; align-items:center; gap:12px; min-height:64px; padding:10px 12px; background:#fff; border-radius:6px; color:var(--ink); text-decoration:none; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 4px 10px rgba(31,29,26,.07); transform-origin:top; transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s ease; transition-delay:calc(var(--i) * .12s);}
+    .ktl-c{flex:none; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:6px; background:var(--shelf); color:#fff; font-family:var(--serif); font-size:24px; font-weight:700;}
+    .ktl-t{display:flex; flex-direction:column; font-size:12px; line-height:1.45; color:var(--ink-soft); word-break:auto-phrase;}
+    .ktl-t b{font-size:13px; color:var(--ink);}
+    .ktl a:hover .ktl-t b{text-decoration:underline; text-decoration-color:var(--shelf); text-underline-offset:3px;}
+    .anim .case-fig:not(.on) .ktl a{transform:rotateX(-80deg); opacity:0;}
+    @media (max-width: 640px){ .ktl{grid-template-columns:1fr;} .kt3-n{padding:5px 8px;} .kt3-a{padding:4px 7px;} }
+    @media (prefers-reduced-motion: reduce){ .kt3-lines path{transition:none;} }
+    /* ----- 経営者の方へ ここまで ----- */
+
