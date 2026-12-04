@@ -89,13 +89,14 @@
         </script>
 
         <div class="column-filter" id="columnFilter" role="group" aria-label="分類でしぼりこむ">
-          <button type="button" data-cat="all" aria-pressed="true">すべて<span class="n">13</span></button>
-          <button type="button" data-cat="hojokin" data-kw="補助金" aria-pressed="false"><i class="dot" data-tone="gold"></i>補助金<span class="n">6</span></button>
-          <button type="button" data-cat="keikaku" data-kw="経営計画|経営戦略" aria-pressed="false"><i class="dot" data-tone="green"></i>経営計画・戦略<span class="n">5</span></button>
-          <button type="button" data-cat="jinzai" data-kw="人材育成|研修" aria-pressed="false"><i class="dot" data-tone="indigo"></i>人材育成・研修<span class="n">3</span></button>
-          <button type="button" data-cat="sougyou" data-kw="創業" aria-pressed="false"><i class="dot" data-tone="bengara"></i>創業支援<span class="n">1</span></button>
-          <button type="button" data-cat="chiiki" data-kw="地域|商店街" aria-pressed="false"><i class="dot" data-tone="green"></i>地域・商店街<span class="n">1</span></button>
-          <button type="button" data-cat="keiki" data-kw="景気" aria-pressed="false"><i class="dot" data-tone="bengara"></i>景気ウォッチ<span class="n">1</span></button>
+          <span class="column-filter-k" aria-hidden="true">分類：</span>
+          <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+          <button type="button" data-cat="hojokin" data-kw="補助金" aria-pressed="false">補助金</button>
+          <button type="button" data-cat="keikaku" data-kw="経営計画|経営戦略" aria-pressed="false">経営計画・戦略</button>
+          <button type="button" data-cat="jinzai" data-kw="人材育成|研修" aria-pressed="false">人材育成・研修</button>
+          <button type="button" data-cat="sougyou" data-kw="創業" aria-pressed="false">創業支援</button>
+          <button type="button" data-cat="chiiki" data-kw="地域|商店街" aria-pressed="false">地域・商店街</button>
+          <button type="button" data-cat="keiki" data-kw="景気" aria-pressed="false">景気ウォッチ</button>
         </div>
         <p class="column-filter-status" id="columnFilterStatus" aria-live="polite" hidden></p>
         <div class="column-cards">
@@ -284,7 +285,7 @@
     })();
 
     // 分類ボタン（2026-12-04）。押した分類のカードだけを新しい順に表示する（そのあいだはページ分けを止める）。?cat=hojokin のように直接開ける。
-    // 分類はカードの「分類」の文字（.cat）に data-kw の言葉が含まれるかで判定する。ボタンの数字は表示のときに自動で数え直す。
+    // 分類はカードの「分類」の文字（.cat）に data-kw の言葉が含まれるかで判定する。
     (() => {
       const box = document.getElementById('columnFilter');
       const list = document.querySelector('.column-cards');
@@ -292,14 +293,6 @@
       const status = document.getElementById('columnFilterStatus');
       if (!box || !list) return;
       const btns = Array.from(box.querySelectorAll('button'));
-      // ボタンの数字は、カードの分類から自動で数え直す
-      const allCards = Array.from(list.querySelectorAll('.column-card'));
-      btns.forEach(b => {
-        const n = b.querySelector('.n'); if (!n) return;
-        if (b.dataset.cat === 'all') { n.textContent = allCards.length; return; }
-        const kws = b.dataset.kw.split('|');
-        n.textContent = allCards.filter(c => kws.some(k => ((c.querySelector('.cat') || {}).textContent || '').includes(k))).length;
-      });
       const apply = (key, push) => {
         const btn = btns.find(b => b.dataset.cat === key) || btns[0];
         btns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
@@ -322,7 +315,7 @@
         });
         document.body.classList.add('is-filtered');
         if (pager) pager.hidden = true;
-        status.textContent = `「${btn.textContent.replace(/\d+$/, '')}」のコラム ${n}本`;
+        status.textContent = `「${btn.textContent.trim()}」のコラム ${n}本`;
         status.hidden = false;
       };
       box.addEventListener('click', (e) => {
