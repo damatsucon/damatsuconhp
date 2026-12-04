@@ -30,7 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/column.css?v=20261204z3" />
+  <link rel="stylesheet" href="css/column.css?v=20261205a" />
   <script>
     // 以前のページ内リンク（column.html#mondai など）を記事ページへ案内
     (function(){var m={'#mondai':'/column-mondai','#makikomi':'/column-makikomi','#senryaku':'/column-senryaku'}[location.hash]; if(m) location.replace(m);})();
@@ -97,9 +97,18 @@
           <button type="button" data-cat="sougyou" data-kw="創業" aria-pressed="false">創業支援</button>
           <button type="button" data-cat="chiiki" data-kw="地域|商店街" aria-pressed="false">地域・商店街</button>
           <button type="button" data-cat="keiki" data-kw="景気" aria-pressed="false">景気ウォッチ</button>
+          <button type="button" data-cat="ai" data-kw="AI活用" aria-pressed="false">AI活用</button>
         </div>
         <p class="column-filter-status" id="columnFilterStatus" aria-live="polite" hidden></p>
         <div class="column-cards">
+          <a class="column-card" data-tone="green" href="/column-ai-saiten">
+            <span class="thumb"><img src="images/column/ai-saiten-ogp.png" srcset="images/column/ai-saiten-ogp.png 1200w, images/column/ai-saiten.png 2400w" sizes="(min-width: 900px) 640px, 100vw" width="1200" height="630" alt="" loading="lazy" decoding="async" /></span>
+            <time class="date" datetime="2026-12-05">2026年12月5日</time>
+            <span class="cat">経営計画 / AI活用</span>
+            <span class="ttl">事業計画は、AIに書かせるな。採点させよ</span>
+            <span class="ex">AIに計画書を書かせると、どこの会社の計画か分からなくなります。AIには採点表を作らせて自己採点させ、点の低い項目だけを直す。社名と数字を伏せる注意点も添えます。</span>
+            <span class="go">続きを読む</span>
+          </a>
           <a class="column-card" data-tone="indigo" href="/column-kasuhara">
             <time class="date" datetime="2026-12-05">2026年12月5日</time>
             <span class="cat">人材育成 / 経営</span>
@@ -303,6 +312,28 @@
       });
       window.addEventListener('popstate', () => render(pageFromUrl()));
       render(pageFromUrl());
+    })();
+
+    // 一覧の挿絵は3枚に1枚だけ見せる（2026-12-04、本人の希望。全部に出すと賑やかすぎるため）。
+    // 見えているカードを3枚ずつの段に分け、段ごとに左・中・右と位置をずらして1枚だけ挿絵を残す。先頭の大きなカードは残す。
+    (() => {
+      const list = document.querySelector('.column-cards');
+      if (!list) return;
+      let busy = false;
+      const thin = () => {
+        busy = true;
+        const vis = Array.from(list.querySelectorAll('.column-card')).filter(c => !c.hidden);
+        const lead = !document.body.classList.contains('is-filtered') && vis[0] === list.firstElementChild ? 1 : 0;
+        vis.forEach((c, i) => {
+          const j = i - lead;
+          const keep = j < 0 || j % 3 === Math.floor(j / 3) % 3;
+          c.classList.toggle('thumb-off', !keep);
+        });
+        requestAnimationFrame(() => { busy = false; });
+      };
+      new MutationObserver(() => { if (!busy) thin(); }).observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+      new MutationObserver(() => { if (!busy) thin(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      thin();
     })();
 
     // 分類ボタン（2026-12-04）。押した分類のカードだけを新しい順に表示する（そのあいだはページ分けを止める）。?cat=hojokin のように直接開ける。
