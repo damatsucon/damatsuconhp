@@ -1110,3 +1110,32 @@
     .bio-copy:not(.done):hover{background:#e6ece8; border-color:rgba(34,55,47,.32);}
     /* ----- 押せる部品の点検 ここまで ----- */
 
+    /* ----- フッターの「サイトの地図」（2026-12-04）。全ページ共通。リンクを足すときは全ページの <footer> を同じに直す ----- */
+    footer{padding:0 0 32px;}
+    .footer-top{display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:48px; padding-top:40px; padding-bottom:28px; border-top:1px solid rgba(31,29,26,.08);}
+    .footer-top .footer-brand{display:block; padding:0; border:0;}
+    .footer-addr{margin:16px 0 0; font-size:13px; line-height:1.8; color:var(--ink-soft);}
+    .footer-addr a{text-decoration:underline; text-underline-offset:3px;}
+    .footer-map{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px;}
+    .fm-h{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; padding-bottom:10px; margin-bottom:6px; border-bottom:2px solid var(--c, var(--green));}
+    .fm-h::before{content:""; flex:none; width:8px; height:8px; border-radius:2px; background:var(--c, var(--green));}
+    .fm-etc .fm-h{border-bottom-color:var(--line-strong);}
+    .fm-etc .fm-h::before{display:none;}
+    a.fm-h:hover, a.fm-h:focus-visible{color:var(--c, var(--green)); text-decoration:none;}
+    .footer-map ul{list-style:none; margin:0; padding:0;}
+    .footer-map li a{display:flex; align-items:center; min-height:34px; font-size:13px; line-height:1.5; color:var(--ink-soft); text-decoration:none;}
+    .footer-map li a:hover, .footer-map li a:focus-visible{color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;}
+    .footer-top + .footer-inner{display:flex; justify-content:flex-start; border-top:1px solid rgba(31,29,26,.08); padding-top:16px; font-size:12px; color:var(--ink-soft);}
+    @media (max-width: 960px){ .footer-top{grid-template-columns:1fr; gap:28px;} .footer-map{grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px 20px;} }
+    @media (max-width: 640px){
+      .footer-map{grid-template-columns:1fr; gap:0;}
+      .fm-col:not(.fm-etc) ul{display:none;}
+      .fm-h{min-height:52px; margin:0; padding:0 4px; border-bottom:1px solid var(--line); font-size:15px;}
+      .fm-h::before{width:10px; height:10px;}
+      .fm-col:not(.fm-etc) .fm-h{border-left:0;}
+      .fm-etc .fm-h{margin-top:22px; min-height:0; padding:0 4px 8px; border-bottom:2px solid var(--line-strong); font-size:13px; color:var(--ink-soft);}
+      .fm-etc ul{display:grid; grid-template-columns:1fr 1fr; column-gap:16px;}
+      .fm-etc li a{min-height:48px; font-size:14px; color:var(--ink); border-bottom:1px solid var(--line);}
+    }
+    /* ----- フッター ここまで ----- */
+
