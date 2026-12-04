@@ -1032,6 +1032,11 @@
       .fb-flow{grid-template-columns:1fr; gap:8px;}
     }
     @media (prefers-reduced-motion: reduce){ .fb-doc{transition:none !important;} .js #feature .fb-doc-4{transform:rotate(-2.5deg);} .js #feature .fb-doc-3{transform:rotate(-1deg);} .js #feature .fb-doc-2{transform:rotate(.8deg);} .js #feature .fb-doc-1{transform:rotate(2deg);} }
+    /* 支援事例の4枚：マウスを乗せると、同じ色の濃淡だけ変わる（反転させない） */
+    .cases-teaser a{transition:background-color .2s ease, border-color .2s ease;}
+    .cases-teaser a:hover, .cases-teaser a:focus-visible{background:#e6ece8; border-color:rgba(34,55,47,.32);}
+    .cases-teaser a .ttl{transition:color .2s ease;}
+    .cases-teaser a:hover .ttl, .cases-teaser a:focus-visible .ttl{color:var(--green);}
     /* ----- ボタンの動きと角の丸み ここまで ----- */
 
     /* ----- ロゴの活用（2026-12-04）：フッターのロゴ、コラム記事の終わりの印。ロゴは images/d-mark.svg・d-end.svg（元のPNGから線を測って描き直したSVG） ----- */
