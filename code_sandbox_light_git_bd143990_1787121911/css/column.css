@@ -781,6 +781,17 @@
     /* プロフィールページ（profile） */
     .pf-hero{display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr); gap:40px; align-items:center; margin-bottom:56px;}
     .pf-photo img{display:block; width:100%; height:auto; border-radius:14px;}
+    /* 写真の着替え（押すとジャケットを脱ぐ） */
+    .pf-swap{position:relative; display:block; width:100%; padding:0; margin:0; border:0; background:none; cursor:pointer; border-radius:14px; -webkit-tap-highlight-color:transparent;}
+    .pf-swap:focus-visible{outline:2px solid var(--green); outline-offset:4px;}
+    .pf-swap .pf-b{position:absolute; inset:0; opacity:0; transition:opacity .6s ease;}
+    .pf-swap.off .pf-b{opacity:1;}
+    .pf-swap .pf-a img{transition:transform .35s ease;}
+    .pf-swap:hover .pf-a img{transform:translateY(-2px);}
+    .pf-hint{position:absolute; right:10px; bottom:10px; width:34px; height:34px; display:grid; place-items:center; font-size:17px; line-height:1; background:rgba(255,255,255,.92); border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,.15); opacity:0; transform:translateY(4px); transition:opacity .25s ease, transform .25s ease; pointer-events:none;}
+    .pf-swap:hover .pf-hint, .pf-swap:focus-visible .pf-hint{opacity:1; transform:none;}
+    @media (hover:none){ .pf-hint{opacity:.85; transform:none;} }
+    @media (prefers-reduced-motion: reduce){ .pf-swap .pf-b, .pf-swap .pf-a img, .pf-hint{transition:none;} }
     .pf-intro .page-h1{margin:6px 0 10px;}
     .pf-role{font-size:15px; line-height:1.8; color:var(--ink-soft); margin-bottom:28px;}
     .pf-intro .message-box h2{font-family:var(--serif); font-size:clamp(26px,3.2vw,34px); line-height:1.3; font-weight:700; margin-bottom:12px;}

@@ -31,7 +31,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/column.css?v=20261204w" />
+  <link rel="stylesheet" href="css/column.css?v=20261204x" />
 </head>
 <body data-shelf="profile">
   <header class="site-header">
@@ -66,7 +66,8 @@
         <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li aria-current="page">プロフィール</li></ol></nav>
 
         <div class="pf-hero">
-          <div class="pf-photo"><picture><source type="image/webp" srcset="/images/portrait-600.webp 600w, /images/portrait-900.webp 900w" sizes="(max-width: 760px) 200px, 240px"><img width="900" height="1200" src="/images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture></div>
+          <div class="pf-photo"><button type="button" class="pf-swap" id="pfSwap" aria-pressed="false" aria-label="中小企業診断士 松田周司の写真。押すとジャケットを脱ぎます"><picture class="pf-a"><source type="image/webp" srcset="/images/portrait-600.webp 600w, /images/portrait-900.webp 900w" sizes="(max-width: 760px) 200px, 240px"><img width="900" height="1200" src="/images/portrait.jpg" alt="中小企業診断士 松田周司" /></picture><img class="pf-b" width="900" height="1200" alt="" data-srcset="/images/portrait-shirt-600.webp 600w, /images/portrait-shirt-900.webp 900w" sizes="(max-width: 760px) 200px, 240px" /><span class="pf-hint" aria-hidden="true">👔</span></button></div>
+          <script>(function(){var b=document.getElementById('pfSwap');if(!b)return;var i=b.querySelector('.pf-b');function load(){if(!i.getAttribute('srcset')){i.setAttribute('srcset',i.getAttribute('data-srcset'));i.src='/images/portrait-shirt.jpg';}}b.addEventListener('pointerenter',load);b.addEventListener('focus',load);b.addEventListener('click',function(){load();function go(){var on=!b.classList.contains('off');b.classList.toggle('off',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'中小企業診断士 松田周司の写真（ジャケットを脱いだ姿）。押すとジャケットを着ます':'中小企業診断士 松田周司の写真。押すとジャケットを脱ぎます');}if(i.complete&&i.naturalWidth)go();else i.addEventListener('load',go,{once:true});});})();</script>
           <div class="pf-intro">
             <span class="eyebrow">プロフィール</span>
             <h1 class="page-h1">松田 周司</h1>
