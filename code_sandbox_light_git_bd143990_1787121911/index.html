@@ -988,6 +988,50 @@
     .js .fb-mark.on path{stroke-dashoffset:0; transition:stroke-dashoffset 2.8s cubic-bezier(.45,.05,.25,1);}
     @media (max-width: 860px){ .fb-mark{right:-28%; bottom:-6%; height:72%;} }
     @media (prefers-reduced-motion: reduce){ .js .fb-mark path, .js .fb-mark.on path{stroke-dashoffset:0; transition:none;} }
+    /* ----- 月替わりの帯の図：「研修のあと、手元に残るもの」（2026-12-04。旧「60分の設計例」の横棒グラフから差し替え） ----- */
+    .fb-docs{padding:28px 28px 24px;}
+    .fb-docs-t{font-size:14px; font-weight:700; color:var(--accent-soft); margin:0 0 18px;}
+    .fb-stack{list-style:none; margin:0; padding:0; position:relative; height:272px;}
+    /* 斜め下へずらして重ねた書類の束。奥から スライド→タイムテーブル→ワークシート→講師役の台本（手前）。どの紙も見出しの帯が見える */
+    .fb-doc{position:absolute; width:68%; height:164px; padding:12px 16px; background:#f4f6f3; color:var(--ink); border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,.16), 0 10px 22px rgba(0,0,0,.2); transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+    .fb-doc-4{left:0;   top:0;     z-index:1; transform:rotate(-2.5deg);}
+    .fb-doc-3{left:10%; top:36px;  z-index:2; transform:rotate(-1deg);}
+    .fb-doc-2{left:20%; top:72px;  z-index:3; transform:rotate(.8deg);}
+    .fb-doc-1{left:30%; top:108px; z-index:4; transform:rotate(2deg);}
+    .fb-doc-k{display:block; font-size:13px; font-weight:700; color:var(--green); padding-bottom:6px; margin-bottom:12px; border-bottom:1px solid rgba(34,55,47,.18); white-space:nowrap;}
+    .fb-doc-body{display:block;}
+    .fb-doc-body i{display:block; height:6px; border-radius:3px; background:rgba(34,55,47,.14); margin-bottom:10px;}
+    .fb-script i:nth-child(1){width:26%; background:rgba(154,109,57,.5);} .fb-script i:nth-child(2){width:92%;} .fb-script i:nth-child(3){width:74%;} .fb-script i:nth-child(4){width:26%; background:rgba(154,109,57,.5);} .fb-script i:nth-child(5){width:84%;}
+    .fb-sheet i{height:30px; border-radius:4px; background:none; border:1px dashed rgba(34,55,47,.3); margin-bottom:8px;}
+    .fb-table i{height:18px; border-radius:0; background:none; border-bottom:1px solid rgba(34,55,47,.16); margin:0; position:relative;}
+    .fb-table i::before{content:""; position:absolute; left:0; top:6px; width:18%; height:6px; border-radius:3px; background:rgba(154,109,57,.45);}
+    .fb-table i::after{content:""; position:absolute; left:26%; top:6px; width:55%; height:6px; border-radius:3px; background:rgba(34,55,47,.14);}
+    .fb-slide i{height:90px; border-radius:4px; background:rgba(34,55,47,.08); border:1px solid rgba(34,55,47,.14); position:relative;}
+    .fb-slide i::before{content:""; position:absolute; left:10%; top:18%; width:46%; height:7px; border-radius:3px; background:rgba(34,55,47,.28);}
+    .fb-slide i::after{content:""; position:absolute; left:10%; bottom:18%; width:78%; height:28px; border-radius:3px; background:rgba(154,109,57,.3);}
+    /* 帯が画面に入ると、ひとまとめだった書類が順に広がる（transformだけ） */
+    .js #feature .fb-doc-4{transform:translate(15%,54px) rotate(0deg);}
+    .js #feature .fb-doc-3{transform:translate(5%,18px) rotate(0deg);}
+    .js #feature .fb-doc-2{transform:translate(-5%,-18px) rotate(0deg);}
+    .js #feature .fb-doc-1{transform:translate(-15%,-54px) rotate(0deg);}
+    .js #feature.is-on .fb-doc-4{transform:rotate(-2.5deg); transition-delay:.35s;}
+    .js #feature.is-on .fb-doc-3{transform:rotate(-1deg); transition-delay:.25s;}
+    .js #feature.is-on .fb-doc-2{transform:rotate(.8deg); transition-delay:.15s;}
+    .js #feature.is-on .fb-doc-1{transform:rotate(2deg); transition-delay:.05s;}
+    .fb-flow{list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:20px 0 0; padding:16px 0 0; border-top:1px solid rgba(255,255,255,.16); counter-reset:none;}
+    .fb-flow li{position:relative; padding-left:20px; font-size:13px; line-height:1.55; color:rgba(255,255,255,.78);}
+    .fb-flow li b{display:block; font-size:13px; color:#fff;}
+    .fb-flow li::before{content:""; position:absolute; left:0; top:5px; width:11px; height:11px; border-radius:50%; border:1.5px solid var(--accent-soft);}
+    .fb-flow li:nth-child(1)::before{background:var(--accent-soft);}
+    .fb-flow li:nth-child(2)::before{background:linear-gradient(90deg, var(--accent-soft) 50%, transparent 50%);}
+    @media (max-width: 640px){
+      .fb-docs{padding:22px 18px 20px;}
+      .fb-stack{height:250px;}
+      .fb-doc{width:76%; height:150px; padding:11px 12px;}
+      .fb-doc-3{left:8%; top:32px;} .fb-doc-2{left:16%; top:64px;} .fb-doc-1{left:24%; top:96px;}
+      .fb-flow{grid-template-columns:1fr; gap:8px;}
+    }
+    @media (prefers-reduced-motion: reduce){ .fb-doc{transition:none !important;} .js #feature .fb-doc-4{transform:rotate(-2.5deg);} .js #feature .fb-doc-3{transform:rotate(-1deg);} .js #feature .fb-doc-2{transform:rotate(.8deg);} .js #feature .fb-doc-1{transform:rotate(2deg);} }
     /* ----- ボタンの動きと角の丸み ここまで ----- */
 
     /* ----- ロゴの活用（2026-12-04）：フッターのロゴ、コラム記事の終わりの印。ロゴは images/d-mark.svg・d-end.svg（元のPNGから線を測って描き直したSVG） ----- */
@@ -1066,17 +1110,24 @@
           <p>ベテランのやり方を、社内研修・勉強会として教えられる形に。研修のゴールから構成・ワーク・教材・社内講師の台本までを一緒に設計し、次の回から貴社だけで実施できる状態をつくります。</p>
           <a class="btn btn-light" href="/naisei">研修内製化支援を詳しく見る</a>
         </div>
-        <div class="fb-vis" aria-label="60分の社内勉強会の設計例。説明15分、受講者が動く時間45分">
-          <div class="fb-vis-t">設計例：60分の社内勉強会</div>
-          <div class="fb-bar" aria-hidden="true"><div class="fb-do" style="flex:5">5分</div><div class="fb-talk" style="flex:15">説明 15分</div><div class="fb-do" style="flex:20">付箋で整理 20分</div><div class="fb-do" style="flex:12">試す 12分</div><div class="fb-do" style="flex:8">8分</div></div>
-          <div class="fb-scale" aria-hidden="true"><span>0分</span><span>30分</span><span>60分</span></div>
-          <div class="fb-legend"><span><i class="fb-talk"></i>説明を聞く</span><span><i class="fb-do"></i>受講者が考えて動く</span></div>
-          <p class="fb-sum">受講者が動く時間<b>45</b>分</p>
+        <div class="fb-vis fb-docs">
+          <p class="fb-docs-t">研修のあと、貴社の手元に残るもの</p>
+          <ul class="fb-stack">
+            <li class="fb-doc fb-doc-1"><span class="fb-doc-k">講師役の台本</span><span class="fb-doc-body fb-script" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li class="fb-doc fb-doc-2"><span class="fb-doc-k">ワークシート</span><span class="fb-doc-body fb-sheet" aria-hidden="true"><i></i><i></i><i></i></span></li>
+            <li class="fb-doc fb-doc-3"><span class="fb-doc-k">タイムテーブル</span><span class="fb-doc-body fb-table" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li class="fb-doc fb-doc-4"><span class="fb-doc-k">スライド</span><span class="fb-doc-body fb-slide" aria-hidden="true"><i></i></span></li>
+          </ul>
+          <ol class="fb-flow">
+            <li><b>設計</b>一緒に</li>
+            <li><b>初回</b>立ち会い</li>
+            <li><b>次の回から</b>貴社だけで</li>
+          </ol>
         </div>
       </div>
     </section>
     <script>(function(){var f=document.getElementById('feature');if(!f)return;var u=f.getAttribute('data-until');if(u&&new Date()>=new Date(u+'T00:00:00+09:00'))f.hidden=true;})();</script>
-    <script>(function(){var m=document.querySelector('#feature .fb-mark');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('on');return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add('on');o.disconnect();}});},{threshold:.55});o.observe(m.parentNode);})();</script>
+    <script>(function(){var m=document.querySelector('#feature .fb-mark');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('on');m.parentNode.classList.add('is-on');return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add('on');m.parentNode.classList.add('is-on');o.disconnect();}});},{threshold:.55});o.observe(m.parentNode);})();</script>
 
     <section class="section section-tight">
       <div class="wrap">
