@@ -1079,4 +1079,13 @@
     .pf-tl-f{margin:16px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:13px; font-weight:700; color:var(--green);}
     @media (max-width: 960px){ .pf-career{grid-template-columns:1fr; gap:32px;} .pf-tl{position:static;} }
     /* ----- プロフィール ここまで ----- */
+    /* ----- 見出しの右の線のDを、緑の地のロゴ（白い線）にする（2026-12-04 本人の希望）。透かしの指定を上書き ----- */
+    .page-mark{width:140px; height:140px; padding:26px 30px; top:40px; right:max(0px, calc((100% - 1180px) / 2)); box-sizing:border-box; border-radius:30px; background:var(--green); box-shadow:0 10px 24px rgba(31,29,26,.16);}
+    .page-mark path{stroke:#fff; stroke-opacity:1;}
+    .anim .page-mark{animation:pmIn .6s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes pmIn{from{transform:translateY(10px) scale(.92); opacity:0;} to{transform:none; opacity:1;}}
+    .anim .page-mark path{animation-delay:.45s;}
+    @media (min-width: 861px){ #shienkikan .section-head > p, #kenshu .section-head > p, #keieisha .section-head > p{padding-right:160px;} }
+    @media (max-width: 860px){ .page-mark{width:60px; height:60px; padding:11px 13px; border-radius:14px; top:34px; right:16px;} }
+    @media (prefers-reduced-motion: reduce){ .anim .page-mark{animation:none;} }
 
