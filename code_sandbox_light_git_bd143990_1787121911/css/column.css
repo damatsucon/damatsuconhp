@@ -1194,3 +1194,13 @@
     .anim .map-block.on .map-dot{animation:mapPop .55s cubic-bezier(.3,1.5,.5,1) both; animation-delay:calc(.2s + var(--i) * 90ms);}
     @keyframes mapPop{0%{transform:scale(0); opacity:0;} 55%{transform:scale(1.6); opacity:1;} 100%{transform:scale(1); opacity:1;}}
 
+
+    /* コラム末尾：この記事のテーマでご相談なら */
+    .article-consult{margin-top:56px; padding:26px 28px; border-radius:14px; border:1px solid var(--line-strong); border-left:4px solid var(--green); background:#fff;}
+    .article-consult .k{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--accent);}
+    .article-consult .ac-h{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.5; margin-top:8px; color:var(--ink);}
+    .article-body .article-consult p, .article-consult p{font-size:15px; line-height:1.9; margin-top:8px; color:#3a3733;}
+    .article-consult .ac-h{font-size:20px !important;}
+    .article-consult .ac-link{display:inline-flex; align-items:center; min-height:44px; margin-top:6px; font-size:14.5px; font-weight:700; color:var(--green); text-decoration:underline; text-underline-offset:4px;}
+    .article-consult .ac-link:hover{text-decoration-thickness:2px;}
+    .article-consult + .article-others{margin-top:44px;}
