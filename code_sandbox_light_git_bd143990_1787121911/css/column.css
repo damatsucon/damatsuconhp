@@ -969,14 +969,33 @@
     .kd-4{left:0; top:0; transform:rotate(-2.5deg);} .kd-3{left:11%; top:36px; transform:rotate(-1deg);} .kd-2{left:22%; top:72px; transform:rotate(.8deg);} .kd-1{left:33%; top:108px; transform:rotate(2deg);}
     .anim .case-fig:not(.on) .kd-4{transform:translate(16%,54px);} .anim .case-fig:not(.on) .kd-3{transform:translate(5%,18px);} .anim .case-fig:not(.on) .kd-2{transform:translate(-5%,-18px);} .anim .case-fig:not(.on) .kd-1{transform:translate(-16%,-54px);}
     .kd-4{transition-delay:.3s;} .kd-3{transition-delay:.2s;} .kd-2{transition-delay:.1s;}
-    /* 03 演目表（リンクのある一覧） */
-    .km-t{font-size:12px; font-weight:700; color:var(--shelf);}
-    .km{list-style:none; margin:0; padding:0; counter-reset:km; background:#fff; border-radius:6px; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 6px 14px rgba(31,29,26,.07);}
-    .km li{counter-increment:km; border-bottom:1px dashed var(--line);}
-    .km li:last-child{border-bottom:0;}
-    .km a{display:flex; align-items:center; gap:12px; min-height:44px; padding:6px 16px; font-family:var(--serif); font-size:15px; font-weight:700; color:var(--ink); text-decoration:none; word-break:auto-phrase;}
-    .km a::before{content:counter(km, decimal-leading-zero); font-family:var(--sans, inherit); font-size:12px; color:var(--shelf);}
-    .km a:hover{text-decoration:underline; text-decoration-color:var(--shelf); text-underline-offset:4px;}
+    /* 02 社内トレーナー養成：第1回と第6回で3つの力をはさむ */
+    .kf-bar{padding:10px 14px; border-radius:6px; background:#fff; border:1px solid color-mix(in srgb, var(--shelf) 30%, transparent); font-size:13px; color:var(--ink-soft); transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s ease;}
+    .kf-bar b{color:var(--shelf); margin-right:10px;}
+    .kf-goal{background:var(--shelf); border-color:var(--shelf); color:#fff; font-weight:700; transition-delay:.55s;}
+    .kf-goal b{color:#fff;}
+    .kf-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; position:relative;}
+    .kf-cols > div{display:flex; flex-direction:column; justify-content:center; gap:4px; min-height:96px; padding:12px; border-radius:6px; background:#fff; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 6px 14px rgba(31,29,26,.07); transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s ease; transition-delay:calc(.15s + var(--i) * .12s);}
+    .kf-cols span{font-size:12px; color:var(--shelf); font-weight:700;}
+    .kf-cols b{font-family:var(--serif); font-size:15px; line-height:1.45; color:var(--ink); word-break:auto-phrase;}
+    .anim .case-fig:not(.on) .kf-cols > div{transform:translateY(12px); opacity:0;}
+    .anim .case-fig:not(.on) .kf-goal{transform:translateY(8px); opacity:0;}
+    /* 03 研修体系図（リンクのある表） */
+    .kt{width:100%; border-collapse:separate; border-spacing:0; background:#fff; border-radius:6px; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 6px 14px rgba(31,29,26,.07); overflow:hidden;}
+    .kt caption{caption-side:top; text-align:left; font-size:12px; font-weight:700; color:var(--shelf); padding:0 0 10px;}
+    .kt thead th{font-size:12px; font-weight:700; color:var(--ink-soft); padding:10px 4px; border-bottom:1px solid var(--line); text-align:center; white-space:nowrap;}
+    .kt thead th:first-child{text-align:left; padding-left:14px;}
+    .kt-k{font-weight:400;}
+    .kt tbody th{text-align:left; padding:0 4px 0 14px; border-bottom:1px dashed var(--line);}
+    .kt tbody tr:last-child th, .kt tbody tr:last-child td{border-bottom:0;}
+    .kt tbody th a{display:flex; align-items:center; min-height:44px; font-family:var(--serif); font-size:14px; font-weight:700; line-height:1.4; color:var(--ink); text-decoration:none; word-break:auto-phrase;}
+    .kt tbody th a:hover{text-decoration:underline; text-decoration-color:var(--shelf); text-underline-offset:4px;}
+    .kt td{text-align:center; border-bottom:1px dashed var(--line); width:17%;}
+    .kt-y{display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--shelf); font-size:0; color:transparent; vertical-align:middle; transition:transform .35s cubic-bezier(.3,1.5,.5,1);}
+    .kt-n{font-size:12px; color:rgba(31,29,26,.25);}
+    .kt tbody tr:nth-child(1) .kt-y{transition-delay:.1s;} .kt tbody tr:nth-child(2) .kt-y{transition-delay:.2s;} .kt tbody tr:nth-child(3) .kt-y{transition-delay:.3s;} .kt tbody tr:nth-child(4) .kt-y{transition-delay:.4s;} .kt tbody tr:nth-child(5) .kt-y{transition-delay:.5s;}
+    .anim .case-fig:not(.on) .kt-y{transform:scale(0);}
+    @media (max-width: 640px){ .kt thead th{font-size:12px; white-space:normal; padding:8px 2px;} .kf-cols{grid-template-columns:1fr;} .kf-cols > div{min-height:0;} }
     /* 04 カードワーク：ばらばらの付箋が3つのまとまりに集まる */
     .kw{position:relative; height:190px;}
     .kw-h{position:absolute; top:0; left:calc(var(--g) * 34%); width:30%; height:22px; border-radius:4px; background:var(--shelf); transition:opacity .5s ease .9s;}
