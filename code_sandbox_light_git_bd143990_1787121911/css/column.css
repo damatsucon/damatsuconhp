@@ -1089,6 +1089,8 @@
     .pf-tl .y{display:block; font-family:var(--serif); font-size:15px; font-weight:700; color:var(--green); line-height:1.4; font-variant-numeric:tabular-nums;}
     .pf-tl-f{margin:16px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:13px; font-weight:700; color:var(--green);}
     @media (max-width: 960px){ .pf-career{grid-template-columns:1fr; gap:32px;} .pf-tl{position:static;} }
+    /* 縦長の画面（スマホ・縦置きタブレット）では「歩み」を出さない */
+    @media (max-width: 960px), (orientation: portrait){ .pf-career{grid-template-columns:1fr; gap:32px;} .pf-tl{display:none;} }
     /* ----- プロフィール ここまで ----- */
     /* ----- 見出しの右の線のDを、緑の地のロゴ（白い線）にする（2026-12-04 本人の希望）。透かしの指定を上書き ----- */
     .page-mark{width:140px; height:140px; padding:26px 30px; top:40px; right:max(0px, calc((100% - 1180px) / 2)); box-sizing:border-box; border-radius:30px; background:var(--green); box-shadow:0 10px 24px rgba(31,29,26,.16);}
