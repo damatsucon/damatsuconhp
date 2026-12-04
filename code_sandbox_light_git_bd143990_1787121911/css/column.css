@@ -883,3 +883,16 @@
     .nav .cta{transition:background .2s ease, border-color .2s ease;}
     .nav .cta:hover{background:#e6ece8; border-color:var(--line-strong); color:var(--ink);}
     /* ----- ボタンの動きと角の丸み ここまで ----- */
+
+    /* ----- ロゴの活用（2026-12-04）：フッターのロゴ、コラム記事の終わりの印。ロゴは images/d-mark.svg・d-end.svg（元のPNGから線を測って描き直したSVG） ----- */
+    .footer-brand{display:flex; align-items:center; padding-top:34px; padding-bottom:16px; border-top:1px solid rgba(31,29,26,.08);}
+    .footer-brand + .footer-inner{border-top:0; padding-top:6px;}
+    .footer-logo{display:inline-flex; align-items:center; gap:14px; min-height:44px; color:var(--green); text-decoration:none;}
+    .footer-logo img{display:block; width:44px; height:44px;}
+    .footer-word{display:flex; flex-direction:column; line-height:1.15;}
+    .footer-word b{font-family:var(--sans, inherit); font-size:17px; font-weight:700; letter-spacing:.14em;}
+    .footer-word small{font-size:12px; letter-spacing:.3em; color:var(--ink-soft); margin-top:3px;}
+    .footer-logo:hover .footer-word b{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;}
+    .article-author{position:relative;}
+    .article-author::before{content:""; position:absolute; left:50%; top:-46px; width:240px; height:28px; transform:translateX(-50%); background:url(/images/d-end.svg) center / contain no-repeat; pointer-events:none;}
+    /* ----- ロゴの活用 ここまで ----- */

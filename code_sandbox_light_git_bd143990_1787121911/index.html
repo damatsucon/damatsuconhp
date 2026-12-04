@@ -979,7 +979,27 @@
       .hero-figure:hover img{transform:none;}
       .entry-t{transition:none;}
     }
+    /* 月替わりの帯の透かし：ロゴのDを1本の線で描く（画面に入ると約2.8秒で描かれ、止まる）。transformも配置変更もなし */
+    #feature{position:relative; overflow:hidden; isolation:isolate;}
+    #feature .feature-band{position:relative; z-index:1;}
+    .fb-mark{position:absolute; z-index:0; right:-2%; bottom:-14%; height:128%; width:auto; pointer-events:none;}
+    .fb-mark path{fill:none; stroke:#fff; stroke-opacity:.07; stroke-width:58.5; stroke-dasharray:1; stroke-dashoffset:0;}
+    .js .fb-mark path{stroke-dashoffset:1;}
+    .js .fb-mark.on path{stroke-dashoffset:0; transition:stroke-dashoffset 2.8s cubic-bezier(.45,.05,.25,1);}
+    @media (max-width: 860px){ .fb-mark{right:-28%; bottom:-6%; height:72%;} }
+    @media (prefers-reduced-motion: reduce){ .js .fb-mark path, .js .fb-mark.on path{stroke-dashoffset:0; transition:none;} }
     /* ----- ボタンの動きと角の丸み ここまで ----- */
+
+    /* ----- ロゴの活用（2026-12-04）：フッターのロゴ、コラム記事の終わりの印。ロゴは images/d-mark.svg・d-end.svg（元のPNGから線を測って描き直したSVG） ----- */
+    .footer-brand{display:flex; align-items:center; padding-top:34px; padding-bottom:16px; border-top:1px solid rgba(31,29,26,.08);}
+    .footer-brand + .footer-inner{border-top:0; padding-top:6px;}
+    .footer-logo{display:inline-flex; align-items:center; gap:14px; min-height:44px; color:var(--green); text-decoration:none;}
+    .footer-logo img{display:block; width:44px; height:44px;}
+    .footer-word{display:flex; flex-direction:column; line-height:1.15;}
+    .footer-word b{font-family:var(--sans, inherit); font-size:17px; font-weight:700; letter-spacing:.14em;}
+    .footer-word small{font-size:12px; letter-spacing:.3em; color:var(--ink-soft); margin-top:3px;}
+    .footer-logo:hover .footer-word b{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;}
+    /* ----- ロゴの活用 ここまで ----- */
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1038,6 +1058,7 @@
     </section>
 
     <section id="feature" data-until="2027-01-18" aria-labelledby="feature-h">
+      <svg class="fb-mark" viewBox="256 148 512 560" aria-hidden="true" focusable="false"><path pathLength="1" d="M314.5 570V321H529.5A70 70 0 0 1 599.5 391V472.5A70 70 0 0 1 529.5 542.5H425V206.5H528.5A180 180 0 0 1 708.5 386.5V468A180 180 0 0 1 528.5 648H286"/></svg>
       <div class="wrap feature-band">
         <div>
           <span class="eyebrow-f">ご案内　研修内製化支援</span>
@@ -1055,6 +1076,7 @@
       </div>
     </section>
     <script>(function(){var f=document.getElementById('feature');if(!f)return;var u=f.getAttribute('data-until');if(u&&new Date()>=new Date(u+'T00:00:00+09:00'))f.hidden=true;})();</script>
+    <script>(function(){var m=document.querySelector('#feature .fb-mark');if(!m)return;if(!('IntersectionObserver' in window)){m.classList.add('on');return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add('on');o.disconnect();}});},{threshold:.55});o.observe(m.parentNode);})();</script>
 
     <section class="section section-tight">
       <div class="wrap">
@@ -1265,6 +1287,7 @@
   </div>
 
   <footer>
+    <div class="wrap footer-brand"><a href="/" class="footer-logo"><img src="/images/d-mark.svg" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="footer-word"><b>DA-MATSU</b><small>consulting</small></span></a></div>
     <div class="wrap footer-inner">
       <span>© ダーマツコンサルティング / <span style="letter-spacing: 0.16px;">中小企業診断士　</span><span style="letter-spacing: 0.01em;">松田周司 </span></span>
       <span>岡山県岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>・<a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a>・<a href="/faq">よくある質問</a>）／ 経営戦略・販路開拓・人材育成・講演</span>
