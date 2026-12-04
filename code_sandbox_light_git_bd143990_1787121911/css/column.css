@@ -875,3 +875,11 @@
     body.is-filtered .column-cards > .column-card:first-child .ttl{font-size:22px;}
     body.is-filtered .column-cards > .column-card:first-child .date{margin-top:0;}
     body.is-filtered .column-cards > .column-card:first-child .go{margin:auto 0 0;}
+
+    /* ----- ボタンの動きと角の丸み（2026-12-04） -----
+       1) 角の丸みはボタン・カード・写真とも14pxにそろえる（DESIGN.md border_radius）。カプセル形のボタンをやめる。
+       2) マウスを乗せたときは色を反転させず、同じ色の濃淡だけ変える（深緑→少し明るい深緑、白→うすい灰緑）。 */
+    .nav .cta, .btn{border-radius:14px;}
+    .nav .cta{transition:background .2s ease, border-color .2s ease;}
+    .nav .cta:hover{background:#e6ece8; border-color:var(--line-strong); color:var(--ink);}
+    /* ----- ボタンの動きと角の丸み ここまで ----- */

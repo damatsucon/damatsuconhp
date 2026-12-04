@@ -942,6 +942,23 @@
     @media (prefers-reduced-motion: reduce){
       .js .verbs .verb::after, .js .verbs.on .verb::after{animation:none !important; transform:scaleX(1) !important;}
     }
+
+    /* ----- ボタンの動きと角の丸み（2026-12-04） -----
+       1) 角の丸みはボタン・カード・写真とも14pxにそろえる（DESIGN.md border_radius）。カプセル形のボタンをやめる。
+       2) マウスを乗せたときは色を反転させず、同じ色の濃淡だけ変える（深緑→少し明るい深緑、白→うすい灰緑）。 */
+    .nav .cta, .btn{border-radius:14px;}
+    .nav .cta{transition:background .2s ease, border-color .2s ease;}
+    .nav .cta:hover{background:#e6ece8; border-color:var(--line-strong); color:var(--ink);}
+    .mobile-cta a{border-radius:14px;}
+    .hero-figure img{border-radius:14px;}
+    .entry{transition:background .2s ease, border-color .2s ease;}
+    .entry:hover, .entry:focus-visible{background:#e6ece8; border-color:var(--line-strong); color:var(--ink);}
+    .entry:hover .entry-k, .entry:focus-visible .entry-k{color:var(--accent);}
+    .entry:hover .entry-d, .entry:focus-visible .entry-d{color:var(--ink-soft);}
+    .entry:first-child:hover, .entry:first-child:focus-visible{background:var(--green-soft); border-color:var(--green-soft); color:#fff;}
+    .entry:first-child:hover .entry-k, .entry:first-child:focus-visible .entry-k{color:var(--accent-soft);}
+    .entry:first-child:hover .entry-d, .entry:first-child:focus-visible .entry-d{color:rgba(255,255,255,.75);}
+    /* ----- ボタンの動きと角の丸み ここまで ----- */
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
