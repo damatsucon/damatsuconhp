@@ -870,6 +870,8 @@
     .column-filter-status{margin:-10px 0 20px; font-size:14px; color:var(--ink-soft);}
     .column-cards > .column-card[hidden]{display:none !important;}
     .pager[hidden]{display:none !important;}
+    /* 一覧の挿絵は3枚に1枚（2026-12-04）。どれを残すかは column.html のJSが thumb-off で決める */
+    .column-cards > .column-card.thumb-off .thumb{display:none !important;}
     body.is-filtered .column-cards > .column-card:first-child{grid-column:auto; display:flex; align-items:stretch; padding:28px 28px 26px;}
     body.is-filtered .column-cards > .column-card:first-child .thumb{margin:-28px -28px 22px; border-right:0; border-bottom:1px solid rgba(31,29,26,.08); display:block;}
     body.is-filtered .column-cards > .column-card:first-child .ttl{font-size:22px;}
