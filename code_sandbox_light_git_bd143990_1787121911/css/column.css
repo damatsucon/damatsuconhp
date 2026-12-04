@@ -856,3 +856,32 @@
       .column-cards > .column-card:first-child:has(.thumb) .date{margin-top:36px;}
       .column-cards > .column-card:first-child:has(.thumb) .go{margin:0 0 36px;}
     }
+
+    /* 分類ボタン（2026-12-04） */
+    .column-filter{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px;}
+    .column-filter button{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:1px solid rgba(31,29,26,.22); border-radius:999px; background:#ffffff; font:inherit; font-size:14px; font-weight:700; color:var(--ink); cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease;}
+    .column-filter button:hover{border-color:var(--green); color:var(--green);}
+    .column-filter button:focus-visible{outline:3px solid rgba(34,55,47,.35); outline-offset:2px;}
+    .column-filter button[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#ffffff;}
+    .column-filter .n{font-size:12px; font-weight:400; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+    .column-filter button[aria-pressed="true"] .n{color:rgba(255,255,255,.8);}
+    .column-filter .dot{width:10px; height:10px; border-radius:50%; background:var(--tone);}
+    .column-filter .dot[data-tone="gold"]{--tone:#c8962e;}
+    .column-filter .dot[data-tone="green"]{--tone:#22372f;}
+    .column-filter .dot[data-tone="indigo"]{--tone:#2b4c6f;}
+    .column-filter .dot[data-tone="bengara"]{--tone:#9a3f2b;}
+    .column-filter button[aria-pressed="true"] .dot{outline:2px solid #ffffff; outline-offset:0;}
+    @media (prefers-reduced-motion: reduce){ .column-filter button{transition:none;} }
+    @media (max-width: 760px){
+      .column-filter{flex-wrap:nowrap; overflow-x:auto; margin:0 -20px 20px; padding:2px 20px 6px; scrollbar-width:none;}
+      .column-filter::-webkit-scrollbar{display:none;}
+      .column-filter button{flex:0 0 auto;}
+    }
+    .column-filter-status{margin:-10px 0 20px; font-size:14px; color:var(--ink-soft);}
+    .column-cards > .column-card[hidden]{display:none !important;}
+    .pager[hidden]{display:none !important;}
+    body.is-filtered .column-cards > .column-card:first-child{grid-column:auto; display:flex; align-items:stretch; padding:28px 28px 26px;}
+    body.is-filtered .column-cards > .column-card:first-child .thumb{margin:-28px -28px 22px; border-right:0; border-bottom:1px solid rgba(31,29,26,.08); display:block;}
+    body.is-filtered .column-cards > .column-card:first-child .ttl{font-size:22px;}
+    body.is-filtered .column-cards > .column-card:first-child .date{margin-top:0;}
+    body.is-filtered .column-cards > .column-card:first-child .go{margin:auto 0 0;}
