@@ -896,3 +896,57 @@
     .article-author{position:relative;}
     .article-author::before{content:""; position:absolute; left:50%; top:-46px; width:240px; height:28px; transform:translateX(-50%); background:url(/images/d-end.svg) center / contain no-repeat; pointer-events:none;}
     /* ----- ロゴの活用 ここまで ----- */
+
+    /* ----- 支援機関の皆様へ（/shienkikan）：見出しの右に線で描かれるD、カードごとの図（2026-12-04） ----- */
+    #shienkikan{position:relative; overflow:hidden;}
+    #shienkikan > .wrap{position:relative; z-index:1;}
+    .page-mark{position:absolute; z-index:0; right:max(0px, calc((100% - 1180px) / 2 - 40px)); top:62px; height:300px; width:auto; pointer-events:none;}
+    .page-mark path{fill:none; stroke:var(--shelf); stroke-opacity:.09; stroke-width:113; stroke-dasharray:1; stroke-dashoffset:0;}
+    .anim .page-mark path{stroke-dashoffset:1; animation:pmDraw 2.8s .2s cubic-bezier(.45,.05,.25,1) forwards;}
+    @keyframes pmDraw{to{stroke-dashoffset:0;}}
+    .case-fig{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:44px; align-items:start;}
+    .case-fig > *:not(.kfig){grid-column:1;}
+    .case-fig > .kfig{grid-column:2; grid-row:1 / span 3; align-self:stretch;}
+    .kfig{margin:0; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:24px 24px 20px; border-radius:14px; background:color-mix(in srgb, var(--shelf) 6%, #fff); border:1px solid color-mix(in srgb, var(--shelf) 14%, transparent);}
+    .kfig figcaption{font-size:13px; font-weight:700; color:var(--shelf);}
+    /* 01 創業塾：階段 */
+    .kfig-steps ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; align-items:end; height:170px;}
+    .kfig-steps li{display:flex; flex-direction:column; justify-content:flex-end; font-size:12px; line-height:1.4; color:var(--ink-soft); text-align:center;}
+    .kfig-steps li::before{content:""; display:block; height:calc(26px + var(--i) * 24px); margin-bottom:8px; border-radius:4px 4px 0 0; background:color-mix(in srgb, var(--shelf) calc(22% + var(--i) * 12%), #fff); transform-origin:bottom; transition:transform .6s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i) * .12s);}
+    .kfig-steps li b{display:block; font-size:12px; color:var(--ink);}
+    .kfig-steps li.goal::before{background:var(--shelf);}
+    .kfig-steps li.goal b{color:var(--shelf);}
+    .anim .case-fig:not(.on) .kfig-steps li::before{transform:scaleY(0);}
+    /* 02 経営計画策定セミナー：書き進む計画書 */
+    .kp-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-items:end;}
+    .kp{position:relative; display:flex; flex-direction:column; gap:7px; min-height:150px; padding:12px 12px 14px; background:#fff; border-radius:6px; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 6px 14px rgba(31,29,26,.07); transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s ease; transition-delay:calc(var(--i) * .15s);}
+    .kp-n{font-size:12px; font-weight:700; color:var(--shelf);}
+    .kp-s{font-size:12px; color:var(--ink-soft); padding-bottom:6px; border-bottom:1px solid var(--line); margin-bottom:2px;}
+    .kp i{display:block; height:5px; border-radius:3px; background:color-mix(in srgb, var(--shelf) 20%, #fff);}
+    .kp i:nth-of-type(2n){width:78%;}
+    .kp em{position:absolute; right:10px; bottom:10px; font-style:normal; font-size:12px; font-weight:700; color:#fff; background:var(--shelf); padding:1px 8px; border-radius:4px;}
+    .anim .case-fig:not(.on) .kp{transform:translateY(14px); opacity:0;}
+    /* 03 経営発達支援計画：6項目のチェック */
+    .kc{background:#fff; border-radius:6px; padding:14px 16px 10px; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 6px 14px rgba(31,29,26,.07);}
+    .kc-t{display:block; font-size:12px; font-weight:700; color:var(--shelf); padding-bottom:8px; border-bottom:1px solid var(--line);}
+    .kc ul{list-style:none; margin:0; padding:0;}
+    .kc li{position:relative; padding:7px 0 7px 28px; font-size:13px; line-height:1.5; color:var(--ink); border-bottom:1px dashed var(--line);}
+    .kc li:last-child{border-bottom:0;}
+    .kc li::before{content:""; position:absolute; left:2px; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%; background:var(--shelf);}
+    .kc li::after{content:""; position:absolute; left:7px; top:50%; width:4px; height:8px; margin-top:-6px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);}
+    .kc li::before, .kc li::after{transition:transform .35s cubic-bezier(.3,1.5,.5,1); transition-delay:calc(var(--i) * .12s);}
+    .anim .case-fig:not(.on) .kc li::before{transform:scale(0);}
+    .anim .case-fig:not(.on) .kc li::after{transform:rotate(45deg) scale(0);}
+    /* 04 講演・研修テーマ：登壇先の名簿 */
+    .kn-t{font-size:12px; font-weight:700; color:var(--shelf);}
+    .kfig-names .kn{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(7,1fr); gap:6px 4px;}
+    .kfig-names .kn li{font-family:var(--serif); font-size:14px; font-weight:700; color:var(--ink); text-align:center; padding:6px 0; border-bottom:1px solid color-mix(in srgb, var(--shelf) 18%, transparent); transition:opacity .5s ease; }
+    .anim .case-fig:not(.on) .kn li{opacity:.15;}
+    @media (max-width: 860px){
+      .case-fig{grid-template-columns:1fr;}
+      .case-fig > .kfig{grid-column:1; grid-row:auto; margin-top:24px;}
+      .page-mark{height:210px; right:-36px; top:40px;}
+      .kfig-names .kn{grid-template-columns:repeat(3,1fr);}
+    }
+    @media (prefers-reduced-motion: reduce){ .kfig *, .kfig *::before, .kfig *::after{transition:none !important;} }
+    /* ----- 支援機関の皆様へ ここまで ----- */
