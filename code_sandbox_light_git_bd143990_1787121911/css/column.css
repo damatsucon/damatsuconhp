@@ -856,3 +856,20 @@
       .column-cards > .column-card:first-child:has(.thumb) .date{margin-top:36px;}
       .column-cards > .column-card:first-child:has(.thumb) .go{margin:0 0 36px;}
     }
+
+    /* コラム内検索（2026-12-04） */
+    .section-head-side{max-width:520px; width:100%;}
+    .column-search{position:relative; margin-top:18px;}
+    .column-search input{width:100%; min-height:48px; padding:10px 18px 10px 46px; border:1px solid rgba(31,29,26,.22); border-radius:999px; background:#ffffff; font:inherit; font-size:15px; color:var(--ink);}
+    .column-search input::placeholder{color:#8a857d;}
+    .column-search input:focus-visible{outline:3px solid rgba(34,55,47,.35); outline-offset:2px; border-color:var(--green);}
+    .column-search-icon{position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--ink-soft); pointer-events:none;}
+    .column-search-status{margin:-14px 0 22px; font-size:14.5px; color:var(--ink-soft);}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+    body.is-searching .column-cards > .column-card:first-child{grid-column:auto; display:flex; align-items:stretch; padding:28px 28px 26px;}
+    .column-cards > .column-card[hidden], body.is-searching .column-cards > .column-card[hidden]{display:none !important;}
+    .pager[hidden]{display:none !important;}
+    body.is-searching .column-cards > .column-card:first-child .thumb{margin:-28px -28px 22px; border-right:0; border-bottom:1px solid rgba(31,29,26,.08); display:block;}
+    body.is-searching .column-cards > .column-card:first-child .ttl{font-size:22px;}
+    body.is-searching .column-cards > .column-card:first-child .date{margin-top:0;}
+    body.is-searching .column-cards > .column-card:first-child .go{margin:auto 0 0;}

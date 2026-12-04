@@ -30,7 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/column.css?v=20261204c" />
+  <link rel="stylesheet" href="css/column.css?v=20261204d" />
   <script>
     // 以前のページ内リンク（column.html#mondai など）を記事ページへ案内
     (function(){var m={'#mondai':'/column-mondai','#makikomi':'/column-makikomi','#senryaku':'/column-senryaku'}[location.hash]; if(m) location.replace(m);})();
@@ -71,8 +71,16 @@
           <div>
             <h1 class="page-h1">コラム</h1>
           </div>
-          <p>地域経済誌への寄稿や講演を通じて考えてきた経営の視点を、コラムとして発信しています。</p>
+          <div class="section-head-side">
+            <p>地域経済誌への寄稿や講演を通じて考えてきた経営の視点を、コラムとして発信しています。</p>
+            <form class="column-search" role="search" action="/column" onsubmit="return false;">
+              <label for="columnSearch" class="sr-only">コラムの中を検索</label>
+              <svg class="column-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <input type="search" id="columnSearch" name="q" placeholder="コラムの中を検索（例：補助金、創業塾）" autocomplete="off" enterkeyhint="search" />
+            </form>
+          </div>
         </div>
+        <p class="column-search-status" id="columnSearchStatus" aria-live="polite" hidden></p>
 
         <img decoding="async" fetchpriority="high" width="1200" height="300" class="column-hero" id="columnHero" src="images/column/hero-default.png" alt="窓の外に商店街が見える机で、新聞を読みながらノートにメモをとる人のイラスト" />
         <script>
@@ -272,6 +280,50 @@
       window.addEventListener('popstate', () => render(pageFromUrl()));
       render(pageFromUrl());
     })();
+
+    // コラム内検索（2026-12-04）。文字を入れたときだけ column-search.json を読み込む。
+    // 題名・分類・本文から探し、該当するカードだけを表示する（そのあいだはページ分けを止める）。
+    (() => {
+      const input = document.getElementById('columnSearch');
+      const status = document.getElementById('columnSearchStatus');
+      const list = document.querySelector('.column-cards');
+      const pager = document.getElementById('columnPager');
+      if (!input || !list) return;
+      let index = null, loading = null, timer = null;
+      const norm = (s) => (s || '').normalize('NFKC').toLowerCase();
+      const load = () => loading || (loading = fetch('/column-search.json').then(r => r.json()).then(d => {
+        index = new Map(d.map(x => [x.u, norm(x.t + ' ' + x.c + ' ' + x.b)]));
+      }).catch(() => { index = new Map(); }));
+      const cards = () => Array.from(list.querySelectorAll('.column-card'));
+      const run = async () => {
+        const q = norm(input.value).trim();
+        if (!q) {
+          document.body.classList.remove('is-searching');
+          status.hidden = true;
+          window.dispatchEvent(new PopStateEvent('popstate'));
+          if (pager && !pager.innerHTML) cards().forEach(c => { c.hidden = false; });
+          return;
+        }
+        await load();
+        const terms = q.split(/\s+/);
+        let n = 0;
+        cards().forEach(c => {
+          const own = norm(c.textContent);
+          const hay = (index.get(c.getAttribute('href')) || '') + ' ' + own;
+          const hit = terms.every(t => hay.includes(t));
+          c.hidden = !hit; if (hit) n++;
+        });
+        document.body.classList.add('is-searching');
+        if (pager) pager.hidden = true;
+        status.textContent = n ? `「${input.value.trim()}」を含むコラムが${n}本あります。` : `「${input.value.trim()}」を含むコラムは見つかりませんでした。言葉を変えてお試しください。`;
+        status.hidden = false;
+      };
+      input.addEventListener('focus', load, { once: true });
+      input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 200); });
+      const q0 = new URLSearchParams(location.search).get('q');
+      if (q0) { input.value = q0; run(); }
+    })();
+
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
