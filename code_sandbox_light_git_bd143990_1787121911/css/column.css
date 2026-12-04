@@ -898,8 +898,8 @@
     /* ----- ロゴの活用 ここまで ----- */
 
     /* ----- 支援機関の皆様へ（/shienkikan）：見出しの右に線で描かれるD、カードごとの図（2026-12-04） ----- */
-    #shienkikan{position:relative; overflow:hidden;}
-    #shienkikan > .wrap{position:relative; z-index:1;}
+    #shienkikan, #kenshu{position:relative; overflow:hidden;}
+    #shienkikan > .wrap, #kenshu > .wrap{position:relative; z-index:1;}
     .page-mark{position:absolute; z-index:0; right:max(0px, calc((100% - 1180px) / 2 - 40px)); top:62px; height:300px; width:auto; pointer-events:none;}
     .page-mark path{fill:none; stroke:var(--shelf); stroke-opacity:.09; stroke-width:113; stroke-dasharray:1; stroke-dashoffset:0;}
     .anim .page-mark path{stroke-dashoffset:1; animation:pmDraw 2.8s .2s cubic-bezier(.45,.05,.25,1) forwards;}
@@ -910,7 +910,7 @@
     .kfig{margin:0; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:24px 24px 20px; border-radius:14px; background:color-mix(in srgb, var(--shelf) 6%, #fff); border:1px solid color-mix(in srgb, var(--shelf) 14%, transparent);}
     .kfig figcaption{font-size:13px; font-weight:700; color:var(--shelf);}
     /* 01 創業塾：5つの点を線でつなぐ道のり（量を表すグラフにはしない） */
-    .kfig-road ol{list-style:none; margin:0; padding:0; position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; padding-top:34px;}
+    .kfig-road ol{list-style:none; margin:0; padding:0; position:relative; display:grid; grid-template-columns:repeat(var(--n,5),1fr); gap:6px; padding-top:34px;}
     .kfig-road ol::before{content:""; position:absolute; left:10%; right:10%; top:44px; height:2px; background:color-mix(in srgb, var(--shelf) 45%, #fff); transform-origin:left; transition:transform 1.2s cubic-bezier(.4,0,.2,1);}
     .kfig-road li{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; text-align:center; font-size:12px; line-height:1.45; color:var(--ink-soft); word-break:auto-phrase; text-wrap:balance;}
     .kfig-road li::before{content:""; width:16px; height:16px; margin-bottom:12px; border-radius:50%; background:#fff; border:2px solid var(--shelf); transition:transform .4s cubic-bezier(.3,1.5,.5,1); transition-delay:calc(.15s + var(--i) * .22s);}
@@ -959,4 +959,32 @@
       .kfig-road li b{display:inline-block; width:3.6em;}
     }
     @media (prefers-reduced-motion: reduce){ .kfig *, .kfig *::before, .kfig *::after{transition:none !important;} }
+    /* ----- 研修のご担当者へ（/kenshu）の図（2026-12-04）。飾りのDと .case-fig/.kfig/.kfig-road は上の支援機関と共通 ----- */
+    /* 01 書類の束 */
+    .kd{list-style:none; margin:0; padding:0; position:relative; height:226px;}
+    .kd li{position:absolute; width:66%; height:118px; padding:10px 14px; background:#fff; border-radius:6px; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 8px 16px rgba(31,29,26,.09); transition:transform .7s cubic-bezier(.2,.7,.2,1);}
+    .kd li span{display:block; font-size:12px; font-weight:700; color:var(--shelf); padding-bottom:6px; border-bottom:1px solid var(--line);}
+    .kd li i{display:block; height:5px; margin-top:9px; border-radius:3px; background:color-mix(in srgb, var(--shelf) 20%, #fff);}
+    .kd li i:nth-of-type(odd){width:30%; background:color-mix(in srgb, var(--shelf) 45%, #fff);}
+    .kd-4{left:0; top:0; transform:rotate(-2.5deg);} .kd-3{left:11%; top:36px; transform:rotate(-1deg);} .kd-2{left:22%; top:72px; transform:rotate(.8deg);} .kd-1{left:33%; top:108px; transform:rotate(2deg);}
+    .anim .case-fig:not(.on) .kd-4{transform:translate(16%,54px);} .anim .case-fig:not(.on) .kd-3{transform:translate(5%,18px);} .anim .case-fig:not(.on) .kd-2{transform:translate(-5%,-18px);} .anim .case-fig:not(.on) .kd-1{transform:translate(-16%,-54px);}
+    .kd-4{transition-delay:.3s;} .kd-3{transition-delay:.2s;} .kd-2{transition-delay:.1s;}
+    /* 03 演目表（リンクのある一覧） */
+    .km-t{font-size:12px; font-weight:700; color:var(--shelf);}
+    .km{list-style:none; margin:0; padding:0; counter-reset:km; background:#fff; border-radius:6px; box-shadow:0 1px 0 rgba(31,29,26,.08), 0 6px 14px rgba(31,29,26,.07);}
+    .km li{counter-increment:km; border-bottom:1px dashed var(--line);}
+    .km li:last-child{border-bottom:0;}
+    .km a{display:flex; align-items:center; gap:12px; min-height:44px; padding:6px 16px; font-family:var(--serif); font-size:15px; font-weight:700; color:var(--ink); text-decoration:none; word-break:auto-phrase;}
+    .km a::before{content:counter(km, decimal-leading-zero); font-family:var(--sans, inherit); font-size:12px; color:var(--shelf);}
+    .km a:hover{text-decoration:underline; text-decoration-color:var(--shelf); text-underline-offset:4px;}
+    /* 04 カードワーク：ばらばらの付箋が3つのまとまりに集まる */
+    .kw{position:relative; height:190px;}
+    .kw-h{position:absolute; top:0; left:calc(var(--g) * 34%); width:30%; height:22px; border-radius:4px; background:var(--shelf); transition:opacity .5s ease .9s;}
+    .kw i{position:absolute; left:calc(var(--g) * 34% + 2%); top:calc(32px + var(--k) * 50px); width:26%; height:42px; border-radius:2px; background:color-mix(in srgb, var(--shelf) calc(16% + var(--g) * 8%), #fffbe8); box-shadow:0 1px 0 rgba(31,29,26,.10), 0 4px 8px rgba(31,29,26,.08); transform:rotate(calc(var(--k) * 1.2deg - 1deg)); transition:transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--k) * .08s + var(--g) * .06s);}
+    .kw i::before, .kw i::after{content:""; position:absolute; left:12%; height:4px; border-radius:2px; background:rgba(31,29,26,.22);}
+    .kw i::before{top:12px; width:70%;} .kw i::after{top:22px; width:46%;}
+    .anim .case-fig:not(.on) .kw i{transform:translate(calc(var(--dx) * .6), calc(var(--dy) * .45)) rotate(var(--r));}
+    .anim .case-fig:not(.on) .kw-h{opacity:0;}
+    @media (max-width: 860px){ .kfig-road ol[style*="--n:6"] li b{width:3.6em;} }
+    /* ----- 研修のご担当者へ ここまで ----- */
     /* ----- 支援機関の皆様へ ここまで ----- */
