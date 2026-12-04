@@ -1037,6 +1037,17 @@
     .cases-teaser a:hover, .cases-teaser a:focus-visible{background:#e6ece8; border-color:rgba(34,55,47,.32);}
     .cases-teaser a .ttl{transition:color .2s ease;}
     .cases-teaser a:hover .ttl, .cases-teaser a:focus-visible .ttl{color:var(--green);}
+    /* 押せるのに見た目が変わらなかった部品（2026-12-04 全ページ点検）。反転させず、控えめに変える */
+    .step p a:hover, .step p a:focus-visible, .door-lecturer a:hover, .door-lecturer a:focus-visible, .door[data-shelf] .door-more:hover, .door[data-shelf] .door-more:focus-visible{text-decoration-thickness:2px; text-decoration-color:currentColor;}
+    .cases-more a, .news h2 a{transition:color .2s ease, box-shadow .2s ease;}
+    .cases-more a:hover, .cases-more a:focus-visible{box-shadow:0 1px 0 currentColor;}
+    .news h2 a:hover, .news h2 a:focus-visible{color:var(--ink); border-bottom-color:var(--ink);}
+    .btn-secondary{transition:background-color .2s ease, border-color .2s ease;}
+    .btn-secondary:hover, .btn-secondary:focus-visible{background:#e6ece8; border-color:rgba(34,55,47,.32);}
+    a.profile-photo-link img{transition:opacity .2s ease;}
+    a.profile-photo-link:hover img, a.profile-photo-link:focus-visible img{opacity:.88;}
+    .brand{transition:opacity .2s ease;}
+    .brand:hover{opacity:.78;}
     /* ----- ボタンの動きと角の丸み ここまで ----- */
 
     /* ----- ロゴの活用（2026-12-04）：フッターのロゴ、コラム記事の終わりの印。ロゴは images/d-mark.svg・d-end.svg（元のPNGから線を測って描き直したSVG） ----- */

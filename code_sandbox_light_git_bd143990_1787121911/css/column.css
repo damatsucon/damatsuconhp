@@ -1088,4 +1088,25 @@
     @media (min-width: 861px){ #shienkikan .section-head > p, #kenshu .section-head > p, #keieisha .section-head > p{padding-right:160px;} }
     @media (max-width: 860px){ .page-mark{width:60px; height:60px; padding:11px 13px; border-radius:14px; top:34px; right:16px;} }
     @media (prefers-reduced-motion: reduce){ .anim .page-mark{animation:none;} }
+    /* ----- 押せるのに見た目が変わらなかった部品（2026-12-04 全ページ点検）。反転させず、控えめに変える ----- */
+    main :is(p,li,dd,span) > a:not(.btn):not(.kfig a):hover, main :is(p,li,dd,span) > a:not(.btn):not(.kfig a):focus-visible{text-decoration-line:underline !important; text-decoration-thickness:2px !important; text-decoration-color:currentColor !important; text-underline-offset:4px;}
+    /* ↑ 文中のリンクは HTML に style="text-decoration:underline" が直接書かれているものが多く、それより優先させるため !important を付けている */
+    .theme-h a:hover, .theme-h a:focus-visible{text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--shelf, var(--green)); text-underline-offset:6px;}
+    .article-author .more:hover, .article-author .more:focus-visible{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;}
+    .btn-secondary{transition:background-color .2s ease, border-color .2s ease;}
+    .btn-secondary:hover, .btn-secondary:focus-visible{background:#e6ece8; border-color:rgba(34,55,47,.32);}
+    .case-cta .btn-primary{transition:background-color .2s ease, border-color .2s ease;}
+    .case-cta .btn-primary:hover, .case-cta .btn-primary:focus-visible{background:#e7ece9; border-color:#e7ece9;}
+    .article-others a.row:hover, .article-others a.row:focus-visible{background:rgba(34,55,47,.05);}
+    .article-others a.row .ttl{transition:color .2s ease;}
+    .article-others a.row:hover .ttl, .article-others a.row:focus-visible .ttl{color:var(--green);}
+    .ed-link{transition:background-color .2s ease;}
+    .ed-link:hover, .ed-link:focus-visible{background:var(--green-soft);}
+    .brand{transition:opacity .2s ease;}
+    .brand:hover{opacity:.78;}
+    .publication-cover img{transition:opacity .2s ease;}
+    .publication-cover:hover img, .publication-cover:focus-visible img{opacity:.85;}
+    .bio-copy{transition:background-color .2s ease, border-color .2s ease;}
+    .bio-copy:not(.done):hover{background:#e6ece8; border-color:rgba(34,55,47,.32);}
+    /* ----- 押せる部品の点検 ここまで ----- */
 
