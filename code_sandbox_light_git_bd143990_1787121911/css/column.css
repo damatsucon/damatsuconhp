@@ -898,8 +898,8 @@
     /* ----- ロゴの活用 ここまで ----- */
 
     /* ----- 支援機関の皆様へ（/shienkikan）：見出しの右に線で描かれるD、カードごとの図（2026-12-04） ----- */
-    #shienkikan, #kenshu, #keieisha, #profile-page{position:relative; overflow:hidden; overflow:clip;}
-    #shienkikan > .wrap, #kenshu > .wrap, #keieisha > .wrap, #profile-page > .wrap{position:relative; z-index:1;}
+    #shienkikan, #kenshu, #keieisha, #profile-page, #cases{position:relative; overflow:hidden; overflow:clip;}
+    #shienkikan > .wrap, #kenshu > .wrap, #keieisha > .wrap, #profile-page > .wrap, #cases > .wrap{position:relative; z-index:1;}
     .page-mark{position:absolute; z-index:0; right:max(0px, calc((100% - 1180px) / 2 - 40px)); top:62px; height:300px; width:auto; pointer-events:none;}
     .page-mark path{fill:none; stroke:var(--shelf); stroke-opacity:.09; stroke-width:113; stroke-dasharray:1; stroke-dashoffset:0;}
     .anim .page-mark path{stroke-dashoffset:1; animation:pmDraw 2.8s .2s cubic-bezier(.45,.05,.25,1) forwards;}
@@ -1085,7 +1085,7 @@
     .anim .page-mark{animation:pmIn .6s cubic-bezier(.2,.7,.2,1) both;}
     @keyframes pmIn{from{transform:translateY(10px) scale(.92); opacity:0;} to{transform:none; opacity:1;}}
     .anim .page-mark path{animation-delay:.45s;}
-    @media (min-width: 861px){ #shienkikan .section-head > p, #kenshu .section-head > p, #keieisha .section-head > p{padding-right:160px;} }
+    @media (min-width: 861px){ #shienkikan .section-head > p, #kenshu .section-head > p, #keieisha .section-head > p, #cases .section-head > p{padding-right:160px;} }
     @media (max-width: 860px){ .page-mark{width:60px; height:60px; padding:11px 13px; border-radius:14px; top:34px; right:16px;} }
     @media (prefers-reduced-motion: reduce){ .anim .page-mark{animation:none;} }
     /* ----- 押せるのに見た目が変わらなかった部品（2026-12-04 全ページ点検）。反転させず、控えめに変える ----- */
