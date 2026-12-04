@@ -843,7 +843,6 @@
     .column-card[data-tone="green"]{--tone:#22372f;}
     .column-card[data-tone="indigo"]{--tone:#2b4c6f;}
     .column-card[data-tone="bengara"]{--tone:#9a3f2b;}
-    .column-card:has(.thumb){border-top-width:1px; border-top-color:rgba(31,29,26,.10);}
     .column-card .thumb{display:block; margin:-28px -28px 22px; background:#ffffff; border-bottom:1px solid rgba(31,29,26,.08);}
     .column-card .thumb img{display:block; width:100%; height:auto;}
     .column-card:hover .ttl{color:var(--green); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;}
