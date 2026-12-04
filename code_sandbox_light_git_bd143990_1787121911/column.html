@@ -74,7 +74,19 @@
           <p>地域経済誌への寄稿や講演を通じて考えてきた経営の視点を、コラムとして発信しています。</p>
         </div>
 
-        <img decoding="async" fetchpriority="high" width="1200" height="466" class="column-hero" src="images/column/column-hero.png" alt="窓の外に商店街が見える机で、新聞を読みながらノートにメモをとる人と、付箋を貼ったボード、本棚のイラスト" />
+        <img decoding="async" fetchpriority="high" width="1200" height="300" class="column-hero" id="columnHero" src="images/column/hero-default.png" alt="窓の外に商店街が見える机で、新聞を読みながらノートにメモをとる人のイラスト" />
+        <script>
+          // 月替わりの挿絵（2026-12-04）。その月の絵があれば差し替え、なければ hero-default.png のまま。
+          // 新しい月の絵は images/column/hero-<月>.png（2400×600）を置き、下の一覧に1行足す。
+          (() => {
+            const HERO = {
+              12: '雪の降る商店街が見える窓辺で、サンタ帽をかぶって新聞を読みながらメモをとる人と、クリスマスツリーのイラスト',
+            };
+            const m = Number(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric' }));
+            const img = document.getElementById('columnHero');
+            if (img && HERO[m]) { img.src = 'images/column/hero-' + m + '.png'; img.alt = HERO[m]; }
+          })();
+        </script>
 
         <div class="column-cards">
           <a class="column-card" data-tone="green" href="/column-renkei">
