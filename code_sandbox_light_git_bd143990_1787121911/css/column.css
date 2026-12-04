@@ -1175,4 +1175,9 @@
     }
     @media (prefers-reduced-motion: reduce){ .cs-index a, .cs-step, .cs-out, .cs-flow::before{transition:none !important; animation:none !important;} }
     /* ----- 支援事例 ここまで ----- */
+    /* ----- プロフィールの登壇先の地図：画面に入ると、点が順番にポチッと弾んで現れる（一度だけ。transformとopacityのみ）（2026-12-04） ----- */
+    .pf-ach .map-dot{transform-box:fill-box; transform-origin:center;}
+    .anim .map-block:not(.on) .map-dot{transform:scale(0); opacity:0;}
+    .anim .map-block.on .map-dot{animation:mapPop .55s cubic-bezier(.3,1.5,.5,1) both; animation-delay:calc(.2s + var(--i) * 90ms);}
+    @keyframes mapPop{0%{transform:scale(0); opacity:0;} 55%{transform:scale(1.6); opacity:1;} 100%{transform:scale(1); opacity:1;}}
 
