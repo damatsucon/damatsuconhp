@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (Google アナリティクス) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD3WTRBR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>事業計画は、AIに書かせるな。採点させよ ― 生成AIで事業計画を自己採点する方法 | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング</title>
+  <meta name="description" content="生成AIに事業計画書を書かせると、どこの会社の計画か分からない文章になりがちです。AIに採点表を作らせて自己採点し、点の低い項目だけを直す方法と、社名や数字を伏せる注意点を、岡山の中小企業診断士がまとめます。" />
+  <link rel="canonical" href="https://dmtc-biz.com/column-ai-saiten" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ダーマツコンサルティング" />
+  <meta property="og:title" content="事業計画は、AIに書かせるな。採点させよ ― 生成AIで事業計画を自己採点する方法 | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング" />
+  <meta property="og:description" content="生成AIに事業計画書を書かせると、どこの会社の計画か分からない文章になりがちです。AIに採点表を作らせて自己採点し、点の低い項目だけを直す方法と、社名や数字を伏せる注意点を、岡山の中小企業診断士がまとめます。" />
+  <meta property="og:url" content="https://dmtc-biz.com/column-ai-saiten" />
+  <meta property="og:image" content="https://dmtc-biz.com/images/column/ai-saiten-ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/column.css?v=20261204f" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"事業計画は、AIに書かせるな。採点させよ","description":"生成AIに事業計画書を書かせると、どこの会社の計画か分からない文章になりがちです。AIに採点表を作らせて自己採点し、点の低い項目だけを直す方法と、社名や数字を伏せる注意点を、岡山の中小企業診断士がまとめます。","image":"https://dmtc-biz.com/images/column/ai-saiten-ogp.png","inLanguage":"ja","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://dmtc-biz.com/column-ai-saiten","author":{"@type":"Person","@id":"https://dmtc-biz.com/#matsuda","name":"松田周司","jobTitle":"中小企業診断士","url":"https://dmtc-biz.com/profile"},"publisher":{"@type":"Organization","@id":"https://dmtc-biz.com/#org","name":"ダーマツコンサルティング","logo":{"@type":"ImageObject","url":"https://dmtc-biz.com/images/damatsu-logo.png"}},"about":["事業計画","生成AIの活用","自己採点","情報管理"],"audience":{"@type":"Audience","audienceType":"中小企業の経営者、商工会議所・商工会・中小企業団体中央会の経営指導員"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dmtc-biz.com/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://dmtc-biz.com/column"},{"@type":"ListItem","position":3,"name":"事業計画は、AIに書かせるな。採点させよ","item":"https://dmtc-biz.com/column-ai-saiten"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AIに事業計画書を書かせてはいけないのですか？","acceptedAnswer":{"@type":"Answer","text":"書かせるより、採点させるほうが役に立ちます。何も渡さずに書かせると、一般論に寄った、どこの会社の計画か分からない文章になりがちです。物差し（採点表）を渡して採点役に回すと、同じAIが弱点を的確に指摘します。"}},{"@type":"Question","name":"採点表には、どんな項目を入れればよいですか？","acceptedAnswer":{"@type":"Answer","text":"数字の根拠、実行できる体制、行動計画とのつながり、誰がいつ何をするか、の4つは必ず入れてください。AIに「100点満点で、項目ごとに配点と判断の基準をつけた採点表を作って」と頼み、この4つが入っているかを確かめます。"}},{"@type":"Question","name":"計画書をAIに入れるとき、何に気をつければよいですか？","acceptedAnswer":{"@type":"Answer","text":"社名・取引先名・人名・金額の実数を伏せてから渡します。社名は「当社」「A社」に、金額は「今期の売上を100として」のような比率に置き換えます。交渉中の話は入れず、学習に使わない設定か、会社として使ってよいサービスかも確かめます。"}},{"@type":"Question","name":"AIの採点が甘いときは、どうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"「厳しく見てください。遠慮なく減点してください」とはっきり頼みます。それでも、点数が上がることと「自分の会社の話になっているか」は別です。最後の確認は社長の仕事です。"}}]}]}</script>
+</head>
+<body data-shelf="column">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="ダーマツコンサルティング ホーム">
+        <img width="128" height="128" class="brand-mark" src="images/damatsu-logo-128.png" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
+        <span class="brand-text">
+          <span class="ja">Da-matsu Consulting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha">経営者の方へ</a>
+        <a href="/shienkikan">支援機関の皆様へ</a>
+        <a href="/kenshu">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
+        <a href="/column" aria-current="true">コラム</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
+      </nav>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </header>
+
+  <main>
+    <section class="article-area">
+      <div class="wrap">
+        <article class="article">
+          <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li><a href="/column">コラム</a></li><li aria-current="page">事業計画は、AIに書かせるな。採点させよ</li></ol></nav>
+          <header class="article-head">
+            <span class="article-cat">経営計画 / AI活用</span>
+            <h1>事業計画は、AIに書かせるな。<br>採点させよ</h1>
+            <p class="article-meta"><time datetime="2026-12-05">公開日 2026年12月5日</time><span>文・松田 周司（中小企業診断士）</span></p>
+          </header>
+          <figure class="article-eye" style="margin:28px 0 8px;">
+            <img src="images/column/ai-saiten.png" width="1200" height="630" alt="採点表のボードの前で、伏せ字にした計画書を持つ社長と、机の上のパソコンのイラスト" style="display:block; width:100%; height:auto; border-radius:14px;" fetchpriority="high" />
+          </figure>
+          <div class="article-body">
+            <p>「計画書、AIに書かせてみました。見てもらえますか」</p>
+            <p>最近、そう言って計画書を見せてくださる社長が増えました。読んでみると、どれも見事です。構成は整っていて、言葉に無駄がない。「強み」「機会」「重点施策」と、見出しもきれいに並んでいます。</p>
+            <p>ひとつだけ困るのは、社名を隠すと、どこの会社の計画なのか分からなくなることです。</p>
+            <p>私も毎日のようにAIを使っていますから、便利さはよく分かります。それでも、その場でお勧めすることはいつも同じです。</p>
+            <p>「書き直す前に、まず採点してみましょう」</p>
+            <h2>1. やり方は、単純です</h2>
+            <p>まず、AIに物差しを作らせます。「良い事業計画を評価するための採点表を作ってください。100点満点で、項目ごとに配点と判断の基準をつけて」と頼むのです。私なら、項目に必ず入れてもらうものが四つあります。数字に根拠があるか。実行できる体制か。行動計画とつながっているか。誰が、いつ、何をするかが書かれているか。</p>
+            <p>次に、自分の計画書をその採点表で採点させます。いま何点か。どこで点を落としているか。減点の理由も、必ず言葉で説明させてください。</p>
+            <p>あとは、点の低い項目だけを直して、もう一度採点させます。全部を一度に直そうとしないのがコツです。これを何周か回すと、計画書は目に見えて「自分の会社の話」になっていきます。</p>
+            <p>ただし、計画書をそのまま貼りつけるのは待ってください。その理由は、4で詳しくお話しします。</p>
+            <h2>2. 採点者を、替えてみる</h2>
+            <p>慣れてきたら、採点する人の役を替えてみてください。「あなたは慎重な融資担当者です」「この計画を明日から実行する現場の責任者です」「3年後のこの会社の社長です」。</p>
+            <p>同じ計画書でも、銀行員の目には数字の甘さが、現場の目には段取りの抜けが、3年後の自分の目には覚悟の足りなさが見えてきます。社長ひとりでは見えにくい角度から、AIは遠慮なく指摘してくれます。</p>
+            <h2>3. なぜ、書かせるより採点させるのか</h2>
+            <p>一つめは、物差しが先にできるからです。私は「答えを急ぐ前に、問題を読め」とよく申し上げます。何を満たせば良い計画なのか分からないまま書き始めるのが、いちばんの失敗のもとです。採点表を作る作業は、そのまま「問題を読む」作業になります。</p>
+            <p>二つめは、AIに向いた仕事だからです。書く役に回すと、AIの文章はどうしても一般論に寄ります。ところが物差しを渡して採点役に回すと、同じAIが弱点を意外なほど的確に突いてきます。</p>
+            <p>三つめは、この進め方そのものが計画を育てるからです。書いて、測って、直して、また測る。計画は策定するものではなく、行動を通じて形成されるものだと私は考えています。自己採点の繰り返しは、その小さな練習です。</p>
+            <blockquote class="pullquote"><p>計画は、一度で書き上げるものではありません。測って、直して、育てていくものです。</p></blockquote>
+            <h2>4. 入れる前に、伏せる</h2>
+            <p>採点させるということは、計画書をAIに渡すということです。ここが、いちばん気をつけていただきたいところです。</p>
+            <p>事業計画書は、会社の秘密の詰め合わせです。売上や利益の実数、取引先の名前、仕入れ値、まだ社員にも話していない新しい事業の構想まで入っています。入力した内容がどう扱われるかは、使うサービスや設定によって違います。便利だからといって、何でもかんでも入れてよいわけではありません。</p>
+            <p>私がお勧めしている伏せ方は、次の四つです。</p>
+            <ul style="padding-left:1.4em; margin-top:1em;"><li style="margin:.6em 0; line-height:1.9;">社名・取引先名・人名は「当社」「A社」「取引先B」に置き換える</li><li style="margin:.6em 0; line-height:1.9;">金額の実数は、比率や伸び率に置き換える（「今期の売上を100として、3年後に120」）</li><li style="margin:.6em 0; line-height:1.9;">交渉中の話や、まだ外に出せない構想は、そもそも入れない</li><li style="margin:.6em 0; line-height:1.9;">使う前に、入力した内容を学習に使わない設定になっているか、会社として使ってよいサービスかを確かめる</li></ul>
+            <p>採点に必要なのは、計画の筋道です。実数がなくても、「根拠が書かれているか」「行動とつながっているか」は十分に測れます。</p>
+            <blockquote class="pullquote"><p>AIには、口が堅いかどうか、まだ分からない相手に話すつもりで向き合ってください。</p></blockquote>
+            <h2>5. ただし、AIは甘い</h2>
+            <p>注意点もあります。AIは放っておくと甘い採点をします。「よく書けています」と褒めて終わることも珍しくありません。そういうときは「厳しく見てください。遠慮なく減点してください」とはっきり頼んでください。</p>
+            <p>そして、最後の確認は人間の仕事です。点数が100点に近づいても、「これは、うちの会社の話になっているか」は点数では測れません。常連のお客さまの顔も、現場の段取りも、社長のこだわりも、知っているのは社長だけですから。</p>
+            <h2>6. 今週、1枚だけ</h2>
+            <p>手元にある計画書を、1枚だけで構いません。社名と数字を伏せたうえで、AIに採点表を作らせて、採点させてみてください。いちばん点の低い項目がどこだったか。それが、次の打ち合わせでいちばんに話すべきことです。</p>
+            <p>AIは、答えを書かせる相手としては少し危うい。けれど、測る相手としてなら、これほど根気のいい壁打ち相手はいません。</p>
+
+            <h2>この記事の要点</h2>
+            <ul style="padding-left:1.4em; margin-top:1em;"><li style="margin:.6em 0; line-height:1.9;">AIに計画書を書かせず、採点表を作らせて自己採点し、点の低い項目だけを直して採点し直す</li><li style="margin:.6em 0; line-height:1.9;">採点する人の役（融資担当者・現場の責任者・3年後の社長）を替えると、別の弱点が見える</li><li style="margin:.6em 0; line-height:1.9;">社名・取引先名・金額の実数は伏せてから渡す。計画の筋道は実数がなくても測れる</li></ul>
+          </div>
+
+          <section class="faq-sub" id="faq" aria-labelledby="faq-h">
+            <div class="faq-group-head"><h2 id="faq-h">よくある質問</h2><span>中小企業のAI活用について</span></div>
+          <details class="faq-item">
+            <summary><span class="faq-n">Q</span><span class="faq-q">AIに事業計画書を書かせてはいけないのですか？</span><span class="faq-mark" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p class="faq-a-lead">書かせるより、採点させるほうが役に立ちます。</p><p>何も渡さずに書かせると、一般論に寄った、どこの会社の計画か分からない文章になりがちです。物差し（採点表）を渡して採点役に回すと、同じAIが弱点を的確に指摘します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-n">Q</span><span class="faq-q">採点表には、どんな項目を入れればよいですか？</span><span class="faq-mark" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p class="faq-a-lead">数字の根拠、実行できる体制、行動計画とのつながり、誰がいつ何をするか、の4つは必ず入れてください。</p><p>AIに「100点満点で、項目ごとに配点と判断の基準をつけた採点表を作って」と頼み、この4つが入っているかを確かめます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-n">Q</span><span class="faq-q">計画書をAIに入れるとき、何に気をつければよいですか？</span><span class="faq-mark" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p class="faq-a-lead">社名・取引先名・人名・金額の実数を伏せてから渡します。</p><p>社名は「当社」「A社」に、金額は「今期の売上を100として」のような比率に置き換えます。交渉中の話は入れず、学習に使わない設定か、会社として使ってよいサービスかも確かめます。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-n">Q</span><span class="faq-q">AIの採点が甘いときは、どうすればよいですか？</span><span class="faq-mark" aria-hidden="true"></span></summary>
+            <div class="faq-a"><p class="faq-a-lead">「厳しく見てください。遠慮なく減点してください」とはっきり頼みます。</p><p>それでも、点数が上がることと「自分の会社の話になっているか」は別です。最後の確認は社長の仕事です。</p></div>
+          </details>
+          </section>
+
+          <aside class="article-author" aria-label="この記事を書いた人">
+            <div class="k">この記事を書いた人</div>
+            <p class="name">松田 周司<span>中小企業診断士／修士（経営学）</span></p>
+            <p class="bio">ダーマツコンサルティング代表（岡山市北区）。1996年に独立し、約30年にわたり中小企業の経営計画づくり、販路開拓、人材育成を支援。商工会議所などで創業塾や経営セミナーの講師も務めています。</p>
+            <a class="more" href="/profile">プロフィールを見る</a>
+          </aside>
+
+          <div class="article-others">
+            <div class="k">ほかのコラム</div>
+            <a class="row" href="/column-nobel"><span class="ttl"><span class="cat">経営計画 / 人材育成</span>すぐには役に立たないことに、投資を続けられますか ― ノーベル化学賞「31年」の教訓</span></a>
+            <a class="row" href="/column-mondai"><span class="ttl"><span class="cat">経営計画 / 龍野商工会議所 会報への寄稿より</span>答えを急ぐ前に、問題を読め</span></a>
+            <a class="row" href="/column-senryaku"><span class="ttl"><span class="cat">経営戦略 / 岡山経済 寄稿</span>戦略を策定している場合ではない!?</span></a>
+          </div>
+          <div class="article-foot">
+            <a class="article-back" href="/column">コラム一覧へ</a>
+            <a class="btn btn-primary" href="/contact">ご相談はこちら</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© ダーマツコンサルティング / <span style="letter-spacing: 0.16px;">中小企業診断士　</span><span style="letter-spacing: 0.01em;">松田周司 </span></span>
+      <span>岡山県岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>・<a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a>・<a href="/faq">よくある質問</a>）／ 経営戦略・販路開拓・人材育成・講演</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('navToggle');
+      const overlay = document.getElementById('navOverlay');
+      const nav = document.getElementById('siteNav');
+      if (!toggle || !overlay || !nav) return;
+
+      const setOpen = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(!document.body.classList.contains('nav-open'));
+      });
+      overlay.addEventListener('click', () => setOpen(false));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // noteの最新記事（RSSをNetlifyの転送機能 /note-rss 経由で取得）。取得できない場合は欄ごと非表示のまま。
+    (async () => {
+      const feed = document.getElementById('noteFeed');
+      const grid = document.getElementById('noteGrid');
+      if (!feed || !grid) return;
+      const MAX_ITEMS = 6;
+      try {
+        const res = await fetch('/note-rss', { cache: 'no-store' });
+        if (!res.ok) return;
+        const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
+        if (xml.querySelector('parsererror')) return;
+        const text = (el, tag) => {
+          const n = el.getElementsByTagName(tag)[0];
+          return n ? n.textContent.trim() : '';
+        };
+        const items = Array.from(xml.getElementsByTagName('item')).slice(0, MAX_ITEMS);
+        items.forEach((item) => {
+          const link = text(item, 'link');
+          const title = text(item, 'title');
+          if (!title || !/^https:\/\/note\.com\//.test(link)) return;
+
+          const card = document.createElement('a');
+          card.className = 'note-card';
+          card.href = link;
+          card.target = '_blank';
+          card.rel = 'noopener';
+
+          const thumb = text(item, 'media:thumbnail');
+          if (/^https:\/\//.test(thumb)) {
+            const img = document.createElement('img');
+            img.className = 'note-thumb';
+            img.src = thumb;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.addEventListener('error', () => img.remove());
+            card.appendChild(img);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'note-card-body';
+
+          const d = new Date(text(item, 'pubDate'));
+          if (!isNaN(d)) {
+            const date = document.createElement('span');
+            date.className = 'note-date';
+            date.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+            body.appendChild(date);
+          }
+
+          const h = document.createElement('span');
+          h.className = 'note-title';
+          h.textContent = title;
+          body.appendChild(h);
+
+          const plain = (new DOMParser().parseFromString(text(item, 'description'), 'text/html').body.textContent || '')
+            .replace(/続きをみる\s*$/, '').replace(/\s+/g, ' ').trim();
+          if (plain) {
+            const ex = document.createElement('span');
+            ex.className = 'note-excerpt';
+            ex.textContent = plain;
+            body.appendChild(ex);
+          }
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+        if (grid.children.length) feed.hidden = false;
+      } catch (e) {
+        /* 取得に失敗した場合は何も表示しない */
+      }
+    })();
+  </script>
+</body>
+</html>
