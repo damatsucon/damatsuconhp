@@ -958,6 +958,27 @@
     .entry:first-child:hover, .entry:first-child:focus-visible{background:var(--green-soft); border-color:var(--green-soft); color:#fff;}
     .entry:first-child:hover .entry-k, .entry:first-child:focus-visible .entry-k{color:var(--accent-soft);}
     .entry:first-child:hover .entry-d, .entry:first-child:focus-visible .entry-d{color:rgba(255,255,255,.75);}
+    /* 写真をプロフィールへの入口にする。リンクは説明文の「プロフィールを見る」1つだけで、::after で写真ごと押せる範囲に広げる */
+    .hero-figure{position:relative;}
+    .hero-photo-frame{overflow:hidden; border-radius:14px;}
+    .hero-figure img{display:block; transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+    .hero-photo-more{margin-left:auto; font-size:13px; font-weight:700; color:var(--green); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:4px; transition:text-decoration-color .2s ease;}
+    .hero-photo-more::after{content:""; position:absolute; inset:0;}
+    .hero-figure:hover img{transform:scale(1.03);}
+    .hero-figure:hover .hero-photo-more, .hero-photo-more:focus-visible{text-decoration-color:var(--green);}
+    .hero-photo-more:focus-visible{outline:none;}
+    .hero-figure:has(.hero-photo-more:focus-visible){outline:2px solid var(--green); outline-offset:6px; border-radius:16px;}
+    /* 少しの動き（transformだけ。配置はずれず、表示速度・検索評価に影響しない） */
+    @keyframes heroSettle{from{transform:scale(1.05);} to{transform:scale(1);}}
+    .hero-figure img{animation:heroSettle 2.4s cubic-bezier(.2,.7,.2,1) both;}
+    .hero-figure:hover img{animation:none;}
+    .entry-t{display:inline; background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; padding-bottom:2px; transition:background-size .35s ease;}
+    .entry:hover .entry-t, .entry:focus-visible .entry-t{background-size:100% 1px;}
+    @media (prefers-reduced-motion: reduce){
+      .hero-figure img{animation:none; transition:none;}
+      .hero-figure:hover img{transform:none;}
+      .entry-t{transition:none;}
+    }
     /* ----- ボタンの動きと角の丸み ここまで ----- */
 </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -1009,8 +1030,8 @@
         </div>
 
         <figure class="hero-figure">
-          <picture><source type="image/webp" srcset="images/hero-photo-640.webp 640w, images/hero-photo-800.webp 800w, images/hero-photo-1024.webp 1024w" sizes="(max-width: 1080px) 120vw, 760px"><img src="images/hero-photo.jpg" alt="松田周司" width="1024" height="576" fetchpriority="high" decoding="async" /></picture>
-          <figcaption><strong>松田 周司</strong><span>ダーマツコンサルティング代表</span></figcaption>
+          <div class="hero-photo-frame"><picture><source type="image/webp" srcset="images/hero-photo-640.webp 640w, images/hero-photo-800.webp 800w, images/hero-photo-1024.webp 1024w" sizes="(max-width: 1080px) 120vw, 760px"><img src="images/hero-photo.jpg" alt="松田周司" width="1024" height="576" fetchpriority="high" decoding="async" /></picture></div>
+          <figcaption><strong>松田 周司</strong><span>ダーマツコンサルティング代表</span><a href="/profile" class="hero-photo-more">プロフィールを見る</a></figcaption>
         </figure>
       </div>
 
