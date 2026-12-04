@@ -835,3 +835,25 @@
     body[data-shelf] main{background:linear-gradient(180deg, color-mix(in srgb, var(--shelf) 11%, transparent) 0, color-mix(in srgb, var(--shelf) 4%, transparent) 300px, transparent 560px);}
     .nav a[aria-current]:not(.cta){color:var(--c, var(--shelf)); text-decoration-thickness:3px;}
     body[data-shelf] .eyebrow::before{height:3px; width:28px; opacity:1;}
+
+    /* コラム一覧（2026-12-04）：最新の1本を大きく、挿絵の縮小版、挿絵のない記事は分類の色の帯 */
+    .column-card{position:relative; overflow:hidden;}
+    .column-card[data-tone]{border-top:6px solid var(--tone);}
+    .column-card[data-tone="gold"]{--tone:#c8962e;}
+    .column-card[data-tone="green"]{--tone:#22372f;}
+    .column-card[data-tone="indigo"]{--tone:#2b4c6f;}
+    .column-card[data-tone="bengara"]{--tone:#9a3f2b;}
+    .column-card:has(.thumb){border-top-width:1px; border-top-color:rgba(31,29,26,.10);}
+    .column-card .thumb{display:block; margin:-28px -28px 22px; background:#ffffff; border-bottom:1px solid rgba(31,29,26,.08);}
+    .column-card .thumb img{display:block; width:100%; height:auto;}
+    .column-card:hover .ttl{color:var(--green); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;}
+    @media (min-width: 900px){
+      .column-cards > .column-card:first-child{grid-column:1 / -1; padding:40px 44px;}
+      .column-cards > .column-card:first-child .ttl{font-size:30px; line-height:1.45;}
+      .column-cards > .column-card:first-child .ex{-webkit-line-clamp:4; font-size:15px;}
+      .column-cards > .column-card:first-child:has(.thumb){display:grid; grid-template-columns:1.15fr 1fr; column-gap:44px; padding:0 44px 0 0; align-items:center;}
+      .column-cards > .column-card:first-child:has(.thumb) .thumb{grid-row:1 / span 6; margin:0; border-bottom:0; border-right:1px solid rgba(31,29,26,.08); align-self:stretch; display:flex; align-items:center;}
+      .column-cards > .column-card:first-child:has(.thumb) > :not(.thumb){grid-column:2;}
+      .column-cards > .column-card:first-child:has(.thumb) .date{margin-top:36px;}
+      .column-cards > .column-card:first-child:has(.thumb) .go{margin:0 0 36px;}
+    }
