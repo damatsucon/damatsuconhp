@@ -826,7 +826,7 @@
     /* メニュー：3つの入口は、それぞれの色で下線（今いる棚は太く、マウスを乗せると細く） */
     .nav a[href="/keieisha"]{--c:var(--c-owner);}
     .nav a[href="/shienkikan"]{--c:var(--c-kikan);}
-    .nav a[href="/naisei"]{--c:var(--c-kenshu);}
+    .nav a[href="/kenshu"]{--c:var(--c-kenshu);}
     .nav a[aria-current]:not(.cta){text-decoration-color:var(--c, var(--shelf));}
     .nav a:not(.cta):not([aria-current]):hover{text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:var(--c, var(--ink)); text-underline-offset:8px;}
     /* パンくず：今いるページを棚の色で */

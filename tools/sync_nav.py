@@ -20,7 +20,7 @@ BASE = "https://dmtc-biz.com"
 MENU = [
     ("owner",   "経営者の方へ",     "/keieisha"),
     ("kikan",   "支援機関の皆様へ", "/shienkikan"),
-    ("kenshu",  "研修のご担当者へ", "/naisei"),
+    ("kenshu",  "研修のご担当者へ", "/kenshu"),
     ("cases",   "支援事例",         "/cases"),
     ("column",  "コラム",           "/column"),
     ("profile", "プロフィール",     "/profile"),
@@ -43,7 +43,8 @@ PAGES = {
     "training": ("kikan", "講演・研修テーマ"),
     "koushi": ("kikan", "講師紹介文と写真"),
 
-    "naisei": ("kenshu", None),
+    "kenshu": ("kenshu", None),
+    "naisei": ("kenshu", "研修内製化支援"),
     "ojt": ("kenshu", "OJT・新入社員研修"),
     "followership": ("kenshu", "フォロワーシップ"),
     "logical-thinking": ("kenshu", "問題解決・ロジカルシンキング"),
