@@ -34,6 +34,29 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/column.css?v=20261204z2" />
+  <style>
+    .cflow-sec{margin-top:64px;}
+    .cflow-sec h2{font-family:var(--serif); font-size:clamp(22px,2.6vw,28px); line-height:1.5; font-weight:700;}
+    .cflow-lead{margin-top:10px; font-size:15px; line-height:1.9; color:var(--ink-soft);}
+    .cflow{list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(5, 1fr); gap:14px; counter-reset:cf;}
+    .cflow li{position:relative; counter-increment:cf; padding:18px 16px 20px; border-radius:12px; border:1px solid var(--line-strong); background:#fff; display:flex; flex-direction:column; gap:8px;}
+    .cflow li::before{content:counter(cf, decimal-leading-zero); font-family:var(--serif); font-size:20px; font-weight:700; color:var(--accent); line-height:1;}
+    .cflow li:not(:last-child)::after{content:''; position:absolute; right:-11px; top:28px; width:8px; height:8px; border-top:2px solid var(--line-strong); border-right:2px solid var(--line-strong); transform:rotate(45deg);}
+    .cflow b{font-size:15.5px; line-height:1.5;}
+    .cflow em{align-self:flex-start; font-style:normal; font-size:12px; font-weight:700; color:var(--green); border:1px solid currentColor; border-radius:4px; padding:1px 7px;}
+    .cflow span{font-size:14px; line-height:1.8; color:var(--ink-soft);}
+    .cflow-notes{margin:22px 0 0; padding:18px 22px 18px 40px; border-radius:12px; background:var(--panel, #f8faf9); border:1px solid var(--line);}
+    .cflow-notes li{font-size:14.5px; line-height:1.9; color:var(--ink);}
+    .cflow-notes li + li{margin-top:6px;}
+    .cflow-notes a{text-decoration:underline; text-underline-offset:3px;}
+    @media (max-width: 960px){
+      .cflow{grid-template-columns:1fr; gap:12px;}
+      .cflow li{display:grid; grid-template-columns:34px 1fr; column-gap:12px; row-gap:4px; padding:14px 16px;}
+      .cflow li::before{grid-row:1 / span 3;}
+      .cflow li > *{grid-column:2;}
+      .cflow li:not(:last-child)::after{right:auto; left:32px; top:auto; bottom:-10px; transform:rotate(135deg);}
+    }
+  </style>
 </head>
 <body data-shelf="contact">
   <header class="site-header">
@@ -100,6 +123,23 @@
             </div>
           </div>
         </div>
+
+        <section class="cflow-sec" id="flow">
+          <h2>ご相談から支援開始までの流れ</h2>
+          <p class="cflow-lead">経営者の方からのご相談の流れです。費用がかかるのは、ご契約のあとからです。</p>
+          <ol class="cflow">
+            <li><b>お問い合わせ</b><span>フォームかLINEでご連絡ください。2営業日以内にお返事し、初回相談の日程を決めます。</span></li>
+            <li><b>初回相談</b><em>無料・おおむね1時間</em><span>オンラインまたは対面で、いまの状況やお困りごとを伺います。</span></li>
+            <li><b>ご提案・お見積もり</b><span>初回相談から1週間程度で、進め方・期間・お渡しするもの・費用をまとめてお送りします。</span></li>
+            <li><b>ご検討・ご契約</b><span>内容にご納得いただけたらご契約です。見送っていただいても構いません。</span></li>
+            <li><b>支援の開始</b><span>「聴く・整える・動かす」の順に進めます。期間の目安は3〜6か月（月1〜2回）です。</span></li>
+          </ol>
+          <ul class="cflow-notes">
+            <li>ご相談の内容によっては、私では力が及ばないと判断し、こちらからお断りすることもあります。</li>
+            <li>商工会議所などの専門家派遣の制度をお使いになる場合は、窓口が支援機関になり、費用の扱いも制度によって変わります。日ごろご相談されている支援機関にお申し込みください。</li>
+            <li>支援機関の皆様からの講師・セミナーのご依頼は、「<a href="/shienkikan#flow">ご依頼から開催までの流れ</a>」をご覧ください。</li>
+          </ul>
+        </section>
       </div>
     </section>
   </main>
