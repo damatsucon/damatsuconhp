@@ -314,8 +314,8 @@
       render(pageFromUrl());
     })();
 
-    // 一覧の挿絵は3枚に1枚だけ見せる（2026-12-04、本人の希望。全部に出すと賑やかすぎるため）。
-    // 見えているカードを3枚ずつの段に分け、段ごとに左・中・右と位置をずらして1枚だけ挿絵を残す。先頭の大きなカードは残す。
+    // 一覧の挿絵は、挿絵のある記事の中で3つに1つだけ見せる（2026-12-05、本人の希望。全部に出すと賑やかすぎるため）。
+    // 先頭の大きなカード（最新記事）は挿絵があれば必ず見せ、それ以外の挿絵のあるカードを上から数えて1つ目・4つ目・7つ目…を残す。
     (() => {
       const list = document.querySelector('.column-cards');
       if (!list) return;
@@ -323,11 +323,13 @@
       const thin = () => {
         busy = true;
         const vis = Array.from(list.querySelectorAll('.column-card')).filter(c => !c.hidden);
-        const lead = !document.body.classList.contains('is-filtered') && vis[0] === list.firstElementChild ? 1 : 0;
-        vis.forEach((c, i) => {
-          const j = i - lead;
-          const keep = j < 0 || j % 3 === Math.floor(j / 3) % 3;
-          c.classList.toggle('thumb-off', !keep);
+        const lead = !document.body.classList.contains('is-filtered') && vis[0] === list.firstElementChild ? vis[0] : null;
+        let k = 0;
+        vis.forEach((c) => {
+          if (!c.querySelector('.thumb')) { c.classList.remove('thumb-off'); return; }
+          if (c === lead) { c.classList.remove('thumb-off'); return; }
+          c.classList.toggle('thumb-off', k % 3 !== 0);
+          k++;
         });
         requestAnimationFrame(() => { busy = false; });
       };
