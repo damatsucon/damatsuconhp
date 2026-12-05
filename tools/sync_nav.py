@@ -34,6 +34,7 @@ PAGES = {
     "keieisha": ("owner", None),
     "keiei": ("owner", "経営計画・事業計画づくり"),
     "hanbai": ("owner", "販路開拓・営業強化"),
+    "komon": ("owner", "顧問契約"),
 
     "shienkikan": ("kikan", None),
     "sougyou": ("kikan", "創業塾の企画と講師"),
