@@ -34,6 +34,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/column.css?v=20261205a" />
+  <style>
+    /* 顧問契約：目次の「よくある質問」は横幅いっぱいの深緑の帯にする（8枚＋1枚の端数をなくす） */
+    .case-index a.ci-qa{grid-column:1 / -1; flex-direction:row; align-items:center; gap:16px; background:var(--green); border-color:var(--green); color:#fff;}
+    .case-index a.ci-qa .n{color:#fff;}
+    .case-index a.ci-qa .ttl{color:#fff;}
+    .case-index a.ci-qa .ci-qa-sub{margin-left:auto; word-break:auto-phrase; text-wrap:balance; font-size:13px; color:rgba(255,255,255,.82); line-height:1.6;}
+    .case-index a.ci-qa:hover{background:#30483f; border-color:#30483f;}
+    @media (max-width: 640px){ .case-index a.ci-qa{flex-wrap:wrap; gap:6px 14px;} .case-index a.ci-qa .ci-qa-sub{margin-left:0; flex-basis:100%;} }
+  </style>
 </head>
 <body data-shelf="owner">
   <header class="site-header">
@@ -74,7 +83,7 @@
         </div>
 
         <nav class="case-index" aria-label="このページの内容">
-          <a href="#fit"><span class="n">01</span><span class="ttl">こんな会社に</span></a><a href="#role"><span class="n">02</span><span class="ttl">顧問の役割</span></a><a href="#work"><span class="n">03</span><span class="ttl">月1〜2回でしていること</span></a><a href="#long"><span class="n">04</span><span class="ttl">続けるほど効いてくる</span></a><a href="#diff"><span class="n">05</span><span class="ttl">プロジェクト型との違い</span></a><a href="#fee"><span class="n">06</span><span class="ttl">料金と期間</span></a><a href="#terms"><span class="n">07</span><span class="ttl">お引き受けについて</span></a><a href="#example"><span class="n">08</span><span class="ttl">支援事例から</span></a><a href="#faq"><span class="n">Q&amp;A</span><span class="ttl">よくある質問</span></a>
+          <a href="#fit"><span class="n">01</span><span class="ttl">こんな会社に</span></a><a href="#role"><span class="n">02</span><span class="ttl">顧問の役割</span></a><a href="#work"><span class="n">03</span><span class="ttl">月1〜2回でしていること</span></a><a href="#long"><span class="n">04</span><span class="ttl">続けるほど効いてくる</span></a><a href="#diff"><span class="n">05</span><span class="ttl">プロジェクト型との違い</span></a><a href="#fee"><span class="n">06</span><span class="ttl">料金と期間</span></a><a href="#terms"><span class="n">07</span><span class="ttl">お引き受けについて</span></a><a href="#example"><span class="n">08</span><span class="ttl">支援事例から</span></a><a href="#faq" class="ci-qa"><span class="n">Q&amp;A</span><span class="ttl">よくある質問</span><span class="ci-qa-sub">税理士の顧問との違い、同業種のお引き受け、期間など6問</span></a>
         </nav>
 
         <div class="case-list">
