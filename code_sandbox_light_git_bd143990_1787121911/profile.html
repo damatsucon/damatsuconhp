@@ -200,8 +200,9 @@
           </div>
         </section>
 
-        <section class="pf-block">
-          <h2 class="pf-h">教育・団体活動</h2>
+        <section class="pf-block" id="education">
+          <details class="pf-fold">
+          <summary><h2 class="pf-h">教育・団体活動</h2><span class="pf-fold-hint">大学・研修講師・支援機関・連携事業・所属・理事・学会</span><span class="pf-fold-mark" aria-hidden="true"></span></summary>
           <ul class="pf-list">
             <li><b>教壇</b><span>岡山理科大学 非常勤講師として「プレゼンテーション」「インターンシップ概論」「キャリアデザイン」を担当。2026年度からは通信教育部（情報理工学部）の講義も担当</span></li>
             <li><b>講師</b><span>中小企業大学校（人吉校・直方校）、高松国税局「新任上席級研修」、岡山県中小企業団体中央会「青年中央会ビジネススクール」（全6回）で講師を担当</span></li>
@@ -212,6 +213,7 @@
             <li><b>学会</b><span>岡山大学経済学会 準会員（研究分野：経営戦略、ビジネスモデル、中国EV）</span></li>
           </ul>
           <p class="pf-more"><a href="/training">講演・研修テーマの一覧を見る</a></p>
+          </details>
         </section>
 
         <section class="pf-block" id="videos">
@@ -257,7 +259,7 @@
             <li><b>資料</b><span>講義・セミナーで使った資料や、調べてまとめたもの <a href="https://www.slideshare.net/damatsucon" target="_blank" rel="noopener" style="text-decoration:underline;">Slideshare</a></span></li>
           </ul>
           </details>
-          <script>(function(){var d=document.getElementById('mediaFold');function chk(){if(location.hash==='#media')d.open=true;}chk();window.addEventListener('hashchange',chk);})();</script>
+          <script>(function(){function chk(){var h=location.hash.slice(1);if(!h)return;var sec=document.getElementById(h);var d=sec&&sec.querySelector('details.pf-fold');if(d)d.open=true;}chk();window.addEventListener('hashchange',chk);})();</script>
         </section>
 
         <div class="case-cta">
