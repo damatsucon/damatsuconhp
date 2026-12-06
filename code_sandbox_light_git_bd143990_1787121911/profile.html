@@ -32,7 +32,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
-  <link rel="stylesheet" href="css/column.css?v=20261206b" />
+  <link rel="stylesheet" href="css/column.css?v=20261206c" />
 </head>
 <body data-shelf="profile">
   <header class="site-header">
@@ -244,7 +244,8 @@
         </section>
 
         <section class="pf-block" id="media">
-          <h2 class="pf-h">掲載・発信先</h2>
+          <details class="pf-fold" id="mediaFold">
+          <summary><h2 class="pf-h">掲載・発信先</h2><span class="pf-fold-hint">診断士協会・寄稿・書籍・動画・note・資料</span><span class="pf-fold-mark" aria-hidden="true"></span></summary>
           <p class="pf-lead">外部のサイトでの紹介や、ふだんの発信の場所です。</p>
           <ul class="pf-list">
             <li><b>掲載</b><span>一般社団法人岡山県中小企業診断士協会 <a href="https://okayama-shindanshi.com/list#%E6%9D%BE%E7%94%B0%E5%91%A8%E5%8F%B8" target="_blank" rel="noopener" style="text-decoration:underline;">会員紹介ページ</a></span></li>
@@ -254,6 +255,8 @@
             <li><b>note</b><span>新聞記事をもとに、経営学の視点で時事を読む記事 <a href="https://note.com/damatsucon" target="_blank" rel="noopener" style="text-decoration:underline;">note.com/damatsucon</a></span></li>
             <li><b>資料</b><span>講義・セミナーで使った資料や、調べてまとめたもの <a href="https://www.slideshare.net/damatsucon" target="_blank" rel="noopener" style="text-decoration:underline;">Slideshare</a></span></li>
           </ul>
+          </details>
+          <script>(function(){var d=document.getElementById('mediaFold');function chk(){if(location.hash==='#media')d.open=true;}chk();window.addEventListener('hashchange',chk);})();</script>
         </section>
 
         <div class="case-cta">

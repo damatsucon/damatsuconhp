@@ -1220,3 +1220,18 @@
     .pf-logo-text p{font-size:15.5px; line-height:1.85; margin:0 0 14px;}
     .pf-logo-text p:last-child{margin-bottom:0;}
     @media (max-width: 640px){ .pf-logo{grid-template-columns:1fr; gap:18px;} .pf-logo-mark{width:72px; height:72px;} }
+
+/* プロフィールの「掲載・発信先」の折り畳み（2026-12-06） */
+    .pf-fold > summary{list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; min-height:44px; padding-right:40px; position:relative;}
+    .pf-fold > summary::-webkit-details-marker{display:none;}
+    .pf-fold > summary .pf-h{margin-bottom:0;}
+    .pf-fold-hint{font-size:13.5px; color:var(--ink-soft);}
+    .pf-fold-mark{position:absolute; right:6px; top:50%; width:16px; height:16px; margin-top:-8px;}
+    .pf-fold-mark::before, .pf-fold-mark::after{content:""; position:absolute; left:0; top:7px; width:16px; height:2px; background:var(--green); transition:transform .2s ease;}
+    .pf-fold-mark::after{transform:rotate(90deg);}
+    .pf-fold[open] .pf-fold-mark::after{transform:rotate(0deg);}
+    .pf-fold > summary:hover .pf-h{color:var(--green);}
+    .pf-fold > summary:hover .pf-fold-hint{text-decoration:underline; text-underline-offset:4px;}
+    .pf-fold > summary:focus-visible{outline:2px solid var(--green); outline-offset:4px; border-radius:4px;}
+    .pf-fold[open] > summary{margin-bottom:22px;}
+    @media (prefers-reduced-motion: reduce){ .pf-fold-mark::before, .pf-fold-mark::after{transition:none;} }
