@@ -1235,3 +1235,30 @@
     .pf-fold > summary:focus-visible{outline:2px solid var(--green); outline-offset:4px; border-radius:4px;}
     .pf-fold[open] > summary{margin-bottom:22px;}
     @media (prefers-reduced-motion: reduce){ .pf-fold-mark::before, .pf-fold-mark::after{transition:none;} }
+
+/* プロフィールの説明動画：大きな画面1つ＋業種の切り替え（2026-12-06） */
+    .pf-vp{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:28px; align-items:start; max-width:1040px;}
+    .vp-screen{position:relative; aspect-ratio:16 / 9; border-radius:14px; overflow:hidden; background:#1f1d1a;}
+    .vp-stage{display:block; position:absolute; inset:0;}
+    .vp-stage img{display:block; width:100%; height:100%; object-fit:cover; transition:opacity .2s ease;}
+    .vp-play{position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:14px; background:var(--green); transition:background-color .2s ease;}
+    .vp-play::after{content:""; position:absolute; left:29px; top:22px; border-style:solid; border-width:14px 0 14px 22px; border-color:transparent transparent transparent #fff;}
+    .vp-stage:hover .vp-play, .vp-stage:focus-visible .vp-play{background:#30483f;}
+    .vp-stage:hover img{opacity:.92;}
+    .vp-stage:focus-visible{outline:3px solid var(--green); outline-offset:3px;}
+    .vp-frame{position:absolute; inset:0; width:100%; height:100%; border:0;}
+    .vp-cap{margin:14px 0 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px;}
+    .vp-cap b{font-family:var(--serif); font-size:19px;}
+    .vp-cap span{font-size:14px; color:var(--ink-soft);}
+    .vp-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line-strong);}
+    .vp-list li{border-bottom:1px solid var(--line);}
+    .vp-list a{display:block; padding:13px 12px 13px 16px; min-height:44px; color:var(--ink); text-decoration:none; border-left:3px solid transparent; transition:background-color .2s ease;}
+    .vp-list a b{display:block; font-size:15px; font-weight:700; line-height:1.5;}
+    .vp-list a small{display:block; margin-top:2px; font-size:13px; line-height:1.6; color:var(--ink-soft);}
+    .vp-list a:hover{background:#e6ece8;}
+    .vp-list a:hover b{color:var(--green);}
+    .vp-list a[aria-current="true"]{border-left-color:var(--green); background:#fff;}
+    .vp-list a[aria-current="true"] b{color:var(--green);}
+    .vp-list a:focus-visible{outline:2px solid var(--green); outline-offset:-2px;}
+    @media (max-width: 760px){ .pf-vp{grid-template-columns:1fr; gap:18px;} .vp-cap{display:none;} .vp-play{width:56px; height:56px; margin:-28px 0 0 -28px;} .vp-play::after{left:22px; top:16px; border-width:12px 0 12px 18px;} }
+    @media (prefers-reduced-motion: reduce){ .vp-stage img, .vp-play, .vp-list a{transition:none;} }
