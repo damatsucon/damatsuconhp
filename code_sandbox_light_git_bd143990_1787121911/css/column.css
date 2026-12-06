@@ -1213,3 +1213,10 @@
     .anim .page-mark .pm-star{opacity:0; transform-box:view-box; transform-origin:1400px 380px; transform:scale(.6); animation:pmStar .8s ease 3.1s forwards;}
     @keyframes pmStar{to{opacity:1; transform:scale(1);}}
     @media (prefers-reduced-motion: reduce){ .anim .page-mark .pm-star{animation:none; opacity:1; transform:none;} }
+
+/* プロフィールの「ロゴマークについて」（2026-12-06） */
+    .pf-logo{display:grid; grid-template-columns:120px minmax(0,1fr); gap:32px; align-items:start; max-width:860px;}
+    .pf-logo-mark{display:block; width:120px; height:120px;}
+    .pf-logo-text p{font-size:15.5px; line-height:1.85; margin:0 0 14px;}
+    .pf-logo-text p:last-child{margin-bottom:0;}
+    @media (max-width: 640px){ .pf-logo{grid-template-columns:1fr; gap:18px;} .pf-logo-mark{width:72px; height:72px;} }
