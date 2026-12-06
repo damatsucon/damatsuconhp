@@ -733,6 +733,7 @@
     /* よくある質問（faq） */
     .faq-wrap{max-width:900px;}
     .faq-wrap .page-h1{white-space:nowrap;}
+    @media (max-width:420px){ .faq-wrap .page-h1{font-size:clamp(28px, 8.6vw, 38px);} }
     .faq-item summary, .faq-item .faq-a{padding-left:16px; padding-right:16px;}
     .faq-item .faq-a{padding-left:72px;}
     .faq-item{transition:background-color .2s ease;}
