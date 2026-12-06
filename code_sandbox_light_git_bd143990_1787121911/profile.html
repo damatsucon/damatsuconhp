@@ -218,7 +218,8 @@
         </section>
 
         <section class="pf-block" id="videos">
-          <h2 class="pf-h">説明動画</h2>
+          <details class="pf-fold" open>
+          <summary><h2 class="pf-h">説明動画</h2><span class="pf-fold-hint">業種別の5本（YouTube）</span><span class="pf-fold-mark" aria-hidden="true"></span></summary>
           <p class="pf-lead">岡山県の業種別デジタル化推進事業で、参加される事業者の方に向けて、業種ごとの説明を動画でお届けしました。話し方の雰囲気をご覧いただけます。業種を選ぶと、動画が切り替わります。</p>
           <div class="pf-vp" id="vp">
             <div class="vp-main">
@@ -241,8 +242,10 @@ function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&
 function poster(){var id=cur.dataset.id,n=esc(cur.dataset.name);sc.innerHTML='<a class="vp-stage" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener" aria-label="'+n+'向けの説明動画を再生する"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" width="480" height="270" decoding="async" alt="'+n+'向けの説明動画"><span class="vp-play" aria-hidden="true"></span></a>';}
 function show(a){cur=a;links.forEach(function(x){x.removeAttribute('aria-current');});a.setAttribute('aria-current','true');poster();cap.innerHTML='<b>'+esc(a.dataset.name)+'</b><span>'+esc(a.dataset.topic)+'</span>';}
 links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a);});});
+var fd=r.closest('details');if(fd)fd.addEventListener('toggle',function(){if(!fd.open&&sc.querySelector('iframe'))poster();});
 sc.addEventListener('click',function(e){var st=e.target.closest('.vp-stage');if(!st)return;e.preventDefault();sc.innerHTML='<iframe class="vp-frame" src="https://www.youtube-nocookie.com/embed/'+cur.dataset.id+'?autoplay=1&rel=0" title="'+esc(cur.dataset.name)+'向けの説明動画" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});
 })();</script>
+          </details>
         </section>
 
         <section class="pf-block" id="publications">
