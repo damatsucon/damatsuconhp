@@ -195,3 +195,9 @@
 @media print{
   body.has-memo .site-header,body.has-memo footer,body.has-memo .breadcrumb,body.has-memo .seminar-dashboard .top,body.has-memo .seminar-dashboard .plain-summary,body.has-memo .seminar-dashboard .closing-guide{display:none!important}
 }
+
+/* ダッシュボードページだけ、試作版に近い白っぽい背景にする */
+body.seminar-dashboard-page{background:linear-gradient(180deg,#fbfcfc 0%,#f4f6f8 420px,#f4f6f8 100%)}
+body.seminar-dashboard-page main{background:transparent}
+body.seminar-dashboard-page .site-header{background:rgba(255,255,255,.94)}
+body.seminar-dashboard-page .seminar-dashboard{--border:#d3dde3;--set-bg:#edf3ef;--set-border:#bfd0c4;--teal-light:#edf3f0}
