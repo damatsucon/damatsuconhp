@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (Google アナリティクス) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD3WTRBR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>セミナー動向ダッシュボード｜支援機関の研修企画に｜ダーマツコンサルティング</title>
+  <meta name="description" content="全国の商工会議所・商工会など支援機関のセミナー案内を収集・分類し、都道府県ごとに多いテーマ、手薄なテーマ、東京の先行指標を比較できます。研修企画メモの作成にも使えます。" />
+  <link rel="canonical" href="https://dmtc-biz.com/seminar-dashboard" />
+  <link rel="icon" type="image/svg+xml" href="images/d-mark.svg" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ダーマツコンサルティング" />
+  <meta property="og:title" content="セミナー動向ダッシュボード｜支援機関の研修企画に｜ダーマツコンサルティング" />
+  <meta property="og:description" content="全国の商工会議所・商工会など支援機関のセミナー案内を収集・分類し、都道府県ごとに多いテーマ、手薄なテーマ、東京の先行指標を比較できます。研修企画メモの作成にも使えます。" />
+  <meta property="og:url" content="https://dmtc-biz.com/seminar-dashboard" />
+  <meta property="og:image" content="https://dmtc-biz.com/images/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://dmtc-biz.com/"},{"@type":"ListItem","position":2,"name":"支援機関の皆様へ","item":"https://dmtc-biz.com/shienkikan"},{"@type":"ListItem","position":3,"name":"セミナー動向ダッシュボード","item":"https://dmtc-biz.com/seminar-dashboard"}]},{"@type":"WebApplication","name":"セミナー動向ダッシュボード","url":"https://dmtc-biz.com/seminar-dashboard","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ja","description":"全国の支援機関のセミナー案内を収集・分類し、都道府県ごとに多いテーマ、手薄なテーマ、東京の先行指標を比較できるダッシュボード。研修企画メモの作成にも使えます。","creator":{"@type":"Organization","name":"ダーマツコンサルティング","url":"https://dmtc-biz.com/"}},{"@type":"Dataset","name":"支援機関セミナー案内データ（ダーマツコンサルティング調べ）","description":"2026年12月以降に収集できた、全国47都道府県の支援機関などのセミナー案内を13テーマに分類したデータ。2026年12月8日時点で1,747件・783団体。すべてのセミナーを網羅した公式統計ではありません。","url":"https://dmtc-biz.com/seminar-dashboard","creator":{"@type":"Organization","name":"ダーマツコンサルティング","url":"https://dmtc-biz.com/"},"dateModified":"2026-12-08","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://dmtc-biz.com/data/seminar-dashboard-data.json"}]}]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/column.css?v=20261206d" />
+  <link rel="stylesheet" href="css/seminar-dashboard.css?v=20261208" />
+</head>
+<body data-shelf="kikan">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="ダーマツコンサルティング ホーム">
+        <img width="128" height="128" class="brand-mark" src="images/d-mark.svg" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
+        <span class="brand-text">
+          <span class="ja">DA-MATSU consulting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha">経営者の方へ</a>
+        <a href="/shienkikan" aria-current="true">支援機関の皆様へ</a>
+        <a href="/kenshu">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
+        <a href="/column">コラム</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
+      </nav>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </header>
+
+    <main>
+    <section class="section cases-area" id="seminar-dashboard" style="padding-top:56px;">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li><a href="/shienkikan">支援機関の皆様へ</a></li><li aria-current="page">セミナー動向ダッシュボード</li></ol></nav>
+        <div class="seminar-dashboard">
+<div class="dashboard-wrap">
+<header class="top">
+<span class="eyebrow">商工会議所・商工会・支援機関の研修企画に</span>
+<h1>セミナー動向ダッシュボード <span>全国47都道府県・試作版</span></h1>
+<p class="purpose">支援機関の研修企画に、自分の県で手薄なテーマを見つけるためのダッシュボードです。</p>
+<p class="scope">全国の商工会議所・商工会・よろず支援拠点・中小企業団体中央会などのセミナー案内を収集し、13のテーマに分類しています。都道府県と期間を選ぶと、全国との比較、企画候補、事例一覧、企画メモを確認できます。開催日は2026年12月1日〜2027年4月7日の範囲です。</p>
+<p class="meta-line" id="metaLine">2026年12月8日時点で収集・分類した1,747件／783団体／47都道府県　出典：ダーマツコンサルティング調べ</p>
+<ol class="howto" aria-label="使い方"><li>自分の県と期間を選ぶ</li><li>企画候補を見る</li><li>根拠と事例を確認する</li><li>企画メモを作る</li></ol>
+</header>
+
+<div class="ctl-bar">
+<div class="ctl-head"><span class="ctl-title">表示条件の設定</span><span class="ctl-desc">「自分の県」と「期間」が主操作です。ここで選んだ条件で、下の結果が切り替わります。</span></div>
+<div class="ctl-grid">
+<div><label for="prefSel">自分の県</label><select id="prefSel" onchange="onMainCtl()"></select></div>
+<div><label for="periodSel">期間</label><select id="periodSel" onchange="onMainCtl()">
+<option value="">全期間（2026年12月〜2027年4月）</option>
+<option value="2026-12">2026年12月</option>
+<option value="2027-01">2027年1月</option>
+<option value="2027-02">2027年2月</option>
+<option value="2027-03">2027年3月</option>
+<option value="2027-04">2027年4月</option>
+<option value="2027-01:2027-04">年明け（2027年1月〜4月）</option>
+</select></div>
+</div>
+<div class="ctl-sub">
+<div class="ctl-sub-field"><label for="cmpSel">比べる相手（任意・追加比較）</label><select id="cmpSel" onchange="onMainCtl()"></select></div>
+<span class="ctl-sub-note">基本の比較は「自分の県 × 全国」です。この選択は下部の追加比較にだけ使います。</span>
+</div>
+<p class="ctl-note" id="ctlNote"></p>
+</div>
+
+<p class="load-error hidden" id="loadError" role="alert">データを読み込めませんでした。時間をおいて、ページを再読み込みしてください。</p>
+<div class="summary" id="summaryBox"><div class="summary-main"><span class="summary-text" id="summaryText"></span><img class="summary-photo" src="images/portrait-600.webp" alt="中小企業診断士 松田周司" width="400" height="533" loading="lazy" decoding="async"></div><div class="gauges" id="summaryGauges" role="group" aria-label="主要指標の計器"></div></div>
+
+<div class="metrics" aria-label="件数の目安">
+<span class="metric"><label id="kpiPrefLabel">自分の県の件数</label><strong id="kpiPref">―</strong><span id="kpiPrefSub"></span></span>
+<span class="metric"><label id="kpiCmpLabel">全国の件数</label><strong id="kpiCmp">―</strong><span id="kpiCmpSub"></span></span>
+<span class="metric"><label id="kpiTkLabel">東京都の件数（先行指標）</label><strong id="kpiTk">―</strong><span id="kpiTkSub"></span></span>
+<span class="metric"><label>最終収集日</label><strong style="font-size:14px">2026年12月8日</strong><span>（収集日：12月5日・7日・8日）</span></span>
+</div>
+
+<section class="card rank-card" aria-labelledby="rankTitle" style="margin-bottom:14px">
+<h2 id="rankTitle">企画候補ランキング</h2>
+<p>全国より割合が手薄なテーマを、差の大きい順に並べた企画候補です。各行のボタンから、そのテーマの一覧表示や企画メモ作成へ進めます。東京で目立つテーマには目印を付けています。</p>
+<div id="rankList"></div>
+<p class="sec-note" id="rankNote"></p>
+</section>
+
+<div class="answers">
+<section class="answer aux" aria-labelledby="ansTopTitle">
+<h2 id="ansTopTitle">多いテーマ（地域の現状）</h2>
+<p class="sub" id="ansTopSub"></p>
+<ol id="ansTop"></ol>
+</section>
+<section class="answer" aria-labelledby="ansTkTitle">
+<h2 id="ansTkTitle">東京の先行指標</h2>
+<p class="sub" id="ansTkSub"></p>
+<ol id="ansTk"></ol>
+<p class="foot" id="ansTkFoot"></p>
+</section>
+</div>
+
+<h2 class="sec-title">根拠を確認する</h2>
+<p class="sec-sub">企画候補ランキングの根拠となる内訳です。テーマ別の割合、今後の開催予定件数、任意の県との追加比較をまとめています。</p>
+<div class="grid2">
+<section class="card" aria-labelledby="themeTitle">
+<h2 id="themeTitle">テーマ別割合の比較</h2>
+<p id="themeSub">バーをクリックすると、そのテーマで下の一覧を絞り込めます。</p>
+<div class="legend"><span><i style="background:var(--teal)"></i><span id="legendPref">自分の県</span></span><span><i style="background:var(--navy);opacity:.55"></i><span id="legendCmp">全国</span></span><span><i style="background:var(--accent)"></i><span>東京都（先行指標）</span></span><span>バーは上から 県・全国（斜め縞）・東京（金・逆縞）の順。数値は「件数・全体に占める割合」</span></div>
+<div id="themeBars"></div>
+</section>
+<section class="card" aria-labelledby="monthTitle">
+<h2 id="monthTitle">今後の開催予定件数</h2>
+<p>今日から3か月先までに始まる開催予定の件数（実数）です。先の月ほど案内がまだ出そろっていないため、実際より少なく表示されます。県と相手は目盛りを分けて表示しています（期間の選択には連動しません）。</p>
+<div id="monthChart"></div>
+</section>
+</div>
+
+<section class="card cmp-extra hidden" id="cmpExtraCard" aria-labelledby="cmpExtraTitle">
+<h2 id="cmpExtraTitle">任意の県との比較（追加）</h2>
+<p class="cmp-note" id="cmpNote"></p>
+<div class="legend"><span><i style="background:var(--teal)"></i><span id="legendPref3">自分の県</span></span><span><i style="background:var(--navy);opacity:.55"></i><span id="legendCmp3">比べる相手</span></span><span>バーは上が県、下（斜め縞）が比べる相手。数値は「件数・全体に占める割合」</span></div>
+<div id="cmpBars"></div>
+</section>
+
+<h2 class="sec-title" id="listTitle">セミナー一覧</h2>
+<p class="sec-sub" id="listSub">上の「自分の県」と「期間」の条件で絞り込まれています。テーマ・団体・状態・キーワードでさらに絞れます。</p>
+<div class="filters" role="group" aria-label="セミナー一覧の絞り込み">
+<div class="f-field"><label for="catFilter">テーマ分類</label><select id="catFilter" onchange="onListFilter()"><option value="">すべてのテーマ分類</option></select></div>
+<div class="f-field"><label for="orgFilter">団体</label><select id="orgFilter" onchange="onListFilter()"><option value="">すべての団体</option></select></div>
+<div class="f-field"><label for="statusFilter">状態</label><select id="statusFilter" onchange="onListFilter()"><option value="">状態：すべて</option><option>開催済み</option><option>開催予定</option></select></div>
+<div class="f-field"><label for="searchScope">キーワード検索の範囲</label><select id="searchScope" onchange="onSearchScope()"><option value="県">選択中の県だけ</option><option value="全国">全国</option></select></div>
+<div class="f-field wide"><label for="searchInput">キーワード検索</label><input type="search" id="searchInput" placeholder="例：生成AI、価格転嫁、事業承継（セミナー名・主催団体・講師・対象・テーマ分類・備考から探します）" oninput="onListFilter()"></div>
+</div>
+<div class="list-status"><span class="result-count" id="resultCount" role="status" aria-live="polite"></span><button class="btn ghost" type="button" onclick="clearFilters()">絞り込みを解除</button></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>県</th><th>開催日</th><th>団体</th><th>セミナー名</th><th>分類</th><th>状態</th><th>出典</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+<div id="emptyState" class="empty hidden"></div>
+</div>
+<div class="more-wrap"><button class="btn ghost hidden" id="moreBtn" onclick="showMore()">もっと見る</button></div>
+
+<section id="memoSection" aria-labelledby="memoTitle">
+<h2 class="sec-title" id="memoTitle">企画メモ</h2>
+<p class="sec-sub">県・開催予定月・テーマを選ぶと、そのテーマが地域で手薄かどうか、全国・東京との差、近隣の類似予定、他地域のタイトル例、同じ月・同じテーマの重なり、企画の切り口案を一枚にまとめます。企画書の下書きや、上司・関係者との相談材料にそのまま使えます。</p>
+<div class="card">
+<div class="memo-ctl">
+<div><label for="memoPref">県</label><select id="memoPref"></select></div>
+<div><label for="memoMonth">開催予定月</label><select id="memoMonth">
+<option value="2026-12">2026年12月</option>
+<option value="2027-01" selected>2027年1月</option>
+<option value="2027-02">2027年2月</option>
+<option value="2027-03">2027年3月</option>
+<option value="2027-04">2027年4月</option>
+</select></div>
+<div><label for="memoCat">テーマ</label><select id="memoCat"></select></div>
+<button class="btn" onclick="buildMemo()">企画メモを作成</button>
+</div>
+<div id="memoOut"></div>
+</div>
+</section>
+
+<div class="notes">
+<h2>収集方法・母集団・読み取り上の注意</h2>
+<ul>
+<li><strong>母集団：</strong>2026年12月以降に収集できた案内のみを集計対象とします。今回は2026年12月5日・7日・8日に、47都道府県の支援機関（商工会議所・商工会連合会・よろず支援拠点・産業支援センター・財団・中小企業団体中央会など783団体）の公式案内を確認し、1,747件を収集しました。開催日は2026年12月1日〜2027年4月7日です。</li>
+<li><strong>証拠保存：</strong>項目だけでなく案内本文・チラシPDFのコピーと収集日を保存しています（セミナー案内は終了後に削除されることが多いため）。週1回の巡回で追加・更新します。</li>
+<li><strong>全件ではありません：</strong>収集できた範囲での傾向であり、全国の全セミナーを網羅したものではありません。県によって確認できた団体数・範囲が異なるため、件数の多寡には網羅度の差も含まれます。</li>
+<li><strong>未確認の範囲：</strong>詳細ページまで確認できていない案内では、参加費・形式・講師が未確認です（参加費が未確認のもの<span id="missingFee">394</span>件、形式<span id="missingFormat">214</span>件、講師<span id="missingLecturer">818</span>件）。一覧では未確認の項目は表示していません。</li>
+<li><strong>「多い」「先行指標」の見方：</strong>いずれも参加者数ではなく、開催件数と全体に占める割合で見ています。東京の先行指標では件数と分母（その期間の東京都の全件数）を併記しています。割合が上がっていても、件数自体が増えていないことがあります。「今後の開催予定件数」は割合ではなく実数のみで示していますが、先の月ほど案内がまだ出そろっていないため、件数の少なさをそのまま需要の少なさと読まないでください。</li>
+<li><strong>分類：</strong>テーマ分類は1件につき主分類を1つ付与しています（13分類）。複数日にわたるセミナーは1件として数え、月別は開催初日の月で集計しています。</li>
+<li><strong>都道府県の分類：</strong>主催者の所在地だけでなく、会場、地元共催、地元での案内、対象地域も含め、その地域で案内・参加できるセミナーとして分類しています。他県の団体が主催する場合は、共催や掲載元が分かるよう団体名に併記しています（例：会場・共催地が岡山県笠岡市のため岡山県に分類した「福山市デジタル化推進課（共催：笠岡商工会議所）」）。</li>
+<li><strong>件数が少ない場合：</strong>件数が少ない県や期間では、1件の増減で割合が大きく変わります。割合や差は、企画を考えるための参考値としてご覧ください。テーマの多さは、参加者数や満足度ではなく、主催者側が案内した件数の多さを示します。</li>
+</ul>
+<div style="margin-top:10px"><strong style="font-size:13px">県別の収集件数</strong><div id="prefCounts" style="margin-top:8px"></div></div>
+<div style="margin-top:6px"><strong style="font-size:13px">団体種別の件数</strong><div id="orgTypeCounts" style="margin-top:8px"></div></div>
+</div>
+<section class="plain-summary" aria-labelledby="plainSummaryTitle">
+<h2 id="plainSummaryTitle">調査結果の要約（2026年12月8日時点）</h2>
+<p>2026年12月8日時点で、全国47都道府県の支援機関などが案内するセミナー1,747件を収集・分類しています。全国で多いテーマは「人材・労務・採用」303件（17.3%）、「AI・DX」290件（16.6%）、「販路・集客」230件（13.2%）です。岡山県では「その他専門」が11件（19.3%）で最も多く、「AI・DX」は3件（5.3%）にとどまり、全国との差が大きいテーマです。東京都では「人材・労務・採用」が27件（21.6%）、「AI・DX」が22件（17.6%）を占めています。</p>
+<p>このダッシュボードでは、都道府県ごとにテーマの割合を全国と比較し、手薄なテーマを企画候補として確認できます。セミナー一覧ではキーワード検索ができ、県・予定月・テーマを選ぶと、根拠、類似事例、重なり、切り口をまとめた企画メモを作成できます。</p>
+<p>出典：ダーマツコンサルティング調べ。母集団は2026年12月以降に収集できた案内で、すべてのセミナーを網羅した公式統計ではありません。</p>
+</section>
+<section class="closing-guide" aria-labelledby="closingGuideTitle">
+<h2 id="closingGuideTitle">研修企画のご相談</h2>
+<p>研修テーマの組み立てや講師のご相談は、<a href="/shienkikan">支援機関の皆様へのページ</a>をご覧ください。</p>
+</section>
+<p class="footer">出典：各団体の公式案内ページ等（出典リンクは一覧の各行から開けます）。このページは試作版です。データは収集時点の案内に基づきます。最新の開催可否・申込状況は各団体の案内でご確認ください。</p>
+</div>
+        </div>
+      </div>
+    </section>
+    </main>
+
+  <footer>
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo"><img src="/images/d-mark.svg" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="footer-word"><b>DA-MATSU</b><small>consulting</small></span></a>
+        <p class="footer-addr">中小企業診断士 松田周司<br>岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>）</p>
+      </div>
+      <nav class="footer-map" aria-label="サイトの地図">
+        <div class="fm-col" style="--c:var(--c-owner)"><a class="fm-h" href="/keieisha">経営者の方へ</a>
+          <ul><li><a href="/keiei">経営計画・事業計画づくり</a></li><li><a href="/hanbai">販路開拓・営業強化</a></li><li><a href="/komon">継続的な経営相談（顧問）</a></li></ul></div>
+        <div class="fm-col" style="--c:var(--c-kikan)"><a class="fm-h" href="/shienkikan">支援機関の皆様へ</a>
+          <ul><li><a href="/sougyou">創業塾の企画と講師</a></li><li><a href="/keikaku">経営計画策定セミナー</a></li><li><a href="/hattatsu">経営発達支援計画の事業支援</a></li><li><a href="/training">講演・研修テーマ</a></li></ul></div>
+        <div class="fm-col" style="--c:var(--c-kenshu)"><a class="fm-h" href="/kenshu">研修のご担当者へ</a>
+          <ul><li><a href="/naisei">研修内製化支援</a></li><li><a href="/trainer">社内トレーナー養成プログラム</a></li><li><a href="/ojt">OJT・新入社員研修</a></li><li><a href="/cardwork">カードワーク（KJ法）</a></li></ul></div>
+        <div class="fm-col fm-etc"><span class="fm-h">このサイトについて</span>
+          <ul><li><a href="/cases">支援事例</a></li><li><a href="/column">コラム</a></li><li><a href="/profile">プロフィール</a></li><li><a href="/faq">よくある質問</a></li><li><a href="/contact">ご相談・お問い合わせ</a></li><li><a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="wrap footer-inner"><span>© ダーマツコンサルティング</span><a href="/privacy">プライバシーポリシー</a></div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('navToggle');
+      const overlay = document.getElementById('navOverlay');
+      const nav = document.getElementById('siteNav');
+      if (!toggle || !overlay || !nav) return;
+
+      const setOpen = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(!document.body.classList.contains('nav-open'));
+      });
+      overlay.addEventListener('click', () => setOpen(false));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  </script>
+  <script src="/js/logo-story.js?v=20261206b" defer></script>
+  <script src="js/seminar-dashboard.js?v=20261208"></script>
+</body>
+</html>
