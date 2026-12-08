@@ -200,4 +200,4 @@
 body.seminar-dashboard-page{background:linear-gradient(180deg,#fbfcfc 0%,#f4f6f8 420px,#f4f6f8 100%)}
 body.seminar-dashboard-page main{background:transparent}
 body.seminar-dashboard-page .site-header{background:rgba(255,255,255,.94)}
-body.seminar-dashboard-page .seminar-dashboard{--border:#d3dde3;--set-bg:#edf3ef;--set-border:#bfd0c4;--teal-light:#edf3f0}
+body.seminar-dashboard-page .seminar-dashboard{--border:#d3dde3;--muted:#5b6b7d;--set-bg:#edf3ef;--set-border:#bfd0c4;--teal-light:#edf3f0}
