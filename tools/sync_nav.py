@@ -43,6 +43,7 @@ PAGES = {
     "hanro": ("kikan", "売れるものづくり・販路開拓"),
     "training": ("kikan", "講演・研修テーマ"),
     "koushi": ("kikan", "講師紹介文と写真"),
+    "ai-practice-guide": ("kikan", "AI活用実践ガイド（厳選5選）"),
 
     "kenshu": ("kenshu", None),
     "naisei": ("kenshu", "研修内製化支援"),
