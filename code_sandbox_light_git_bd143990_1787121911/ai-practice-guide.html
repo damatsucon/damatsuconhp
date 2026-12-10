@@ -49,12 +49,18 @@ gtag('js', new Date());
 .apg-bar{height:6px; margin-top:8px; border-radius:99px; background:var(--bg-deep); overflow:hidden;}
 #total-progress-bar{height:100%; width:0; background:var(--green); transition:width.3s;}
 .apg-caution{margin-top:20px; max-width:880px; padding:16px 20px; border:1px solid #e3cf9f; border-radius:14px; background:#fbf6e9; font-size:14.5px; line-height:1.85;}
-.apg-nav{position:sticky; top:0; z-index:20; margin:34px 0 8px; padding:10px 0; background:rgba(241,244,242,.96); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow-x:auto;}
-.apg-nav-in{display:flex; gap:8px; min-width:max-content;}
-.apg-nav a{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid var(--line-strong); border-radius:10px; background:#fff; color:var(--ink); font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap;}
-.apg-nav a:hover{border-color:var(--green);}
-.apg-badge{padding:1px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--line); font-size:11.5px; font-weight:700;}
-.apg-case{max-width:880px; margin:44px auto 0; scroll-margin-top:76px;}
+.apg-tabs{position:sticky; top:0; z-index:20; margin:34px 0 8px; padding:10px 0; background:rgba(241,244,242,.96); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
+.apg-tabs-in{display:flex; gap:8px; min-width:max-content;}
+.apg-tab{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line-strong); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:14.5px; font-weight:700; white-space:nowrap; cursor:pointer;}
+.apg-tab:hover{border-color:var(--green);}
+.apg-tab:focus-visible{outline:3px solid var(--green); outline-offset:2px;}
+.apg-tab[aria-selected="true"]{background:var(--green); border-color:var(--green); color:#fff;}
+.apg-badge{padding:1px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--ink-soft);}
+.apg-tab[aria-selected="true"] .apg-badge{background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.4); color:#fff;}
+.apg-case{max-width:880px; margin:36px auto 0; scroll-margin-top:76px;}
+/* タブ有効時（JS実行後）のみ、選択中以外の事例を隠す。本文はHTML内に残る */
+.apg-tabs-on .apg-case{display:none;}
+.apg-tabs-on .apg-case.apg-active{display:block;}
 .apg-case-head{padding:28px 30px; border:1px solid var(--line); border-radius:18px; background:#fff;}
 .apg-case-label{font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--accent);}
 .apg-case-head h2{margin-top:10px; font-family:var(--serif); font-size:clamp(23px,3vw,30px); line-height:1.45;}
@@ -129,7 +135,8 @@ gtag('js', new Date());
 .apg-drawer-body{padding:6px 14px 16px;}
 }
 @media print{
-.site-header,footer,.apg-nav,.no-print,.apg-toast,.apg-modal{display:none!important;}
+.site-header,footer,.apg-tabs,.no-print,.apg-toast,.apg-modal{display:none!important;}
+.apg-tabs-on .apg-case{display:block!important;}
 .section{padding:0!important;}
 .apg-case{break-after:page; margin-top:0; padding-top:18px;}
 .apg-case-head,.apg-step-label,.apg-tips{border-color:#bbb; box-shadow:none;}
@@ -177,8 +184,8 @@ body{background:#fff!important; font-size:10.5pt;}
 </div>
 </div>
 <div class="apg-caution"><strong>【利用の心得】</strong> 無料版のAIを使う際は、入力データが学習に再利用されるのを防ぐため、<strong>顧客名・担当者名・電話番号などの固有名詞は必ず「A社」「担当者B」のように伏字へ置き換えて</strong>入力してください（実名データを扱う場合は法人向け有料プランをご利用ください）。</div>
-<nav class="apg-nav no-print" aria-label="事例目次"><div class="apg-nav-in"><a href="#case-1">1. 見積書たたき台<span class="apg-badge" id="badge-1">0/5</span></a><a href="#case-2">2. 社内マニュアル検索<span class="apg-badge" id="badge-2">0/5</span></a><a href="#case-3">3. 過去クレーム検索<span class="apg-badge" id="badge-3">0/5</span></a><a href="#case-4">4. 会議録音・議事録要約<span class="apg-badge" id="badge-4">0/5</span></a><a href="#case-5">5. 商品・物件紹介文<span class="apg-badge" id="badge-5">0/5</span></a></div></nav>
-<article class="apg-case" id="case-1">
+<div class="apg-tabs no-print"><div class="apg-tabs-in" role="tablist" aria-label="事例の切り替え"><button type="button" class="apg-tab" role="tab" id="tab-case-1" aria-controls="case-1" aria-selected="true" aria-label="事例1：見積書の「たたき台」作成" tabindex="0">1. 見積書<span class="apg-badge" id="badge-1">0/5</span></button><button type="button" class="apg-tab" role="tab" id="tab-case-2" aria-controls="case-2" aria-selected="false" aria-label="事例2：社内マニュアル・規定のチャット検索" tabindex="-1">2. マニュアル検索<span class="apg-badge" id="badge-2">0/5</span></button><button type="button" class="apg-tab" role="tab" id="tab-case-3" aria-controls="case-3" aria-selected="false" aria-label="事例3：過去のクレーム・不具合履歴の検索" tabindex="-1">3. クレーム履歴<span class="apg-badge" id="badge-3">0/5</span></button><button type="button" class="apg-tab" role="tab" id="tab-case-4" aria-controls="case-4" aria-selected="false" aria-label="事例4：会議・商談の録音と議事録要約" tabindex="-1">4. 議事録<span class="apg-badge" id="badge-4">0/5</span></button><button type="button" class="apg-tab" role="tab" id="tab-case-5" aria-controls="case-5" aria-selected="false" aria-label="事例5：商品・物件などの紹介文の生成" tabindex="-1">5. 紹介文<span class="apg-badge" id="badge-5">0/5</span></button></div></div>
+<article class="apg-case" id="case-1" role="tabpanel" aria-labelledby="tab-case-1" tabindex="0">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">CASE 01｜中小企業AI活用事例</span>
 <button type="button" class="apg-btn no-print" onclick="jumpToToolDrawer(1)">▶ 現場ツールへ移動</button></div>
@@ -306,7 +313,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>「要確認事項」を出させるのがコツ：</strong>指示文に「条件が曖昧で確認が必要な点を指摘して」と入れておくと、若手が見落としがちな「送料は別途か」「納期は確定か」といった確認漏れをAIが防いでくれます。</li><li><strong>まずは1週間、1〜2名で試す：</strong>最初から全社員に配るのではなく、普段見積書を作っている担当者1〜2名で1週間ほど試し、ルールを微調整してから社内へ広げるとスムーズに定着します。</li></ul>
 </section>
-</article><article class="apg-case" id="case-2">
+</article><article class="apg-case" id="case-2" role="tabpanel" aria-labelledby="tab-case-2" tabindex="0">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">CASE 02｜中小企業AI活用事例</span>
 <button type="button" class="apg-btn no-print" onclick="jumpToToolDrawer(2)">▶ 現場ツールへ移動</button></div>
@@ -382,7 +389,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>マイナンバーや個人情報は入れない：</strong>就業規則や一般的な業務マニュアルは問題ありませんが、社員個人の給与明細や評価シート、マイナンバーが含まれる書類はアップロードしないでください。</li><li><strong>改定時の差し替えが簡単：</strong>規定が改定された際は、NotebookLM内の古いファイルを削除し、新しいファイルをアップロードし直すだけで最新状態に更新できます。</li></ul>
 </section>
-</article><article class="apg-case" id="case-3">
+</article><article class="apg-case" id="case-3" role="tabpanel" aria-labelledby="tab-case-3" tabindex="0">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">CASE 03｜中小企業AI活用事例</span>
 <button type="button" class="apg-btn no-print" onclick="jumpToToolDrawer(3)">▶ 現場ツールへ移動</button></div>
@@ -476,7 +483,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>空欄があっても気にしない：</strong>過去の記録で「原因」や「対策」が未記入のままの行があっても、そのまま入れて問題ありません。「原因不明だったが交換対応で収束した」という履歴が残っているだけでも現場の初動判断に役立ちます。</li></ul>
 </section>
-</article><article class="apg-case" id="case-4">
+</article><article class="apg-case" id="case-4" role="tabpanel" aria-labelledby="tab-case-4" tabindex="0">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">CASE 04｜中小企業AI活用事例</span>
 <button type="button" class="apg-btn no-print" onclick="jumpToToolDrawer(4)">▶ 現場ツールへ移動</button></div>
@@ -579,7 +586,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>見本ファイルに過去のリアルな議事録を使わない：</strong>NotebookLMはチェックが入っているファイルをすべて事実データとして混ぜて扱うため、必ず架空のダミー例にしてください。</li><li><strong>前回の音声はチェックを外す：</strong>同じノートブックを使い回す際は、左側のソース一覧で「00_議事録フォーマット見本」と「今回の音声」だけにチェックが入った状態にしてから実行します。</li></ul>
 </section>
-</article><article class="apg-case" id="case-5">
+</article><article class="apg-case" id="case-5" role="tabpanel" aria-labelledby="tab-case-5" tabindex="0">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">CASE 05｜中小企業AI活用事例</span>
 <button type="button" class="apg-btn no-print" onclick="jumpToToolDrawer(5)">▶ 現場ツールへ移動</button></div>
@@ -854,6 +861,7 @@ case5Target: customData.case5Target, case5NgWords: customData.case5NgWords,
 case5Samples: customData.case5Samples, case5Memo: ""
 };
 let rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+rawHtml = rawHtml.replace("apg-tabs-on", "");
 const serialized = JSON.stringify(exportPayload, null, 6).replace(/<\/script>/gi, "<\\/script>");
 rawHtml = rawHtml.replace(/const EMBEDDED_DEFAULT_DATA = \{[\s\S]*?\};/,
 "const EMBEDDED_DEFAULT_DATA = " + serialized + ";");
@@ -1029,8 +1037,70 @@ document.getElementById("c5-memo").value = customData.case5Memo || "";
 document.getElementById("c1-preview").textContent = buildCase1Prompt();
 document.getElementById("c5-preview").textContent = buildCase5Prompt();
 }
+
+// ---- 事例タブ切り替え（本文はHTML内に残し、表示だけを切り替える） ----
+function activateCaseTab(caseId, focusTab) {
+for (let id = 1; id <= 5; id++) {
+const panel = document.getElementById("case-" + id);
+const tab = document.getElementById("tab-case-" + id);
+if (panel) panel.classList.toggle("apg-active", id === caseId);
+if (tab) {
+tab.setAttribute("aria-selected", id === caseId ? "true" : "false");
+tab.tabIndex = id === caseId ? 0 : -1;
+}
+}
+if (focusTab) {
+const tab = document.getElementById("tab-case-" + caseId);
+if (tab) tab.focus();
+}
+}
+function caseIdFromHash() {
+const hash = (location.hash || "").replace(/^#/, "");
+if (!hash) return null;
+const m = hash.match(/^case-([1-5])$/);
+if (m) return parseInt(m[1], 10);
+const el = document.getElementById(hash);
+if (el) {
+const panel = el.closest ? el.closest(".apg-case") : null;
+if (panel) {
+const mm = panel.id.match(/^case-([1-5])$/);
+if (mm) return parseInt(mm[1], 10);
+}
+}
+return null;
+}
+function initCaseTabs() {
+const tabs = Array.prototype.slice.call(document.querySelectorAll(".apg-tab"));
+if (!tabs.length) return;
+document.documentElement.classList.add("apg-tabs-on");
+activateCaseTab(caseIdFromHash() || 1, false);
+tabs.forEach(function (tab, idx) {
+tab.addEventListener("click", function () {
+const caseId = idx + 1;
+activateCaseTab(caseId, false);
+try { history.replaceState(null, "", "#case-" + caseId); } catch (e) {}
+});
+tab.addEventListener("keydown", function (e) {
+let next = null;
+if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+else if (e.key === "Home") next = 0;
+else if (e.key === "End") next = tabs.length - 1;
+if (next !== null) {
+e.preventDefault();
+activateCaseTab(next + 1, true);
+try { history.replaceState(null, "", "#case-" + (next + 1)); } catch (err) {}
+}
+});
+});
+window.addEventListener("hashchange", function () {
+const caseId = caseIdFromHash();
+if (caseId) activateCaseTab(caseId, false);
+});
+}
 document.addEventListener("DOMContentLoaded", function () {
 loadState();
+initCaseTabs();
 for (let id = 1; id <= 5; id++) {
 for (let i = 0; i < 5; i++) {
 const chk = document.getElementById("step-chk-" + id + "-" + i);
