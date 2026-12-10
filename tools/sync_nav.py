@@ -55,6 +55,7 @@ PAGES = {
     "cardwork": ("kenshu", "カードワーク（KJ法）"),
 
     "cases": ("cases", None),
+    "ai-jirei": ("column", "中小企業の生成AI活用事例"),
     "column": ("column", None),
     "profile": ("profile", None),
     "contact": ("contact", None),
