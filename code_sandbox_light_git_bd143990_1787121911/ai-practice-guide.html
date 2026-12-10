@@ -273,7 +273,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <div class="apg-row"><span class="apg-label">自動生成された指示文（プレビュー）</span>
 <button type="button" class="apg-btn apg-btn-dark" onclick="copyWithPiiCheck(1, 'c1-preview', this)">完成プロンプトをコピー</button></div>
 <pre id="c1-preview">あなたは当社のベテラン営業事務担当者です。
-以下のとを参考に、末尾のから新しい見積書の「たたき台」を作成してください。
+以下の【単価・計算ルール】と【過去のお手本見積書】を参考に、末尾の【今回の案件メモ】から新しい見積書の「たたき台」を作成してください。
 
 # 出力形式
 ・項目名、仕様・備考、数量、単位、単価、金額の表形式（Excelに貼り付けやすい形）
@@ -297,7 +297,7 @@ body{background:#fff!important; font-size:10.5pt;}
 ・備考：納期はご発注後10営業日。お支払条件は月末締め翌月末払い。
 
 # 今回の案件メモ
-</pre>
+【ここに「A社から依頼。標準部品Aを50個、納期は来月末、塗装オプションあり」などの今回の案件メモを入力】</pre>
 <div class="apg-row"><span class="apg-note">コピー後、お使いのAI画面に貼り付けて送信してください：</span><div class="apg-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Geminiを開く ↗</a></div></div>
 </div>
 </div>
@@ -465,9 +465,9 @@ body{background:#fff!important; font-size:10.5pt;}
 ・そのままGoogleスプレッドシートに貼り付けられる表形式で出力すること</pre>
 </div>
 <div><p class="apg-label">（B）NotebookLMでの検索・分析用質問チップ（ステップ4用）</p>
-<div class="apg-grid3"><div class="apg-card"><div><h4>トラブル初動調査</h4><p id="c3-chip-0">でが発生しました。過去の履歴から類似する事象をすべて抜き出し、①発生時期、②当時の原因、③とった対策、の3点で整理してください。</p></div>
+<div class="apg-grid3"><div class="apg-card"><div><h4>トラブル初動調査</h4><p id="c3-chip-0">【製品名】で【〇〇という不具合】が発生しました。過去の履歴から類似する事象をすべて抜き出し、①発生時期、②当時の原因、③とった対策、の3点で整理してください。</p></div>
 <button type="button" class="apg-btn apg-btn-soft" onclick="copyElementById('c3-chip-0', this)">コピー</button></div><div class="apg-card"><div><h4>再発防止・傾向分析</h4><p id="c3-chip-1">データ全体を見て、発生件数が多い不具合の傾向トップ3と、対策をとったにもかかわらず再発している問題があれば指摘してください。</p></div>
-<button type="button" class="apg-btn apg-btn-soft" onclick="copyElementById('c3-chip-1', this)">コピー</button></div><div class="apg-card"><div><h4>新人へのヒヤリハット共有</h4><p id="c3-chip-2">これからを担当する新人向けに、過去によく起きているミスと、作業前に必ず確認すべきチェックポイントを5つ作成してください。</p></div>
+<button type="button" class="apg-btn apg-btn-soft" onclick="copyElementById('c3-chip-1', this)">コピー</button></div><div class="apg-card"><div><h4>新人へのヒヤリハット共有</h4><p id="c3-chip-2">これから【〇〇工程】を担当する新人向けに、過去によく起きているミスと、作業前に必ず確認すべきチェックポイントを5つ作成してください。</p></div>
 <button type="button" class="apg-btn apg-btn-soft" onclick="copyElementById('c3-chip-2', this)">コピー</button></div></div></div>
 <div class="apg-row apg-row-top"><span class="apg-note">使用するツールを開く：</span><div class="apg-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a><a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLMを開く ↗</a></div></div>
 </div>
@@ -667,7 +667,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <div class="apg-row"><span class="apg-label">自動生成された指示文（プレビュー）</span>
 <button type="button" class="apg-btn apg-btn-dark" onclick="copyWithPiiCheck(5, 'c5-preview', this)">完成プロンプトをコピー</button></div>
 <pre id="c5-preview">あなたは優秀なセールスライター（または営業担当者）です。
-以下のとのトーンに合わせて、末尾のから魅力的な紹介文を作成してください。
+以下の【ターゲット設定】と【過去のお手本文章】のトーンに合わせて、末尾の【商品・物件メモ】から魅力的な紹介文を作成してください。
 
 # ターゲット設定
 共働きの子育てファミリー層（30代夫婦・小学生の子ども1人）。「家事の時短」と「通学・買い物の安心感」を重視している
@@ -684,7 +684,7 @@ body{background:#fff!important; font-size:10.5pt;}
 毎日の買い物と送り迎えがグッとラクになる、南向き3LDKの住まいです。大型スーパーまで徒歩3分、小学校も通学路が整備されていて安心。キッチンには食洗機を備え、共働きのご家庭でもゆとりのある夕食時間を過ごせます。
 
 # 商品・物件メモ（今回の素材）
-</pre>
+【ここに「築5年、南向き、駅徒歩7分、大型スーパー徒歩3分、食洗機付き」などのスペックメモを入力】</pre>
 <div class="apg-row"><span class="apg-note">コピー後、お使いのAI画面に貼り付けて送信してください：</span><div class="apg-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Geminiを開く ↗</a></div></div>
 </div>
 </div>
@@ -973,8 +973,8 @@ toastTimer = setTimeout(function () { toast.classList.remove("show");}, 2800);
 function buildCase1Prompt() {
 const rules = (customData.case1Rules || "").trim() || EMBEDDED_DEFAULT_DATA.case1Rules;
 const samples = (customData.case1Samples || "").trim() || EMBEDDED_DEFAULT_DATA.case1Samples;
-const memo = (customData.case1Memo || "").trim() || "";
-return "あなたは当社のベテラン営業事務担当者です。\n以下のとを参考に、末尾のから新しい見積書の「たたき台」を作成してください。\n\n# 出力形式\n・項目名、仕様・備考、数量、単位、単価、金額の表形式（Excelに貼り付けやすい形）\n・見積書の下部に記載する「備考・前提条件」の文章\n・条件が曖昧で確認が必要な点があれば「要確認事項」としてリストアップ\n\n# 単価・計算ルール\n" + rules + "\n\n# 過去のお手本見積書\n" + samples + "\n\n# 今回の案件メモ\n" + memo;
+const memo = (customData.case1Memo || "").trim() || "【ここに「A社から依頼。標準部品Aを50個、納期は来月末、塗装オプションあり」などの今回の案件メモを入力】";
+return "あなたは当社のベテラン営業事務担当者です。\n以下の【単価・計算ルール】と【過去のお手本見積書】を参考に、末尾の【今回の案件メモ】から新しい見積書の「たたき台」を作成してください。\n\n# 出力形式\n・項目名、仕様・備考、数量、単位、単価、金額の表形式（Excelに貼り付けやすい形）\n・見積書の下部に記載する「備考・前提条件」の文章\n・条件が曖昧で確認が必要な点があれば「要確認事項」としてリストアップ\n\n# 単価・計算ルール\n" + rules + "\n\n# 過去のお手本見積書\n" + samples + "\n\n# 今回の案件メモ\n" + memo;
 }
 function updateCase1Preview() {
 customData.case1Rules = document.getElementById("c1-rules").value;
@@ -989,8 +989,8 @@ function buildCase5Prompt() {
 const target = (customData.case5Target || "").trim() || EMBEDDED_DEFAULT_DATA.case5Target;
 const ngWords = (customData.case5NgWords || "").trim() || EMBEDDED_DEFAULT_DATA.case5NgWords;
 const samples = (customData.case5Samples || "").trim() || EMBEDDED_DEFAULT_DATA.case5Samples;
-const memo = (customData.case5Memo || "").trim() || "";
-return "あなたは優秀なセールスライター（または営業担当者）です。\n以下のとのトーンに合わせて、末尾のから魅力的な紹介文を作成してください。\n\n# ターゲット設定\n" + target + "\n\n# 出力ルール\n・切り口を変えた紹介文を「3パターン」作成すること（各200〜300文字程度）\n・冒頭の1行目は、ターゲットが思わず手を止めるキャッチコピーにすること\n・専門用語は噛み砕き、購入・入居後の「嬉しい生活シーン」が想像できるように書くこと\n・使用禁止ワード（誇大表現）：" + ngWords + "\n・メモに書かれていない事実の創作は禁止\n\n# 過去のお手本文章（自社のトーン見本）\n" + samples + "\n\n# 商品・物件メモ（今回の素材）\n" + memo;
+const memo = (customData.case5Memo || "").trim() || "【ここに「築5年、南向き、駅徒歩7分、大型スーパー徒歩3分、食洗機付き」などのスペックメモを入力】";
+return "あなたは優秀なセールスライター（または営業担当者）です。\n以下の【ターゲット設定】と【過去のお手本文章】のトーンに合わせて、末尾の【商品・物件メモ】から魅力的な紹介文を作成してください。\n\n# ターゲット設定\n" + target + "\n\n# 出力ルール\n・切り口を変えた紹介文を「3パターン」作成すること（各200〜300文字程度）\n・冒頭の1行目は、ターゲットが思わず手を止めるキャッチコピーにすること\n・専門用語は噛み砕き、購入・入居後の「嬉しい生活シーン」が想像できるように書くこと\n・使用禁止ワード（誇大表現）：" + ngWords + "\n・メモに書かれていない事実の創作は禁止\n\n# 過去のお手本文章（自社のトーン見本）\n" + samples + "\n\n# 商品・物件メモ（今回の素材）\n" + memo;
 }
 function updateCase5Preview() {
 customData.case5Target = document.getElementById("c5-target").value;
