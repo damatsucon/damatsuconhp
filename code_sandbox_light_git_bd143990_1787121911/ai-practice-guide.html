@@ -48,7 +48,6 @@ gtag('js', new Date());
 .apg-progress.apg-row{margin:0;}
 .apg-bar{height:6px; margin-top:8px; border-radius:99px; background:var(--bg-deep); overflow:hidden;}
 #total-progress-bar{height:100%; width:0; background:var(--green); transition:width.3s;}
-.apg-caution{margin-top:20px; max-width:880px; padding:16px 20px; border:1px solid #e3cf9f; border-radius:14px; background:#fbf6e9; font-size:14.5px; line-height:1.85;}
 .apg-tabs{position:sticky; top:0; z-index:20; margin:34px 0 8px; padding:10px 0; background:rgba(241,244,242,.96); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
 .apg-tabs-in{display:flex; gap:8px; min-width:max-content;}
 .apg-tab{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line-strong); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:14.5px; font-weight:700; white-space:nowrap; cursor:pointer;}
@@ -143,7 +142,6 @@ body{background:#fff!important; font-size:10.5pt;}
 }
 /* ===== DESIGN.md による上書き 2026-12-11：AIっぽい部品を引き、コラムと同じ「読み物」にする ===== */
 .apg-progress,.apg-badge,.apg-check{display:none!important;}
-.apg-caution{background:none; border:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0; padding:14px 0;}
 .apg-tabs{background:var(--bg); padding:12px 0;}
 .apg-tabs-in{gap:0 4px; align-items:center;}
 .apg-tab{border:0; background:none; border-radius:0; padding:10px; font-weight:400; color:var(--ink-soft); min-height:44px;}
@@ -209,10 +207,9 @@ body{background:#fff!important; font-size:10.5pt;}
 <div class="apg-hero">
 <span class="eyebrow">社内共有ガイドブック｜非エンジニア向け実践編</span>
 <h1 class="page-h1">中小企業のための<br />AI活用実践ガイド</h1>
-<p class="apg-lead">高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールだけで「明日から現場で試せる」5つの業務改善ステップをまとめました。</p>
+<p class="apg-lead">高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールだけで「明日から現場で試せる」5つの業務改善ステップをまとめました。試すときは、顧客名や社外秘の数字は「A社」などに置き換えてからAIに入力してください。</p>
 <p class="apg-byline">作成：松田周司（中小企業診断士／ダーマツコンサルティング）</p>
 </div>
-<div class="apg-caution"><strong>使う前に：</strong>無料版のAIを使う際は、入力データが学習に再利用されるのを防ぐため、<strong>顧客名・担当者名・電話番号などの固有名詞は必ず「A社」「担当者B」のように伏字へ置き換えて</strong>入力してください（実名データを扱う場合は法人向け有料プランをご利用ください）。</div>
 <div class="apg-tabs no-print"><div class="apg-tabs-in" role="tablist" aria-label="事例の切り替え"><button type="button" class="apg-tab" role="tab" id="tab-case-1" aria-controls="case-1" aria-selected="true" aria-label="事例1：見積書の「たたき台」作成" tabindex="0">1. 見積書</button><button type="button" class="apg-tab" role="tab" id="tab-case-2" aria-controls="case-2" aria-selected="false" aria-label="事例2：社内マニュアル・規定のチャット検索" tabindex="-1">2. マニュアル検索</button><button type="button" class="apg-tab" role="tab" id="tab-case-3" aria-controls="case-3" aria-selected="false" aria-label="事例3：過去のクレーム・不具合履歴の検索" tabindex="-1">3. クレーム履歴</button><button type="button" class="apg-tab" role="tab" id="tab-case-4" aria-controls="case-4" aria-selected="false" aria-label="事例4：会議・商談の録音と議事録要約" tabindex="-1">4. 議事録</button><button type="button" class="apg-tab" role="tab" id="tab-case-5" aria-controls="case-5" aria-selected="false" aria-label="事例5：商品・物件などの紹介文の生成" tabindex="-1">5. 紹介文</button></div></div>
 <article class="apg-case" id="case-1" role="tabpanel" aria-labelledby="tab-case-1" tabindex="0">
 <section class="apg-case-head">
