@@ -1147,6 +1147,12 @@
     #news{padding-top:72px;}
     #news .news{border-top:0; padding-top:0;}
     @media (max-width: 860px){ #news{padding-top:48px;} }
+    /* 2026-12-11 入口のカードに、自前の道具（実践ガイド・ダッシュボード）を1つずつ */
+    .door-tool{display:block; margin:22px 0 26px; padding:16px 0 16px 18px; border-left:3px solid var(--c, var(--green)); color:var(--ink);}
+    .door-tool-k{display:block; font-size:12.5px; font-weight:700; color:var(--c, var(--green));}
+    .door-tool-t{display:block; font-family:var(--serif); font-size:21px; font-weight:700; line-height:1.4; margin:2px 0 4px;}
+    .door-tool-d{display:block; font-size:14px; line-height:1.7; color:var(--ink-soft);}
+    .door-tool:hover .door-tool-t{text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;}
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1288,6 +1294,7 @@
               <li><a href="/cases">支援事例（会社名は伏せています）</a></li>
               <li><a href="/faq#faq-owner">料金・進め方などのよくある質問</a></li>
             </ul>
+            <a class="door-tool" href="/ai-practice-guide"><span class="door-tool-k">社内で使える手引き</span><span class="door-tool-t">AI活用実践ガイド</span><span class="door-tool-d">見積書のたたき台、社内マニュアル探しなど5つの事例を、社内で試す手順と指示文つきで</span></a>
             <a class="btn btn-primary door-btn" href="/keieisha">経営者の方へのご案内を見る</a>
           </article>
 
@@ -1300,6 +1307,7 @@
               <li><a href="/hattatsu">経営発達支援計画の事業支援</a></li>
               <li><a href="/training">講演・研修テーマ</a></li>
             </ul>
+            <a class="door-tool" href="/seminar-dashboard"><span class="door-tool-k">企画の材料に</span><span class="door-tool-t">セミナー動向ダッシュボード</span><span class="door-tool-d">全国の支援機関のセミナーを集計し、地域ごとの傾向と来年度の企画候補を見られます</span></a>
             <a class="door-more" href="/shienkikan">支援機関の皆様へのご案内を見る</a>
           </article>
 
