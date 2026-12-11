@@ -1133,12 +1133,12 @@
     .hero-mark-frame{aspect-ratio:4 / 3; display:flex; align-items:center; justify-content:center;}
     .hero-mark{height:100%; width:auto; overflow:visible;}
     .hero-mark path{fill:none; stroke:var(--green); stroke-width:113; stroke-dasharray:1; stroke-dashoffset:0;}
-    .hm-star{fill:#c9a227; transform-box:view-box; transform-origin:1290px 560px; transform:scale(1.2);}
+    .hm-star{fill:#d4af37; transform-box:view-box; transform-origin:1423px 378px;}
     .js .hero-mark path{stroke-dashoffset:1; animation:hmDraw 2.6s cubic-bezier(.45,.05,.25,1) .3s forwards;}
     .js .hm-star{opacity:0; transform:scale(.6); animation:hmStar .8s ease 2.7s forwards;}
     @keyframes hmDraw{to{stroke-dashoffset:0;}}
-    @keyframes hmStar{to{opacity:1; transform:scale(1.2);}}
-    @media (prefers-reduced-motion: reduce){ .js .hero-mark path{animation:none; stroke-dashoffset:0;} .js .hm-star{animation:none; opacity:1; transform:scale(1.2);} }
+    @keyframes hmStar{to{opacity:1; transform:scale(1);}}
+    @media (prefers-reduced-motion: reduce){ .js .hero-mark path{animation:none; stroke-dashoffset:0;} .js .hm-star{animation:none; opacity:1; transform:none;} }
     .hero-brand figcaption strong{font-family:var(--sans); letter-spacing:.02em;}
     @media (max-width: 860px){ .hero-mark-frame{aspect-ratio:auto; height:240px;} }
     /* 下の帯のDは、最初の画面と続くので外す */
@@ -1193,7 +1193,7 @@
         </div>
 
         <figure class="hero-figure hero-brand">
-          <div class="hero-mark-frame"><svg class="hero-mark" viewBox="500 290 1000 1090" role="img" aria-label="ダーマツコンサルティングのロゴマーク"><path pathLength="1" d="M615.5 1115V627.5H1031.5A140 140 0 0 1 1171.5 767.5V920.5A140 140 0 0 1 1031.5 1060.5H830.5V403.5H1034A350 350 0 0 1 1384 753.5V914A350 350 0 0 1 1034 1264H559"/><polygon class="hm-star" points="1290.0,470.0 1297.7,541.5 1325.4,524.6 1308.5,552.3 1380.0,560.0 1308.5,567.7 1325.4,595.4 1297.7,578.5 1290.0,650.0 1282.3,578.5 1254.6,595.4 1271.5,567.7 1200.0,560.0 1271.5,552.3 1254.6,524.6 1282.3,541.5"/></svg></div>
+          <div class="hero-mark-frame"><svg class="hero-mark" viewBox="500 200 1100 1180" role="img" aria-label="ダーマツコンサルティングのロゴマーク"><path pathLength="1" d="M615.5 1115V627.5H1031.5A140 140 0 0 1 1171.5 767.5V920.5A140 140 0 0 1 1031.5 1060.5H830.5V403.5H1034A350 350 0 0 1 1384 753.5V914A350 350 0 0 1 1034 1264H559"/><polygon class="hm-star" points="1422.8,221.6 1435.9,346.6 1483.7,317.4 1454.6,365.2 1579.5,378.4 1454.6,391.6 1483.7,439.4 1435.9,410.2 1422.8,535.1 1409.6,410.2 1361.8,439.4 1390.9,391.6 1266.0,378.4 1390.9,365.2 1361.8,317.4 1409.6,346.6"/></svg></div>
           <figcaption><strong>DA-MATSU consulting</strong><span>代表　松田 周司</span><a href="/profile" class="hero-photo-more">プロフィールを見る</a></figcaption>
         </figure>
       </div>
