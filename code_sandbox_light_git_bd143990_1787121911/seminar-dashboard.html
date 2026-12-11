@@ -41,7 +41,10 @@
   <link rel="stylesheet" href="css/seminar-dashboard.css?v=20261211" />
   <style>
 .seminar-dashboard .sd-tbl-wrap{overflow-x:auto;margin:10px 0 12px}
-.seminar-dashboard .sd-tbl{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+.seminar-dashboard .sd-tbl{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;table-layout:auto}
+.seminar-dashboard .sd-tbl thead th:nth-child(n){width:auto;letter-spacing:0;padding:7px 10px}
+.seminar-dashboard .sd-tbl thead th:nth-child(-n+3):not(:last-child){width:1%;white-space:nowrap;padding-right:24px}
+@media(max-width:760px){.seminar-dashboard .sd-tbl{display:table;width:100%;font-size:13px}.seminar-dashboard .sd-tbl thead{display:table-header-group}.seminar-dashboard .sd-tbl tbody{display:table-row-group;width:auto}.seminar-dashboard .sd-tbl tr{display:table-row;width:auto;padding:0}.seminar-dashboard .sd-tbl th,.seminar-dashboard .sd-tbl td{display:table-cell;width:auto;padding:7px 8px;border-bottom:1px solid var(--border)}.seminar-dashboard .sd-tbl thead th:nth-child(n){padding:7px 8px}.seminar-dashboard .sd-tbl thead th:nth-child(-n+3):not(:last-child){padding-right:12px}}
 .seminar-dashboard .sd-tbl caption{text-align:left;font-weight:700;font-size:13px;padding:0 0 6px}
 .seminar-dashboard .sd-tbl th,.seminar-dashboard .sd-tbl td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
 .seminar-dashboard .sd-tbl tbody th{white-space:nowrap}
