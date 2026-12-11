@@ -1103,6 +1103,24 @@
       .fm-etc li a{min-height:48px; font-size:14px; color:var(--ink); border-bottom:1px solid var(--line);}
     }
     /* ----- フッター ここまで ----- */
+    /* ===== 2026-12-11 トップの「型のくり返し」を崩す ===== */
+    /* 支援事例：同じ形のカード4枚 → 業種と題名の一覧 */
+    .cases-teaser{display:block; border-top:1px solid var(--ink);}
+    .cases-teaser a{display:grid; grid-template-columns:200px 1fr; gap:6px 24px; align-items:baseline; padding:18px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; color:var(--ink);}
+    .cases-teaser a:hover{background:none;}
+    .cases-teaser a:hover .ttl{text-decoration:underline; text-underline-offset:5px; color:var(--green);}
+    .cases-teaser .ind{font-size:14px; font-weight:400; letter-spacing:0; color:var(--ink-soft);}
+    .cases-teaser .ttl{font-size:20px;}
+    @media (max-width: 1080px){ .cases-teaser{display:block;} }
+    @media (max-width: 860px){ .cases-teaser a{grid-template-columns:1fr; gap:2px;} }
+    /* 道具と資料の一行（新聞の索引のような控えめな文字） */
+    .tools-line{grid-column:2; margin-top:22px; font-size:14.5px; line-height:1.9; color:var(--ink-soft);}
+    .tools-k{font-weight:700; color:var(--ink);}
+    .tools-line a{display:inline-block; min-height:44px; line-height:44px; color:var(--ink); text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:4px;}
+    .tools-line a:hover{color:var(--green); text-decoration-color:currentColor;}
+    .statement .intro-message, .news-list .news-lead .news-t{word-break:auto-phrase; text-wrap:balance;}
+    .tools-sep{margin:0 8px; color:var(--line-strong);}
+    @media (max-width: 860px){ .tools-line{grid-column:1;} }
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1165,7 +1183,7 @@
       <div class="wrap feature-band">
         <div>
           <span class="eyebrow-f">ご案内　研修内製化支援</span>
-          <h2 id="feature-h">社内の知恵を、<br>自分たちで教えられる会社に。<small>研修内製化支援</small></h2>
+          <h2 id="feature-h">ベテランのやり方を<br>社内の研修にする<small>研修内製化支援</small></h2>
           <p>ベテランのやり方を、社内研修・勉強会として教えられる形に。研修のゴールから構成・ワーク・教材・社内講師の台本までを一緒に設計し、次の回から貴社だけで実施できる状態をつくります。</p>
           <a class="btn btn-light" href="/naisei">研修内製化支援を詳しく見る</a>
         </div>
@@ -1191,7 +1209,7 @@
     <section class="section section-tight">
       <div class="wrap">
         <div class="statement">
-          <p class="intro-message">“よくある正解”を押しつけるのではなく、<br>その会社らしい前進のしかたを一緒に見つける。</p>
+          <p class="intro-message">ある商工会議所の創業塾は、10年続けて担当しています。商工会議所の新入社員研修も、10年続けました。</p>
           <div class="intro-side">
             <p>業種も、規模も、経営者ごとの考え方も、会社によって様々です。抱えている事情も、無理なく進められるペースも一社ごとに違うからこそ、支援の切り口や進め方そのものを、その都度あらためて設計しています。</p>
           </div>
@@ -1226,6 +1244,7 @@
             <li><a href="/column-yakusoku"><span class="news-d">2026.11.27</span><span class="news-c">コラム</span><span class="news-t">付加価値4％・賃上げ3.5％は「約束」である ― 補助金の要件を、経営計画として読む</span></a></li>
             <li><a href="/column-shinmono"><span class="news-d">2026.11.26</span><span class="news-c">コラム</span><span class="news-t">「ものづくり補助金」は、名前も中身も変わった ― 統合で変わった「枠選び」の考え方</span></a></li>
           </ul>
+          <p class="tools-line"><span class="tools-k">道具と資料：</span><a href="/seminar-dashboard">セミナー動向ダッシュボード</a><span class="tools-sep">｜</span><a href="/column-yakusoku-sim">付加価値・賃上げシミュレーター</a><span class="tools-sep">｜</span><a href="/kasuhara-templates">カスハラ対応の雛形セット</a><span class="tools-sep">｜</span><a href="/ai-practice-guide">AI活用実践ガイド</a></p>
         </div>
       </div>
     </section>
@@ -1234,10 +1253,8 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">プロフィール</span>
-            <h2>経営の話を、<br>現場の言葉で。</h2>
+            <h2>プロフィール</h2>
           </div>
-          <p>独立から約30年。経歴、仕事観、主な登壇先と実績、著書・論文は、プロフィールのページにまとめています。</p>
         </div>
 
         <div class="profile-grid">
@@ -1247,8 +1264,8 @@
 
           <div class="profile-copy reveal">
             <div class="message-box">
-              <h3>現場と、学びの両方の言葉で。</h3>
-              <p>中小企業の現場での実務経験、大学院で学んだ経営理論、そして教育の場での指導経験。三つの視点を行き来しながら、目の前の会社に合った言葉で経営を語ることを心がけています。</p>
+              <h3>理論は、現場の言葉に直して使う</h3>
+              <p>独立から約30年、中小企業の現場で仕事をしてきました。岡山大学大学院でMBAを取り、2015年からは岡山理科大学で教えています。教科書の言葉はそのままでは現場で使えないので、目の前の会社の言葉に直して話すようにしています。</p>
             </div>
 
             <p><a class="btn btn-secondary" href="/profile">仕事観・実績・著書など、詳しいプロフィール</a></p>
@@ -1344,7 +1361,6 @@
           <div>
             <h2>支援事例</h2>
           </div>
-          <p>業種も課題もさまざまな中小企業と、これまでご一緒してきた事例の一部をご紹介します。</p>
         </div>
         <div class="cases-teaser reveal">
           <a href="/cases#case1"><span class="ind">飲食店</span><span class="ttl">資金繰り悪化からの経営改善計画づくり</span></a>
