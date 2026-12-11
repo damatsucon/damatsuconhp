@@ -1121,6 +1121,14 @@
     .statement .intro-message, .news-list .news-lead .news-t{word-break:auto-phrase; text-wrap:balance;}
     .tools-sep{margin:0 8px; color:var(--line-strong);}
     @media (max-width: 860px){ .tools-line{grid-column:1;} }
+    /* 2026-12-11 帯のイラストをやめ、手元に残るものを文字の一覧で見せる */
+    .fb-list-t{font-size:14px; font-weight:700; color:var(--accent-soft); margin:0 0 6px;}
+    .fb-list dl{margin:0; border-top:1px solid rgba(255,255,255,.32);}
+    .fb-list dl div{display:grid; grid-template-columns:9em 1fr; gap:4px 20px; align-items:baseline; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.16);}
+    .fb-list dt{font-family:var(--serif); font-size:20px; font-weight:700; color:#fff;}
+    .fb-list dd{margin:0; font-size:14.5px; color:rgba(255,255,255,.74);}
+    .fb-list-f{margin-top:16px; font-size:14px; color:rgba(255,255,255,.82);}
+    @media (max-width: 860px){ .fb-list dl div{grid-template-columns:1fr; gap:2px;} }
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1187,19 +1195,15 @@
           <p>ベテランのやり方を、社内研修・勉強会として教えられる形に。研修のゴールから構成・ワーク・教材・社内講師の台本までを一緒に設計し、次の回から貴社だけで実施できる状態をつくります。</p>
           <a class="btn btn-light" href="/naisei">研修内製化支援を詳しく見る</a>
         </div>
-        <div class="fb-vis fb-docs">
-          <p class="fb-docs-t">研修のあと、貴社の手元に残るもの</p>
-          <ul class="fb-stack">
-            <li class="fb-doc fb-doc-1"><span class="fb-doc-k">講師役の台本</span><span class="fb-doc-body fb-script" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-            <li class="fb-doc fb-doc-2"><span class="fb-doc-k">ワークシート</span><span class="fb-doc-body fb-sheet" aria-hidden="true"><i></i><i></i><i></i></span></li>
-            <li class="fb-doc fb-doc-3"><span class="fb-doc-k">タイムテーブル</span><span class="fb-doc-body fb-table" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-            <li class="fb-doc fb-doc-4"><span class="fb-doc-k">スライド</span><span class="fb-doc-body fb-slide" aria-hidden="true"><i></i></span></li>
-          </ul>
-          <ol class="fb-flow">
-            <li><b>設計</b>一緒に</li>
-            <li><b>初回</b>立ち会い</li>
-            <li><b>次の回から</b>貴社だけで</li>
-          </ol>
+        <div class="fb-list">
+          <p class="fb-list-t">研修のあと、貴社の手元に残るもの</p>
+          <dl>
+            <div><dt>講師役の台本</dt><dd>話す内容と問いかけを、そのまま読める形で</dd></div>
+            <div><dt>ワークシート</dt><dd>受講者が書き込むワークの用紙</dd></div>
+            <div><dt>タイムテーブル</dt><dd>何分で何をするかの進行表</dd></div>
+            <div><dt>スライド</dt><dd>映して見せる資料</dd></div>
+          </dl>
+          <p class="fb-list-f">設計は一緒に／初回は立ち会い／次の回から貴社だけで</p>
         </div>
       </div>
     </section>
