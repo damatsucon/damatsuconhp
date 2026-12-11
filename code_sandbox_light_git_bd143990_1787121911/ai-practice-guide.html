@@ -126,9 +126,17 @@ gtag('js', new Date());
 .apg-toc-e{font-size:13.5px; color:var(--ink-soft);}
 .apg-toc-ref{margin-top:12px; padding-top:14px; border-top:1px solid var(--line-strong); font-size:14px;}
 .apg-toc-ref a{color:var(--ink);}
+.apg-toc{scroll-margin-top:96px;}
+.apg-toc li a:hover,.apg-toc li a:hover span{text-decoration:none;}
+.apg-toc li a:hover .apg-toc-t{text-decoration:underline;}
+.apg-toc-hint{font-weight:400; font-size:13px; color:var(--ink-soft);}
+.apg-toc li a{position:relative;}
+.apg-toc li a[aria-current="true"] .apg-toc-t{color:var(--green);}
+.apg-toc li a[aria-current="true"]::before{content:""; position:absolute; left:-26px; top:10px; bottom:10px; width:4px; background:var(--green); border-radius:2px;}
 .apg-back{margin-top:22px; text-align:right; font-size:13.5px;}
 .apg-back a{color:var(--ink-soft);}
 .apg-case + .apg-case{margin-top:40px;}
+.apg-tabs-on .apg-case + .apg-case{margin-top:36px;}
 .apg-co{padding-top:40px; border-top:3px double var(--line-strong);}
 .apg-co-k{font-size:13px; letter-spacing:.1em; color:var(--ink-soft);}
 .apg-co{max-width:880px; margin:64px auto 0;}
@@ -227,7 +235,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <p class="apg-byline">作成：松田周司（中小企業診断士／ダーマツコンサルティング）</p>
 </div>
 <nav class="apg-toc no-print" id="apg-toc" aria-label="このガイドの目次">
-<p class="apg-toc-h">目次</p>
+<p class="apg-toc-h">目次<span class="apg-toc-hint">　読みたい事例を選ぶと、下に表示されます</span></p>
 <ol><li><a href="#case-1"><span class="apg-toc-n">事例1</span><span class="apg-toc-t">見積書の「たたき台」作成</span><span class="apg-toc-e">1件40〜60分 → 15分に短縮</span></a></li><li><a href="#case-2"><span class="apg-toc-n">事例2</span><span class="apg-toc-t">社内マニュアル・規定のチャット検索</span><span class="apg-toc-e">ベテラン社員への質問を40%削減</span></a></li><li><a href="#case-3"><span class="apg-toc-n">事例3</span><span class="apg-toc-t">過去のクレーム・不具合履歴の検索</span><span class="apg-toc-e">原因・対策の検索時間が30分 → 2分に短縮</span></a></li><li><a href="#case-4"><span class="apg-toc-n">事例4</span><span class="apg-toc-t">会議・商談の録音と議事録要約（専用ツール不要）</span><span class="apg-toc-e">事後1時間の議事録作成をゼロに</span></a></li><li><a href="#case-5"><span class="apg-toc-n">事例5</span><span class="apg-toc-t">商品・物件などの紹介文の生成</span><span class="apg-toc-e">1件20分 → 5分に短縮・品質を均一化</span></a></li></ol>
 <p class="apg-toc-ref"><a href="#apg-co">参考：実際に取り組んでいる中小企業（6社）</a></p>
 </nav>
@@ -601,66 +609,40 @@ body{background:#fff!important; font-size:10.5pt;}
   </script>
   <script src="/js/logo-story.js?v=20261206b" defer></script>
 <script>
-// ---- 事例タブ切り替え（本文はHTML内に残し、表示だけを切り替える） ----
-function activateCaseTab(caseId, focusTab) {
+// ---- 目次で事例を切り替える（本文はHTML内に残し、表示だけを切り替える。JSなしでは全事例を縦に表示） ----
+function showCase(caseId) {
 for (let id = 1; id <= 5; id++) {
 const panel = document.getElementById("case-" + id);
-const tab = document.getElementById("tab-case-" + id);
 if (panel) panel.classList.toggle("apg-active", id === caseId);
-if (tab) {
-tab.setAttribute("aria-selected", id === caseId ? "true" : "false");
-tab.tabIndex = id === caseId ? 0 : -1;
-}
-}
-if (focusTab) {
-const tab = document.getElementById("tab-case-" + caseId);
-if (tab) tab.focus();
+const link = document.querySelector('.apg-toc a[href="#case-' + id + '"]');
+if (link) { if (id === caseId) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current"); }
 }
 }
 function caseIdFromHash() {
-const hash = (location.hash || "").replace(/^#/, "");
-if (!hash) return null;
-const m = hash.match(/^case-([1-5])$/);
-if (m) return parseInt(m[1], 10);
-const el = document.getElementById(hash);
-if (el) {
-const panel = el.closest ? el.closest(".apg-case") : null;
-if (panel) {
-const mm = panel.id.match(/^case-([1-5])$/);
-if (mm) return parseInt(mm[1], 10);
+const m = (location.hash || "").match(/^#case-([1-5])$/);
+return m ? parseInt(m[1], 10) : null;
 }
-}
-return null;
-}
-function initCaseTabs() {
-const tabs = Array.prototype.slice.call(document.querySelectorAll(".apg-tab"));
-if (!tabs.length) return;
+function initCaseSwitch() {
+const links = Array.prototype.slice.call(document.querySelectorAll('.apg-toc a[href^="#case-"]'));
+if (!links.length) return;
 document.documentElement.classList.add("apg-tabs-on");
-activateCaseTab(caseIdFromHash() || 1, false);
-tabs.forEach(function (tab, idx) {
-tab.addEventListener("click", function () {
-const caseId = idx + 1;
-activateCaseTab(caseId, false);
-try { history.replaceState(null, "", "#case-" + caseId); } catch (e) {}
-});
-tab.addEventListener("keydown", function (e) {
-let next = null;
-if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
-else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
-else if (e.key === "Home") next = 0;
-else if (e.key === "End") next = tabs.length - 1;
-if (next !== null) {
+showCase(caseIdFromHash() || 1);
+links.forEach(function (a) {
+a.addEventListener("click", function (e) {
 e.preventDefault();
-activateCaseTab(next + 1, true);
-try { history.replaceState(null, "", "#case-" + (next + 1)); } catch (err) {}
-}
+const caseId = parseInt(a.getAttribute("href").replace("#case-", ""), 10);
+showCase(caseId);
+try { history.replaceState(null, "", "#case-" + caseId); } catch (err) {}
+const panel = document.getElementById("case-" + caseId);
+if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 });
 window.addEventListener("hashchange", function () {
 const caseId = caseIdFromHash();
-if (caseId) activateCaseTab(caseId, false);
+if (caseId) showCase(caseId);
 });
 }
+document.addEventListener("DOMContentLoaded", initCaseSwitch);
 
 </script>
 </body>
