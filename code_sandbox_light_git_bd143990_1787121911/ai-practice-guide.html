@@ -116,6 +116,17 @@ gtag('js', new Date());
 .apg-admin{max-width:880px; margin:52px auto 0; border:1px solid var(--line); border-radius:16px; background:#fff; overflow:hidden;}
 .apg-admin summary{padding:16px 20px; cursor:pointer; font-weight:700; color:var(--green);}
 .apg-admin-body{display:grid; gap:14px; padding:4px 20px 20px; border-top:1px solid var(--line); font-size:14px; line-height:1.85; color:var(--ink-soft);}
+.apg-co{max-width:880px; margin:64px auto 0;}
+.apg-co h2{font-family:var(--serif); font-size:24px; line-height:1.5;}
+.apg-co-lead{margin-top:12px; font-size:15px; line-height:1.95; color:var(--ink-soft);}
+.apg-co ol{list-style:none; margin:20px 0 0; padding:0;}
+.apg-co li{padding:22px 0; border-top:1px solid var(--line);}
+.apg-co li:last-child{border-bottom:1px solid var(--line);}
+.apg-co h3{font-size:17px; line-height:1.6;}
+.apg-co-meta{display:block; margin-top:2px; font-size:13.5px; font-weight:400; color:var(--ink-soft);}
+.apg-co p{margin-top:10px; font-size:15px; line-height:1.95;}
+.apg-co-src{font-size:13px !important; color:var(--ink-soft);}
+.apg-co-src a{color:inherit; text-decoration:underline; text-underline-offset:3px;}
 .apg-print{max-width:880px; margin:40px auto 0; text-align:center;}
 @media (max-width:760px){
 .apg-meta,.apg-grid2,.apg-grid3{grid-template-columns:1fr;}
@@ -497,7 +508,19 @@ body{background:#fff!important; font-size:10.5pt;}
 <ul><li><strong>「禁止ワード（NG表現）」をプロンプトに入れておく：</strong>不動産業界の広告ルールや薬機法・景品表示法など、業界特有のNGワードがある場合は、出力ルールに「使用禁止ワード：最高、抜群、格安、駅近（徒歩〇分と明記）」と書き加えておくと確認の手間が減ります。</li><li><strong>写真の特徴もメモに1行足す：</strong>「リビングの日当たりがかなり良い」「パッケージに高級感がある」など、現場担当者が目で見て感じた一言をメモに足すだけで文章の説得力が一気に上がります。</li></ul>
 </section>
 </article>
-<div class="apg-print no-print"><button type="button" class="apg-btn" onclick="window.print()">5つの事例をまとめて印刷する</button></div>
+<section class="apg-co" aria-labelledby="apg-co-h">
+<h2 id="apg-co-h">実際に取り組んでいる中小企業</h2>
+<p class="apg-co-lead">公的機関の事例集や白書などで紹介されている、身近な道具からAI活用を進めた中小企業です。数字は各出典の記載によります。</p>
+<ol>
+<li><h3>岩本工業株式会社<span class="apg-co-meta">静岡市・製造業</span></h3><p>ChatGPTとExcelのマクロ（VBA）を使い、加工指示に使う3種類の帳票と在庫データの作成をつなげて自動化しました。使い慣れたExcelの中で、書類づくりの手間を減らした例です。</p><p class="apg-co-src">出典：<a href="https://www.city.shizuoka.lg.jp/s2746/s013073.html" target="_blank" rel="noopener">静岡市「令和6年度 中小企業等DX支援事業」事例</a></p></li>
+<li><h3>松蘭書道教室<span class="apg-co-meta">静岡市・書道教室</span></h3><p>ChatGPT、Zapier、Google Apps Scriptなどを組み合わせ、Gmailに届いた予約をGoogleカレンダーへ自動で登録する仕組みを作りました。問い合わせの管理も一か所にまとめています。</p><p class="apg-co-src">出典：<a href="https://www.city.shizuoka.lg.jp/s2746/s013073.html" target="_blank" rel="noopener">静岡市「令和6年度 中小企業等DX支援事業」事例</a></p></li>
+<li><h3>岡田研磨株式会社<span class="apg-co-meta">石川県津幡町・建設機械部品の製造</span></h3><p>検査成績書などが紙で管理され、探すのに時間がかかっていました。市販の業務管理システムは合わず、プログラミング経験のない専務がAIに日本語で指示して業務アプリを自作しました。約20種類のアプリが動き、紙は月5,600枚、会社全体の労働時間は月330時間減ったとされています。</p><p class="apg-co-src">出典：<a href="https://j-net21.smrj.go.jp/special/dx/20250731.html" target="_blank" rel="noopener">J-Net21（中小企業基盤整備機構、2025年7月31日）</a></p></li>
+<li><h3>プーラビダ株式会社<span class="apg-co-meta">北九州市・訪問看護</span></h3><p>社内にIT人材がいない中、社長がGoogle Workspaceの使い方を独学で覚え、事務担当の社員に伝えていきました。生成AI「Gemini」を使い、利用者1人あたり1時間以上かかっていた月末の報告書づくりを約9割短縮しています。離職率は83.3%から7.7%に下がり、経済産業省の「DXセレクション2026」でグランプリに選ばれました。</p><p class="apg-co-src">出典：<a href="https://j-net21.smrj.go.jp/special/dx/20260918.html" target="_blank" rel="noopener">J-Net21（2026年9月18日）</a>、<a href="https://www.meti.go.jp/policy/it_policy/investment/dx-selection/dx-selection.html" target="_blank" rel="noopener">経済産業省「DXセレクション」</a></p></li>
+<li><h3>アイニコグループ株式会社<span class="apg-co-meta">奈良県・京都府南部・住宅、介護、保育など</span></h3><p>AIツールは入れていたものの、社員それぞれの使い方にとどまっていました。そこで全10事業部から2名ほど、計21名を集め、週1回1時間ほどの勉強会と、3か月・6か月・12か月の成果共有を節目にした1年間のプロジェクトを行いました。ルールは「個人情報を入力しない」「学習に使わせない設定をする」の最低限にとどめ、全社で年間2,247時間の削減を報告しています。</p><p class="apg-co-src">出典：<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121320.html" target="_blank" rel="noopener">総務省『令和8年版 情報通信白書』</a></p></li>
+<li><h3>株式会社川六<span class="apg-co-meta">高松市・ビジネスホテル</span></h3><p>2014年からDXに取り組み、毎月の改善会議を続けてきました。経理の自動化や生成AI（社内資料から答えるRAG）の活用などを「川六モデル」としてまとめ、業績の振るわないホテルの立て直しに生かしています。累計で3万4,169時間の業務を削減し、「DXセレクション2026」の優良事例に選ばれました。</p><p class="apg-co-src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000003.000183799.html" target="_blank" rel="noopener">同社プレスリリース（2026年5月）</a>、<a href="https://www.itmedia.co.jp/business/articles/2607/28/news017.html" target="_blank" rel="noopener">ITmedia ビジネスオンライン（2026年7月28日）</a></p></li>
+</ol>
+</section>
+<div class="apg-print no-print"><button type="button" class="apg-btn" onclick="window.print()">このガイドを印刷する</button></div>
 </div>
 </section>
 </main>
