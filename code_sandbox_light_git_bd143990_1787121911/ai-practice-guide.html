@@ -115,6 +115,22 @@ gtag('js', new Date());
 .apg-admin{max-width:880px; margin:52px auto 0; border:1px solid var(--line); border-radius:16px; background:#fff; overflow:hidden;}
 .apg-admin summary{padding:16px 20px; cursor:pointer; font-weight:700; color:var(--green);}
 .apg-admin-body{display:grid; gap:14px; padding:4px 20px 20px; border-top:1px solid var(--line); font-size:14px; line-height:1.85; color:var(--ink-soft);}
+.apg-toc{max-width:880px; margin:34px auto 0; padding:22px 26px; background:#fff; border:1px solid var(--line); border-radius:14px;}
+.apg-toc-h{font-weight:700; font-size:15px;}
+.apg-toc ol{list-style:none; margin:10px 0 0; padding:0;}
+.apg-toc li + li{border-top:1px solid var(--line);}
+.apg-toc li a{display:grid; grid-template-columns:4.2em 1fr; gap:2px 10px; padding:12px 0; color:var(--ink); text-decoration:none;}
+.apg-toc li a:hover .apg-toc-t{text-decoration:underline; text-underline-offset:4px;}
+.apg-toc-n{grid-row:span 2; font-size:13px; color:var(--ink-soft); padding-top:2px;}
+.apg-toc-t{font-weight:700; font-size:15.5px; line-height:1.6;}
+.apg-toc-e{font-size:13.5px; color:var(--ink-soft);}
+.apg-toc-ref{margin-top:12px; padding-top:14px; border-top:1px solid var(--line-strong); font-size:14px;}
+.apg-toc-ref a{color:var(--ink);}
+.apg-back{margin-top:22px; text-align:right; font-size:13.5px;}
+.apg-back a{color:var(--ink-soft);}
+.apg-case + .apg-case{margin-top:40px;}
+.apg-co{padding-top:40px; border-top:3px double var(--line-strong);}
+.apg-co-k{font-size:13px; letter-spacing:.1em; color:var(--ink-soft);}
 .apg-co{max-width:880px; margin:64px auto 0;}
 .apg-co h2{font-family:var(--serif); font-size:24px; line-height:1.5;}
 .apg-co-lead{margin-top:12px; font-size:15px; line-height:1.95; color:var(--ink-soft);}
@@ -210,8 +226,12 @@ body{background:#fff!important; font-size:10.5pt;}
 <p class="apg-lead">高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールだけで「明日から現場で試せる」5つの業務改善ステップをまとめました。試すときは、顧客名や社外秘の数字は「A社」などに置き換えてからAIに入力してください。</p>
 <p class="apg-byline">作成：松田周司（中小企業診断士／ダーマツコンサルティング）</p>
 </div>
-<div class="apg-tabs no-print"><div class="apg-tabs-in" role="tablist" aria-label="事例の切り替え"><button type="button" class="apg-tab" role="tab" id="tab-case-1" aria-controls="case-1" aria-selected="true" aria-label="事例1：見積書の「たたき台」作成" tabindex="0">1. 見積書</button><button type="button" class="apg-tab" role="tab" id="tab-case-2" aria-controls="case-2" aria-selected="false" aria-label="事例2：社内マニュアル・規定のチャット検索" tabindex="-1">2. マニュアル検索</button><button type="button" class="apg-tab" role="tab" id="tab-case-3" aria-controls="case-3" aria-selected="false" aria-label="事例3：過去のクレーム・不具合履歴の検索" tabindex="-1">3. クレーム履歴</button><button type="button" class="apg-tab" role="tab" id="tab-case-4" aria-controls="case-4" aria-selected="false" aria-label="事例4：会議・商談の録音と議事録要約" tabindex="-1">4. 議事録</button><button type="button" class="apg-tab" role="tab" id="tab-case-5" aria-controls="case-5" aria-selected="false" aria-label="事例5：商品・物件などの紹介文の生成" tabindex="-1">5. 紹介文</button></div></div>
-<article class="apg-case" id="case-1" role="tabpanel" aria-labelledby="tab-case-1" tabindex="0">
+<nav class="apg-toc no-print" id="apg-toc" aria-label="このガイドの目次">
+<p class="apg-toc-h">目次</p>
+<ol><li><a href="#case-1"><span class="apg-toc-n">事例1</span><span class="apg-toc-t">見積書の「たたき台」作成</span><span class="apg-toc-e">1件40〜60分 → 15分に短縮</span></a></li><li><a href="#case-2"><span class="apg-toc-n">事例2</span><span class="apg-toc-t">社内マニュアル・規定のチャット検索</span><span class="apg-toc-e">ベテラン社員への質問を40%削減</span></a></li><li><a href="#case-3"><span class="apg-toc-n">事例3</span><span class="apg-toc-t">過去のクレーム・不具合履歴の検索</span><span class="apg-toc-e">原因・対策の検索時間が30分 → 2分に短縮</span></a></li><li><a href="#case-4"><span class="apg-toc-n">事例4</span><span class="apg-toc-t">会議・商談の録音と議事録要約（専用ツール不要）</span><span class="apg-toc-e">事後1時間の議事録作成をゼロに</span></a></li><li><a href="#case-5"><span class="apg-toc-n">事例5</span><span class="apg-toc-t">商品・物件などの紹介文の生成</span><span class="apg-toc-e">1件20分 → 5分に短縮・品質を均一化</span></a></li></ol>
+<p class="apg-toc-ref"><a href="#apg-co">参考：実際に取り組んでいる中小企業（6社）</a></p>
+</nav>
+<article class="apg-case" id="case-1">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">事例1</span></div>
 <h2>見積書の「たたき台」作成</h2>
@@ -269,7 +289,8 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>「要確認事項」を出させるのがコツ：</strong>指示文に「条件が曖昧で確認が必要な点を指摘して」と入れておくと、若手が見落としがちな「送料は別途か」「納期は確定か」といった確認漏れをAIが防いでくれます。</li><li><strong>まずは1週間、1〜2名で試す：</strong>最初から全社員に配るのではなく、普段見積書を作っている担当者1〜2名で1週間ほど試し、ルールを微調整してから社内へ広げるとスムーズに定着します。</li></ul>
 </section>
-</article><article class="apg-case" id="case-2" role="tabpanel" aria-labelledby="tab-case-2" tabindex="0">
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-2">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">事例2</span></div>
 <h2>社内マニュアル・規定のチャット検索</h2>
@@ -328,7 +349,8 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>マイナンバーや個人情報は入れない：</strong>就業規則や一般的な業務マニュアルは問題ありませんが、社員個人の給与明細や評価シート、マイナンバーが含まれる書類はアップロードしないでください。</li><li><strong>改定時の差し替えが簡単：</strong>規定が改定された際は、NotebookLM内の古いファイルを削除し、新しいファイルをアップロードし直すだけで最新状態に更新できます。</li></ul>
 </section>
-</article><article class="apg-case" id="case-3" role="tabpanel" aria-labelledby="tab-case-3" tabindex="0">
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-3">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">事例3</span></div>
 <h2>過去のクレーム・不具合履歴の検索</h2>
@@ -387,7 +409,8 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>空欄があっても気にしない：</strong>過去の記録で「原因」や「対策」が未記入のままの行があっても、そのまま入れて問題ありません。「原因不明だったが交換対応で収束した」という履歴が残っているだけでも現場の初動判断に役立ちます。</li></ul>
 </section>
-</article><article class="apg-case" id="case-4" role="tabpanel" aria-labelledby="tab-case-4" tabindex="0">
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-4">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">事例4</span></div>
 <h2>会議・商談の録音と議事録要約（専用ツール不要）</h2>
@@ -446,7 +469,8 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>見本ファイルに過去のリアルな議事録を使わない：</strong>NotebookLMはチェックが入っているファイルをすべて事実データとして混ぜて扱うため、必ず架空のダミー例にしてください。</li><li><strong>前回の音声はチェックを外す：</strong>同じノートブックを使い回す際は、左側のソース一覧で「00_議事録フォーマット見本」と「今回の音声」だけにチェックが入った状態にしてから実行します。</li></ul>
 </section>
-</article><article class="apg-case" id="case-5" role="tabpanel" aria-labelledby="tab-case-5" tabindex="0">
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-5">
 <section class="apg-case-head">
 <div class="apg-row"><span class="apg-case-label">事例5</span></div>
 <h2>商品・物件などの紹介文の生成</h2>
@@ -504,10 +528,12 @@ body{background:#fff!important; font-size:10.5pt;}
 <h3>現場でつまずかないためのポイント</h3>
 <ul><li><strong>「禁止ワード（NG表現）」をプロンプトに入れておく：</strong>不動産業界の広告ルールや薬機法・景品表示法など、業界特有のNGワードがある場合は、出力ルールに「使用禁止ワード：最高、抜群、格安、駅近（徒歩〇分と明記）」と書き加えておくと確認の手間が減ります。</li><li><strong>写真の特徴もメモに1行足す：</strong>「リビングの日当たりがかなり良い」「パッケージに高級感がある」など、現場担当者が目で見て感じた一言をメモに足すだけで文章の説得力が一気に上がります。</li></ul>
 </section>
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
 </article>
-<section class="apg-co" aria-labelledby="apg-co-h">
+<section class="apg-co" id="apg-co" aria-labelledby="apg-co-h">
+<p class="apg-co-k">参考</p>
 <h2 id="apg-co-h">実際に取り組んでいる中小企業</h2>
-<p class="apg-co-lead">公的機関の事例集や白書などで紹介されている、身近な道具からAI活用を進めた中小企業です。数字は各出典の記載によります。</p>
+<p class="apg-co-lead">ここまでの5つは、自社で試すための手順でした。ここからは、上の事例とは別に、公的機関の事例集や白書などで紹介されている、身近な道具からAI活用を進めた中小企業です。数字は各出典の記載によります。</p>
 <ol>
 <li><h3>岩本工業株式会社<span class="apg-co-meta">静岡市・製造業</span></h3><p>ChatGPTとExcelのマクロ（VBA）を使い、加工指示に使う3種類の帳票と在庫データの作成をつなげて自動化しました。使い慣れたExcelの中で、書類づくりの手間を減らした例です。</p><p class="apg-co-src">出典：<a href="https://www.city.shizuoka.lg.jp/s2746/s013073.html" target="_blank" rel="noopener">静岡市「令和6年度 中小企業等DX支援事業」事例</a></p></li>
 <li><h3>松蘭書道教室<span class="apg-co-meta">静岡市・書道教室</span></h3><p>ChatGPT、Zapier、Google Apps Scriptなどを組み合わせ、Gmailに届いた予約をGoogleカレンダーへ自動で登録する仕組みを作りました。問い合わせの管理も一か所にまとめています。</p><p class="apg-co-src">出典：<a href="https://www.city.shizuoka.lg.jp/s2746/s013073.html" target="_blank" rel="noopener">静岡市「令和6年度 中小企業等DX支援事業」事例</a></p></li>
@@ -635,7 +661,6 @@ const caseId = caseIdFromHash();
 if (caseId) activateCaseTab(caseId, false);
 });
 }
-document.addEventListener("DOMContentLoaded", initCaseTabs);
 
 </script>
 </body>
