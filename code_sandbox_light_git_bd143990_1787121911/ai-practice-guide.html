@@ -121,14 +121,8 @@ gtag('js', new Date());
 .apg-admin summary{padding:16px 20px; cursor:pointer; font-weight:700; color:var(--green);}
 .apg-admin-body{display:grid; gap:14px; padding:4px 20px 20px; border-top:1px solid var(--line); font-size:14px; line-height:1.85; color:var(--ink-soft);}
 .apg-print{max-width:880px; margin:40px auto 0; text-align:center;}
-.apg-reset{max-width:880px; margin:18px auto 0; display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between; font-size:13px; color:var(--ink-soft);}
 .apg-toast{position:fixed; right:18px; bottom:18px; z-index:60; max-width:min(360px,calc(100vw - 36px)); padding:12px 16px; border-radius:12px; background:var(--green); color:#fff; font-size:13.5px; line-height:1.6; opacity:0; transform:translateY(16px); pointer-events:none; transition:.25s;}
 .apg-toast.show{opacity:1; transform:none;}
-.apg-modal{position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(20,30,25,.45);}
-.apg-modal.open{display:flex;}
-.apg-modal-box{width:min(440px,100%); padding:24px; border-radius:16px; background:#fff;}
-.apg-modal-box h3{font-size:17px;}
-.apg-modal-box p{margin:10px 0 20px; font-size:14px; line-height:1.8; color:var(--ink-soft);}
 @media (max-width:760px){
 .apg-meta,.apg-grid2,.apg-grid3{grid-template-columns:1fr;}
 .apg-case-head{padding:22px 20px;}
@@ -136,7 +130,7 @@ gtag('js', new Date());
 .apg-drawer-body{padding:6px 14px 16px;}
 }
 @media print{
-.site-header,footer,.apg-tabs,.no-print,.apg-toast,.apg-modal{display:none!important;}
+.site-header,footer,.apg-tabs,.no-print,.apg-toast{display:none!important;}
 .apg-tabs-on .apg-case{display:block!important;}
 .section{padding:0!important;}
 .apg-case{break-after:page; margin-top:0; padding-top:18px;}
@@ -252,7 +246,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <span class="apg-step-main">
 <span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">AIに「役割・単価ルール・お手本」を指示文で渡す</span></span>
 <span class="apg-step-desc">ChatGPTやGeminiを開き、集めた情報と指示文（プロンプト）を入力します。ChatGPTの「プロジェクト」やGeminiの「Gem」に保存しておくと、毎回貼り直す手間がなくなります。</span>
-<span class="apg-tip">コツ：下の「指示文をつくる」に自社ルールを保存しておけば、毎回の入力も簡単です。</span>
+<span class="apg-tip">コツ：下の「指示文をつくる」で自社ルール入りの指示文を作り、プロジェクトやGemに登録しておけば、毎回の入力も簡単です。</span>
 </span>
 </div>
 </li><li class="apg-step">
@@ -276,7 +270,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <details class="apg-drawer no-print" id="tool-drawer-1" ontoggle="saveDrawerState(1, this.open)">
 <summary><span>指示文をつくる（自社の条件を入れてコピーする）</span></summary>
 <div class="apg-drawer-body">
-<p class="apg-note">あらかじめ入っている「記入例」を自社の単価表・お手本に書き換えて保存しておくと、次回からは<strong>「③ 今回の案件メモ」を入れるだけ</strong>でAIに貼る指示文が自動完成します。</p>
+<p class="apg-note">あらかじめ入っている「記入例」を自社の単価表・お手本に書き換えると、AIに貼る指示文が下に自動でできあがります。できた指示文をChatGPTの「プロジェクト」やGeminiの「Gem」に登録しておけば、次回からは<strong>案件メモを入れるだけ</strong>で済みます。</p>
 <div class="apg-grid2">
 <div><label class="apg-label" for="c1-rules">① 自社の単価・計算ルール（繰り返し利用）</label>
 <textarea id="c1-rules" rows="4" oninput="updateCase1Preview()">【記入例：自社の単価表に書き換えてください】
@@ -295,9 +289,8 @@ body{background:#fff!important; font-size:10.5pt;}
 </div>
 <div class="apg-row apg-row-end">
 <button type="button" class="apg-btn-text" onclick="resetSectionToSample(1)">記入例サンプルに戻す</button>
-<button type="button" class="apg-btn apg-btn-soft" onclick="saveCustomData(true)">①②の自社ルールをブラウザに保存する</button>
 </div>
-<div><label class="apg-label" for="c1-memo">③ 今回の案件メモ（毎回ここだけ入力）</label>
+<div><label class="apg-label" for="c1-memo">③ 今回の案件メモ</label>
 <textarea id="c1-memo" rows="2" oninput="updateCase1Preview()" placeholder="例：A社から依頼。標準部品Aを50個、納期は来月末、塗装オプションあり"></textarea></div>
 <div class="apg-pii" id="pii-box-1">
 <p>※顧客名・担当者名・電話番号などの個人情報は「A社」等に書き換えましたか？</p>
@@ -580,7 +573,6 @@ body{background:#fff!important; font-size:10.5pt;}
 <button type="button" class="apg-btn apg-btn-green" onclick="downloadSampleMinutesFile()">見本ファイルをダウンロード (.txt)</button>
 <button type="button" class="apg-btn" onclick="copyElementById('c4-sample-text', this, '見本テキストをコピーしました！NotebookLMの「テキストを貼り付け」に入れてください')">見本テキストをコピー（スマホ向け）</button>
 </span>
-<button type="button" class="apg-btn-text" onclick="saveCustomData(true)">編集した見本を保存</button>
 </div>
 </div>
 <div class="apg-promptbox">
@@ -629,7 +621,7 @@ body{background:#fff!important; font-size:10.5pt;}
 <span class="apg-step-main">
 <span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">ターゲット別の指示文（テンプレート）を作成し、社内で共有する</span></span>
 <span class="apg-step-desc">ステップ1・2をもとに、ターゲット別の指示文を社内ドキュメントに保存します。ChatGPTの「プロジェクト」やGeminiの「Gem」に登録しておくと、現場はメモを貼るだけで済みます。</span>
-<span class="apg-tip">コツ：下の「指示文をつくる」に自社のNGワードやお手本を保存して使い回すこともできます。</span>
+<span class="apg-tip">コツ：下の「指示文をつくる」で、自社のNGワードやお手本を入れた指示文を作れます。</span>
 </span>
 </div>
 </li><li class="apg-step">
@@ -665,7 +657,6 @@ body{background:#fff!important; font-size:10.5pt;}
 毎日の買い物と送り迎えがグッとラクになる、南向き3LDKの住まいです。大型スーパーまで徒歩3分、小学校も通学路が整備されていて安心。キッチンには食洗機を備え、共働きのご家庭でもゆとりのある夕食時間を過ごせます。</textarea></div>
 <div class="apg-row apg-row-end">
 <button type="button" class="apg-btn-text" onclick="resetSectionToSample(5)">記入例サンプルに戻す</button>
-<button type="button" class="apg-btn apg-btn-soft" onclick="saveCustomData(true)">①〜③の自社設定をブラウザに保存する</button>
 </div>
 <div><label class="apg-label" for="c5-memo">④ 今回の商品・物件メモ（箇条書きでOK）</label>
 <textarea id="c5-memo" rows="2" oninput="updateCase5Preview()" placeholder="例：築5年、南向き、駅徒歩7分、大型スーパー徒歩3分、食洗機付き、リビング日当たり良好"></textarea></div>
@@ -705,13 +696,6 @@ body{background:#fff!important; font-size:10.5pt;}
 </section>
 </article>
 <div class="apg-print no-print"><button type="button" class="apg-btn" onclick="window.print()">5つの事例をまとめて印刷する</button></div>
-<div class="apg-reset no-print">
-<span>中小企業のためのAI活用実践ガイド（社内展開用パンフレット）</span>
-<span>
-
-<button type="button" class="apg-btn-text" onclick="openResetModal('savedData')">自社設定を初期サンプルに戻す</button>
-</span>
-</div>
 </div>
 </section>
 </main>
@@ -769,16 +753,6 @@ body{background:#fff!important; font-size:10.5pt;}
   </script>
   <script src="/js/logo-story.js?v=20261206b" defer></script>
  <div class="apg-toast no-print" id="toast" role="status"><span id="toast-message">コピーしました</span></div>
-<div class="apg-modal no-print" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-<div class="apg-modal-box">
-<h3 id="modal-title">リセットの確認</h3>
-<p id="modal-desc"></p>
-<div class="apg-row" style="justify-content:flex-end;">
-<button type="button" class="apg-btn" onclick="closeConfirmModal()">キャンセル</button>
-<button type="button" class="apg-btn apg-btn-dark" id="modal-confirm-btn">実行する</button>
-</div>
-</div>
-</div>
 <script>
 const EMBEDDED_DEFAULT_DATA = {
       "case1Rules": "【記入例：自社の単価表に書き換えてください】\n・基本作業費：1時間あたり 5,000円（1日8時間＝40,000円）\n・標準部品A：単価 1,200円／個（50個以上で10%割引）\n・塗装オプション：1個あたり 300円加算\n・諸経費：小計の10%を加算（100円未満切り捨て）\n・送料：一式 2,000円（3万円以上の注文は送料無料）",
@@ -793,47 +767,17 @@ const EMBEDDED_DEFAULT_DATA = {
 let drawerOpenState = {};
 let customData = {...EMBEDDED_DEFAULT_DATA};
 let piiChecked = { 1: false, 5: false};
-const CUSTOM_DATA_KEY = "sme_ai_pamphlet_custom_v3";
 const DRAWER_STATE_KEY = "sme_ai_pamphlet_drawers_v3";
 
 function loadState() {
 try {
 const savedDrawers = localStorage.getItem(DRAWER_STATE_KEY);
 if (savedDrawers) drawerOpenState = JSON.parse(savedDrawers);
-const savedCustom = localStorage.getItem(CUSTOM_DATA_KEY);
-if (savedCustom) customData = {...EMBEDDED_DEFAULT_DATA,...JSON.parse(savedCustom)};
 } catch (e) { console.error("保存データの読み込みエラー:", e);}
 }
 function saveDrawerState(caseId, isOpen) {
 drawerOpenState[caseId] = isOpen;
 try { localStorage.setItem(DRAWER_STATE_KEY, JSON.stringify(drawerOpenState));} catch (e) {}
-}
-function saveCustomData(notify) {
-try {
-localStorage.setItem(CUSTOM_DATA_KEY, JSON.stringify(customData));
-if (notify) showToast("自社設定をこのブラウザに保存しました！");
-} catch (e) { showToast("保存に失敗しました");}
-}
-let pendingResetType = null;
-function openResetModal(type) {
-pendingResetType = type;
-document.getElementById("modal-title").textContent = "自社設定を初期サンプルに戻す";
-document.getElementById("modal-desc").textContent = "ブラウザに保存した編集内容を消去し、初期サンプルの状態に戻します。よろしいですか？";
-document.getElementById("modal-confirm-btn").onclick = executeReset;
-document.getElementById("confirm-modal").classList.add("open");
-}
-function closeConfirmModal() {
-document.getElementById("confirm-modal").classList.remove("open");
-pendingResetType = null;
-}
-function executeReset() {
-if (pendingResetType === "savedData") {
-try { localStorage.removeItem(CUSTOM_DATA_KEY);} catch (e) {}
-customData = {...EMBEDDED_DEFAULT_DATA};
-applyCustomData();
-showToast("初期サンプル状態に戻しました");
-}
-closeConfirmModal();
 }
 function copyTextToClipboard(text, buttonEl, customToastMsg) {
 const textarea = document.createElement("textarea");
@@ -1024,12 +968,6 @@ const drawer = document.getElementById("tool-drawer-" + id);
 if (drawer && drawerOpenState[id]) drawer.open = true;
 }
 applyCustomData();
-document.getElementById("confirm-modal").addEventListener("click", function (e) {
-if (e.target === this) closeConfirmModal();
-});
-document.addEventListener("keydown", function (e) {
-if (e.key === "Escape") closeConfirmModal();
-});
 });
 
 </script>
