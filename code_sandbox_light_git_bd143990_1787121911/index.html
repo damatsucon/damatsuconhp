@@ -1143,6 +1143,10 @@
     @media (max-width: 860px){ .hero-mark-frame{aspect-ratio:auto; height:240px;} }
     /* 下の帯のDは、最初の画面と続くので外す */
     #feature .fb-mark{display:none;}
+    /* 2026-12-11 実績の一文の欄を外したので、新着欄は帯のすぐ下から始める */
+    #news{padding-top:72px;}
+    #news .news{border-top:0; padding-top:0;}
+    @media (max-width: 860px){ #news{padding-top:48px;} }
 </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1223,17 +1227,6 @@
     </section>
     <script>(function(){var f=document.getElementById('feature');if(!f)return;var u=f.getAttribute('data-until');if(u&&new Date()>=new Date(u+'T00:00:00+09:00'))f.hidden=true;})();</script>
     <script>/* 帯全体の55%が見えたら…の判定は、スマホでは帯が画面より縦に長く成り立たない（書類が重なったまま）。線のDは帯が少し見えたら、書類の束は束そのものが半分見えたら動かす */(function(){var f=document.getElementById('feature'),m=f&&f.querySelector('.fb-mark'),st=f&&f.querySelector('.fb-stack');if(!f)return;function on(){if(m)m.classList.add('on');f.classList.add('is-on');}if(!('IntersectionObserver' in window)){on();return;}if(m){var o1=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){m.classList.add('on');o1.disconnect();}});},{threshold:.2});o1.observe(f);}var o2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){f.classList.add('is-on');o2.disconnect();}});},{threshold:.5});o2.observe(st||f);})();</script>
-
-    <section class="section section-tight">
-      <div class="wrap">
-        <div class="statement">
-          <p class="intro-message">ある商工会議所の創業塾は、10年続けて担当しています。商工会議所の新入社員研修も、10年続けました。</p>
-          <div class="intro-side">
-            <p>業種も、規模も、経営者ごとの考え方も、会社によって様々です。抱えている事情も、無理なく進められるペースも一社ごとに違うからこそ、支援の切り口や進め方そのものを、その都度あらためて設計しています。</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="news" aria-labelledby="news-h">
       <div class="wrap">
