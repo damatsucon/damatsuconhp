@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (Google アナリティクス) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MD3WTRBR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中小企業のためのAI活用実践ガイド | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング</title>
+<meta name="description" content="高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールで明日から試せる5つの業務改善を、実践5ステップでまとめたガイド。見積書のたたき台、社内マニュアル検索、クレーム履歴検索、議事録、紹介文生成。" />
+<meta name="author" content="松田周司" />
+<link rel="canonical" href="https://dmtc-biz.com/ai-practice-guide" />
+<link rel="icon" type="image/svg+xml" href="images/d-mark.svg" />
+<link rel="icon" type="image/png" href="images/favicon.png" />
+<link rel="apple-touch-icon" href="images/favicon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ダーマツコンサルティング" />
+<meta property="og:title" content="中小企業のためのAI活用実践ガイド | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング" />
+<meta property="og:description" content="高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールで明日から試せる5つの業務改善を、実践5ステップでまとめたガイド。見積書のたたき台、社内マニュアル検索、クレーム履歴検索、議事録、紹介文生成。" />
+<meta property="og:url" content="https://dmtc-biz.com/ai-practice-guide" />
+<meta property="og:image" content="https://dmtc-biz.com/images/ogp-shienkikan.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="中小企業のためのAI活用実践ガイド | 岡山の中小企業診断士 松田周司｜ダーマツコンサルティング" />
+<meta name="twitter:description" content="高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールで明日から試せる5つの業務改善を、実践5ステップでまとめたガイド。見積書のたたき台、社内マニュアル検索、クレーム履歴検索、議事録、紹介文生成。" />
+<meta name="twitter:image" content="https://dmtc-biz.com/images/ogp-shienkikan.jpg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://dmtc-biz.com/"}, {"@type": "ListItem", "position": 2, "name": "経営者の方へ", "item": "https://dmtc-biz.com/keieisha"}, {"@type": "ListItem", "position": 3, "name": "中小企業のためのAI活用実践ガイド", "item": "https://dmtc-biz.com/ai-practice-guide"}]}, {"@type": "Article", "headline": "中小企業のためのAI活用実践ガイド", "description": "高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールで明日から試せる5つの業務改善を、実践5ステップでまとめたガイド。見積書のたたき台、社内マニュアル検索、クレーム履歴検索、議事録、紹介文生成。", "url": "https://dmtc-biz.com/ai-practice-guide", "datePublished": "2026-12-10", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "松田周司", "jobTitle": "中小企業診断士"}, "publisher": {"@type": "ProfessionalService", "@id": "https://dmtc-biz.com/#org", "name": "ダーマツコンサルティング", "url": "https://dmtc-biz.com/"}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="css/column.css?v=20261206d" />
+<style>
+.apg-hero{max-width:880px;}
+.apg-hero.page-h1{font-size:clamp(30px,4.4vw,50px); line-height:1.3;}
+.apg-lead{margin-top:18px; font-size:16px; line-height:1.95; color:var(--ink-soft);}
+.apg-asof{margin-top:6px; font-size:13px; color:var(--ink-soft);}
+.apg-byline{margin-top:14px; font-size:14px; color:var(--ink-soft);}
+.apg-progress{margin-top:22px; max-width:420px; padding:14px 18px; border:1px solid var(--line); border-radius:14px; background:#fff;}
+.apg-progress.apg-row{margin:0;}
+.apg-bar{height:6px; margin-top:8px; border-radius:99px; background:var(--bg-deep); overflow:hidden;}
+#total-progress-bar{height:100%; width:0; background:var(--green); transition:width.3s;}
+.apg-tabs{position:sticky; top:0; z-index:20; margin:34px 0 8px; padding:10px 0; background:rgba(241,244,242,.96); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
+.apg-tabs-in{display:flex; gap:8px; min-width:max-content;}
+.apg-tab{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line-strong); border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-size:14.5px; font-weight:700; white-space:nowrap; cursor:pointer;}
+.apg-tab:hover{border-color:var(--green);}
+.apg-tab:focus-visible{outline:3px solid var(--green); outline-offset:2px;}
+.apg-tab[aria-selected="true"]{background:var(--green); border-color:var(--green); color:#fff;}
+.apg-badge{padding:1px 8px; border-radius:99px; background:var(--bg); border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--ink-soft);}
+.apg-tab[aria-selected="true"] .apg-badge{background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.4); color:#fff;}
+.apg-case{max-width:880px; margin:36px auto 0; scroll-margin-top:76px;}
+/* タブ有効時（JS実行後）のみ、選択中以外の事例を隠す。本文はHTML内に残る */
+.apg-tabs-on .apg-case{display:none;}
+.apg-tabs-on .apg-case.apg-active{display:block;}
+.apg-case-head{padding:28px 30px; border:1px solid var(--line); border-radius:18px; background:#fff;}
+.apg-case-label{font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--accent);}
+.apg-case-head h2{margin-top:10px; font-family:var(--serif); font-size:clamp(23px,3vw,30px); line-height:1.45;}
+.apg-case-head p{margin-top:12px; font-size:15.5px; line-height:1.9; color:var(--ink-soft);}
+.apg-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:22px 0 0; padding-top:18px; border-top:1px solid var(--line);}
+.apg-meta div{padding:12px 14px; border-radius:12px; background:var(--panel);}
+.apg-meta.apg-meta-impact{background:#eef4ef; border:1px solid #d5e2d8;}
+.apg-meta dt{font-size:11.5px; font-weight:700; color:var(--ink-soft);}
+.apg-meta dd{margin:4px 0 0; font-size:14.5px; font-weight:700; color:var(--green); line-height:1.55;}
+.apg-steps-head{margin:30px 0 14px;}
+.apg-steps-head h3{font-family:var(--serif); font-size:21px;}
+.apg-steps{list-style:none; margin:0; padding:0; display:grid; gap:12px;}
+.apg-step-label{display:flex; gap:14px; padding:20px 22px; border:1px solid var(--line); border-radius:16px; background:#fff; cursor:pointer;}
+.apg-step-label:hover{border-color:var(--line-strong);}
+.apg-check{flex:none; width:20px; height:20px; margin-top:4px; accent-color:var(--green);}
+.apg-step-main{display:block; min-width:0;}
+.apg-step-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.apg-step-n{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--green);}
+.apg-phase{padding:1px 8px; border:1px solid var(--line-strong); border-radius:5px; font-size:11.5px; font-weight:700; color:var(--ink-soft);}
+.apg-step-title{font-size:16.5px; font-weight:700; line-height:1.55;}
+.apg-check:checked +.apg-step-main.apg-step-title{text-decoration:line-through; color:var(--ink-soft);}
+.apg-step-desc{display:block; margin-top:8px; font-size:14.5px; line-height:1.9; color:var(--ink-soft);}
+.apg-tip{display:block; margin-top:10px; padding:9px 12px; border-radius:9px; background:var(--panel); border:1px solid var(--line); font-size:13px; line-height:1.8; color:var(--ink-soft);}
+.apg-tip strong{color:var(--green);}
+.apg-note{font-size:13px; line-height:1.8; color:var(--ink-soft);}
+.apg-label{display:block; margin-bottom:6px; font-size:13px; font-weight:700; color:var(--ink);}
+.apg-grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.apg-grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+.apg-card{display:flex; flex-direction:column; justify-content:space-between; gap:12px; padding:14px; border:1px solid var(--line); border-radius:12px; background:#fff;}
+.apg-card h4{font-size:13.5px; color:var(--green);}
+.apg-card p{margin-top:6px; font-size:12.5px; line-height:1.75; color:var(--ink-soft);}
+.apg-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;}
+.apg-row-end{justify-content:flex-end;}
+.apg-row-top{padding-top:12px; border-top:1px solid var(--line);}
+.apg-btn{display:inline-block; padding:8px 14px; border:1px solid var(--line-strong); border-radius:9px; background:#fff; color:var(--ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none;}
+.apg-btn:hover{border-color:var(--green);}
+.apg-btn-dark{background:var(--green); border-color:var(--green); color:#fff;}
+.apg-btn-green{background:#2e5a48; border-color:#2e5a48; color:#fff;}
+.apg-btn-soft{background:#eef4ef; border-color:#c9d8cd; color:var(--green);}
+.apg-btn-text{border:0; background:none; padding:6px 4px; font:inherit; font-size:13px; color:var(--ink-soft); text-decoration:underline; cursor:pointer;}
+.apg-links{display:inline-flex; flex-wrap:wrap; gap:8px;}
+.apg-links a{display:inline-block; padding:7px 12px; border:1px solid var(--line-strong); border-radius:9px; background:#fff; color:var(--ink); font-size:12.5px; font-weight:700; text-decoration:none;}
+.apg-pii{padding:13px 15px; border:1px solid #e0b4ac; border-radius:12px; background:#fdf1ef; font-size:13px; line-height:1.75;}
+.apg-pii p{font-weight:700; color:#8c3a2e;}
+.apg-pii label{display:inline-flex; gap:8px; align-items:center; margin-top:6px; cursor:pointer;}
+.apg-pii.apg-warn{outline:2px solid #c0392b;}
+.apg-promptbox{padding:15px; border:1px solid var(--line); border-radius:12px; background:#fff;}
+.apg-promptbox pre{margin:10px 0; padding:12px; max-height:180px; overflow:auto; border:1px solid var(--line); border-radius:9px; background:var(--panel); font-size:12.5px; line-height:1.75; white-space:pre-wrap; word-break:break-word;}
+.apg-short{margin-top:8px; padding:10px 12px; border-radius:9px; background:var(--panel); font-size:13px; line-height:1.8;}
+.apg-tips{margin-top:16px; padding:22px 24px; border:1px solid var(--line); border-radius:16px; background:#fff;}
+.apg-tips h3{font-size:16px; color:var(--green);}
+.apg-tips ul{margin:12px 0 0; padding-left:1.2em; display:grid; gap:8px; font-size:14px; line-height:1.85; color:var(--ink-soft);}
+.apg-admin{max-width:880px; margin:52px auto 0; border:1px solid var(--line); border-radius:16px; background:#fff; overflow:hidden;}
+.apg-admin summary{padding:16px 20px; cursor:pointer; font-weight:700; color:var(--green);}
+.apg-admin-body{display:grid; gap:14px; padding:4px 20px 20px; border-top:1px solid var(--line); font-size:14px; line-height:1.85; color:var(--ink-soft);}
+.apg-toc{max-width:880px; margin:34px auto 0; padding:22px 26px; background:#fff; border:1px solid var(--line); border-radius:14px;}
+.apg-toc-h{font-weight:700; font-size:15px;}
+.apg-toc ol{list-style:none; margin:10px 0 0; padding:0;}
+.apg-toc li + li{border-top:1px solid var(--line);}
+.apg-toc li a{display:grid; grid-template-columns:4.2em 1fr; gap:2px 10px; padding:12px 0; color:var(--ink); text-decoration:none;}
+.apg-toc li a:hover .apg-toc-t{text-decoration:underline; text-underline-offset:4px;}
+.apg-toc-n{grid-row:span 2; font-size:13px; color:var(--ink-soft); padding-top:2px;}
+.apg-toc-t{font-weight:700; font-size:15.5px; line-height:1.6;}
+.apg-toc-e{font-size:13.5px; color:var(--ink-soft);}
+.apg-toc-ref{margin-top:12px; padding-top:14px; border-top:1px solid var(--line-strong); font-size:14px;}
+.apg-toc-ref a{color:var(--ink);}
+.apg-toc{scroll-margin-top:96px;}
+.apg-toc li a:hover,.apg-toc li a:hover span{text-decoration:none;}
+.apg-toc li a:hover .apg-toc-t{text-decoration:underline;}
+.apg-toc-hint{font-weight:400; font-size:13px; color:var(--ink-soft);}
+.apg-toc li a{position:relative;}
+.apg-toc li a[aria-current="true"] .apg-toc-t{color:var(--green);}
+.apg-toc li a[aria-current="true"]::before{content:""; position:absolute; left:-26px; top:10px; bottom:10px; width:4px; background:var(--green); border-radius:2px;}
+.apg-back{margin-top:22px; text-align:right; font-size:13.5px;}
+.apg-back a{color:var(--ink-soft);}
+.apg-case + .apg-case{margin-top:40px;}
+.apg-tabs-on .apg-case + .apg-case{margin-top:36px;}
+.apg-co{padding-top:40px; border-top:3px double var(--line-strong);}
+.apg-co-k{font-size:13px; letter-spacing:.1em; color:var(--ink-soft);}
+.apg-co{max-width:880px; margin:64px auto 0;}
+.apg-co h2{font-family:var(--serif); font-size:24px; line-height:1.5;}
+.apg-co-lead{margin-top:12px; font-size:15px; line-height:1.95; color:var(--ink-soft);}
+.apg-co ol{list-style:none; margin:20px 0 0; padding:0;}
+.apg-co li{padding:22px 0; border-top:1px solid var(--line);}
+.apg-co li:last-child{border-bottom:1px solid var(--line);}
+.apg-co h3{font-size:17px; line-height:1.6;}
+.apg-co-meta{display:block; margin-top:2px; font-size:13.5px; font-weight:400; color:var(--ink-soft);}
+.apg-co p{margin-top:10px; font-size:15px; line-height:1.95;}
+.apg-co-src{font-size:13px !important; color:var(--ink-soft);}
+.apg-co-src a{color:inherit; text-decoration:underline; text-underline-offset:3px;}
+.apg-print{max-width:880px; margin:40px auto 0; text-align:center;}
+@media (max-width:760px){
+.apg-meta,.apg-grid2,.apg-grid3{grid-template-columns:1fr;}
+.apg-case-head{padding:22px 20px;}
+.apg-step-label{padding:16px;}
+}
+.apg-pbrand{display:none;}
+@page{size:A4; margin:16mm 14mm 16mm;
+ @top-right{content:"ダーマツコンサルティング｜中小企業のためのAI活用実践ガイド"; font-size:8pt; color:#666;}
+ @bottom-left{content:"ダーマツコンサルティング　中小企業診断士 松田周司　https://dmtc-biz.com/"; font-size:8pt; color:#666;}
+ @bottom-right{content:counter(page) " / " counter(pages); font-size:8pt; color:#666;}}
+@page :first{@top-right{content:none;}}
+@media print{
+.apg-pbrand{display:flex; align-items:center; gap:12px; padding:0 0 10px; margin:0 0 18px; border-bottom:1.5px solid #22372f;}
+.apg-pbrand img{width:34px; height:34px;}
+.apg-pbrand b{display:block; font-size:13pt; letter-spacing:.04em; color:#22372f;}
+.apg-pbrand small{display:block; font-size:8.5pt; color:#555;}
+}
+@media print{
+.site-header,footer,.apg-tabs,.no-print,.breadcrumb{display:none!important;}
+.apg-tabs-on .apg-case{display:block!important;}
+.section{padding:0!important;}
+.apg-case{break-after:page; margin-top:0; padding-top:18px;}
+.apg-case-head,.apg-step-label,.apg-tips{border-color:#bbb; box-shadow:none;}
+body{background:#fff!important; font-size:10.5pt;}
+}
+/* ===== DESIGN.md による上書き 2026-12-11：AIっぽい部品を引き、コラムと同じ「読み物」にする ===== */
+.apg-progress,.apg-badge,.apg-check{display:none!important;}
+.apg-tabs{background:var(--bg); padding:12px 0;}
+.apg-tabs-in{gap:0 4px; align-items:center;}
+.apg-tab{border:0; background:none; border-radius:0; padding:10px; font-weight:400; color:var(--ink-soft); min-height:44px;}
+.apg-tab + .apg-tab::before{content:"｜"; color:var(--line-strong); margin-right:10px;}
+.apg-tab:hover{color:var(--ink); text-decoration:underline; text-underline-offset:4px;}
+.apg-tab[aria-selected="true"]{background:none; color:var(--ink); font-weight:700; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px;}
+.apg-case{background:#fff; border:1px solid var(--line); border-radius:14px; padding:40px 44px 36px;}
+.apg-case-head{padding:0; border:0; border-radius:0; background:none;}
+.apg-case-label{letter-spacing:0; color:var(--ink-soft); font-weight:400; font-size:14px;}
+.apg-meta{display:block; margin-top:18px; padding:14px 0 0;}
+.apg-meta div,.apg-meta .apg-meta-impact{display:flex; gap:14px; padding:4px 0; border:0; border-radius:0; background:none;}
+.apg-meta dt{flex:none; width:9em; font-size:14px; font-weight:400;}
+.apg-meta dd{margin:0; font-size:14.5px; color:var(--ink);}
+.apg-steps-head{margin:34px 0 6px;}
+.apg-steps{gap:0;}
+.apg-step-label{display:block; padding:18px 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; cursor:default;}
+.apg-step-label:hover{border-color:var(--line);}
+.apg-step-head{gap:12px; align-items:baseline; flex-wrap:nowrap;}
+.apg-step-n{flex:none; font-family:var(--serif); font-size:20px; letter-spacing:0; color:var(--green); min-width:1em;}
+.apg-step-desc,.apg-tip{padding-left:calc(1em + 22px);}
+.apg-tip{background:none; border:0; border-radius:0; padding-top:0; padding-bottom:0; margin-top:6px; font-size:14px;}
+.apg-pii{background:#fff; border-color:var(--line-strong);}
+.apg-pii p{color:var(--ink);}
+.apg-btn,.apg-links a{border-radius:14px;}
+.apg-btn:hover,.apg-links a:hover{background:#e6ece8; border-color:var(--line-strong);}
+.apg-btn-dark:hover{background:#30483f; border-color:#30483f; color:#fff;}
+.apg-tips{padding:22px 0 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none;}
+.apg-tips h3{color:var(--ink);}
+.apg-admin{border-radius:14px;}
+@media (max-width:760px){.apg-case{padding:26px 20px;} .apg-meta div{flex-direction:column; gap:0;} .apg-step-desc,.apg-tip{padding-left:0;}}
+@media print{.apg-case{border:0; padding:18px 0 0;}}
+ </style>
+</head>
+<body data-shelf="owner">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="ダーマツコンサルティング ホーム">
+        <img width="128" height="128" class="brand-mark" src="images/d-mark.svg" alt="" aria-hidden="true" style="width: 43px; height: 43px;" />
+        <span class="brand-text">
+          <span class="ja">DA-MATSU consulting</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav">
+        <span></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="メインメニュー">
+        <a href="/keieisha" aria-current="true">経営者の方へ</a>
+        <a href="/shienkikan">支援機関の皆様へ</a>
+        <a href="/kenshu">研修のご担当者へ</a>
+        <a href="/cases">支援事例</a>
+        <a href="/column">コラム</a>
+        <a href="/profile">プロフィール</a>
+        <a href="/contact" class="cta">ご相談はこちら</a>
+      </nav>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </header>
+
+     <main>
+<div class="apg-pbrand" aria-hidden="true"><img src="images/d-mark.svg" alt="" width="34" height="34" /><span><b>DA-MATSU consulting　ダーマツコンサルティング</b><small>中小企業診断士 松田周司　https://dmtc-biz.com/</small></span></div>
+<section class="section" style="padding-top:56px;">
+<div class="wrap">
+<nav class="breadcrumb" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li><a href="/keieisha">経営者の方へ</a></li><li aria-current="page">中小企業のためのAI活用実践ガイド</li></ol></nav>
+<div class="apg-hero">
+
+<h1 class="page-h1">中小企業のための<br />AI活用実践ガイド</h1>
+<p class="apg-lead">高額な専用システムを外注せず、ChatGPT・Gemini・NotebookLMなどの汎用ツールだけで「明日から現場で試せる」5つの業務改善ステップをまとめました。試すときは、顧客名や社外秘の数字は「A社」などに置き換えてからAIに入力してください。</p>
+<p class="apg-byline">作成：松田周司（中小企業診断士／ダーマツコンサルティング）</p>
+<p class="apg-asof">内容は<time datetime="2026-12-11">2026年12月11日</time>時点の情報です。AIのサービスや料金、機能は変わるのが速いため、定期的に見直しています。</p>
+<p class="apg-asof">※各事例の時間・削減率は、導入効果の保証ではなく、試行時に自社で測るための目標例です。業務内容や資料の整い方により結果は変わります。</p>
+</div>
+<nav class="apg-toc no-print" id="apg-toc" aria-label="このガイドの目次">
+<p class="apg-toc-h">目次<span class="apg-toc-hint">　読みたい事例を選ぶと、下に表示されます</span></p>
+<ol><li><a href="#case-1"><span class="apg-toc-n">事例1</span><span class="apg-toc-t">見積書の「たたき台」作成</span><span class="apg-toc-e">1件40〜60分 → 15分に短縮</span></a></li><li><a href="#case-2"><span class="apg-toc-n">事例2</span><span class="apg-toc-t">社内マニュアル・規定のチャット検索</span><span class="apg-toc-e">ベテラン社員への質問を40%削減</span></a></li><li><a href="#case-3"><span class="apg-toc-n">事例3</span><span class="apg-toc-t">過去のクレーム・不具合履歴の検索</span><span class="apg-toc-e">原因・対策の検索時間が30分 → 2分に短縮</span></a></li><li><a href="#case-4"><span class="apg-toc-n">事例4</span><span class="apg-toc-t">会議・商談の録音と議事録要約（専用ツール不要）</span><span class="apg-toc-e">事後1時間の議事録作成をゼロに</span></a></li><li><a href="#case-5"><span class="apg-toc-n">事例5</span><span class="apg-toc-t">商品・物件などの紹介文の生成</span><span class="apg-toc-e">1件20分 → 5分に短縮・品質を均一化</span></a></li></ol>
+<p class="apg-toc-ref"><a href="#apg-co">参考：実際に取り組んでいる中小企業（6社）</a></p>
+</nav>
+<article class="apg-case" id="case-1">
+<section class="apg-case-head">
+<div class="apg-row"><span class="apg-case-label">事例1</span></div>
+<h2>見積書の「たたき台」作成</h2>
+<p>単価表や過去の条件をAIに渡し、若手社員でも10分で70点の下書きを作れる環境を整えます。最後は人間が金額や利益率を確認することで、スピードと正確さを両立します。</p>
+<dl class="apg-meta">
+<div><dt>使用するツール</dt><dd>ChatGPT または Gemini</dd></div>
+<div><dt>コスト目安</dt><dd>無料 〜 月額3,000円程度</dd></div>
+<div class="apg-meta-impact"><dt>効果の目安（目標例）</dt><dd>1件40〜60分 → 15分に短縮</dd></div>
+</dl>
+</section>
+<section>
+<div class="apg-row apg-steps-head"><h3>進め方</h3></div>
+<ol class="apg-steps"><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">1</span><span class="apg-step-title">対象とする見積りのパターンを1つに絞る</span></span>
+<span class="apg-step-desc">いきなりすべての見積りをAIで作ろうとすると例外処理で失敗します。まずは社内で最も件数が多い、あるいはパターン化しやすい業務（標準部品の加工、定期保守プランなど）を1つだけ選びます。</span>
+<span class="apg-tip">コツ：最初は「よく出る定型・準定型」から始めるのが定着のコツです。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">2</span><span class="apg-step-title">過去の「お手本見積書（3〜5件）」と「単価表」を集める</span></span>
+<span class="apg-step-desc">選んだパターンについて、過去にお客様へ提出した良いお手本となる見積書（3〜5件）と、現在の単価表・原価ルールを手元に集めます。無料版を使う場合は顧客名や住所を「A社」等に伏字化します。</span>
+<span class="apg-tip">コツ：「この書き方が理想」という過去の成功例をAIに見せることで精度が一気に上がります。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">AIに「役割・単価ルール・お手本」を指示文で渡す</span></span>
+<span class="apg-step-desc">ChatGPTやGeminiを開き、集めた情報と指示文（プロンプト）を入力します。ChatGPTの「プロジェクト」やGeminiの「Gem」に保存しておくと、毎回貼り直す手間がなくなります。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">4</span><span class="apg-step-title">今回の案件条件をメモ書きで入力し、たたき台を出させる</span></span>
+<span class="apg-step-desc">お客様からの問い合わせメールや営業メモをそのままAIに貼り付けます。AIが過去の単価表とお手本に照らし合わせ、項目・数量・単価・備考欄まで埋まった下書きを数十秒で出力します。</span>
+<span class="apg-tip">コツ：きれいな文章にする必要はなく、箇条書きやメール文面の貼り付けで十分です。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">5</span><span class="apg-step-title">担当者と熟練者が数字・条件を最終確認する</span></span>
+<span class="apg-step-desc">出力された内容を社内の正式なExcelフォーマットに転記しながら、①単価と合計金額、②納期・送料などの諸条件、③利益率の3点を人間が最終確認して完成させます。</span>
+<span class="apg-tip">コツ：AIに「条件が曖昧な要確認事項」もリストアップさせると、若手社員の確認漏れを防げます。</span>
+</span>
+</div>
+</li></ol>
+</section>
+<section class="apg-tips">
+<h3>現場でつまずかないためのポイント</h3>
+<ul><li><strong>「要確認事項」を出させるのがコツ：</strong>指示文に「条件が曖昧で確認が必要な点を指摘して」と入れておくと、若手が見落としがちな「送料は別途か」「納期は確定か」といった確認漏れをAIが防いでくれます。</li><li><strong>まずは1週間、1〜2名で試す：</strong>最初から全社員に配るのではなく、普段見積書を作っている担当者1〜2名で1週間ほど試し、ルールを微調整してから社内へ広げるとスムーズに定着します。</li></ul>
+</section>
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-2">
+<section class="apg-case-head">
+<div class="apg-row"><span class="apg-case-label">事例2</span></div>
+<h2>社内マニュアル・規定のチャット検索</h2>
+<p>就業規則や業務手順書のPDFをGoogleの無料ツール「NotebookLM」に読み込ませ、社内専用の検索チャットを作ります。アップロードした資料の範囲内から引用元付きで即答するため、誤情報が抑えられます。</p>
+<dl class="apg-meta">
+<div><dt>使用するツール</dt><dd>Google NotebookLM</dd></div>
+<div><dt>コスト目安</dt><dd>無料（Googleアカウントのみ）</dd></div>
+<div class="apg-meta-impact"><dt>効果の目安（目標例）</dt><dd>ベテラン社員への質問を40%削減</dd></div>
+</dl>
+</section>
+<section>
+<div class="apg-row apg-steps-head"><h3>進め方</h3></div>
+<ol class="apg-steps"><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">1</span><span class="apg-step-title">読み込ませる資料の「最新化」と「フォルダ集約」</span></span>
+<span class="apg-step-desc">就業規則、経費精算マニュアル、業務手順書（PDF、Word、Googleドキュメントなど）を1つのフォルダに集めます。古いバージョンの規定が混ざらないよう最新版だけを厳選します。</span>
+<span class="apg-tip">コツ：スキャンした画像PDFではなく、WordやExcelから直接PDF保存した「文字が選択できるPDF」を使うと精度が高まります。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">2</span><span class="apg-step-title">NotebookLMに「社内専用ノートブック」を作成する</span></span>
+<span class="apg-step-desc">NotebookLM（notebooklm.google.com）にアクセスし、「新規作成」をクリックしてノートブック名を付けます（例：「社内規定・総務マニュアル検索」）。</span>
+<span class="apg-tip">コツ：1つに全部詰め込むより、「総務・労務規定用」「営業事務マニュアル用」など業務ごとに分けた方が検索精度が上がります。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">集めた資料をドラッグ＆ドロップでアップロードする</span></span>
+<span class="apg-step-desc">ステップ1で集めたPDFやGoogleドキュメントを画面にドラッグ＆ドロップします（無料版でも1つのノートブックに50個まで資料を入れられます）。</span>
+<span class="apg-tip">コツ：ファイル名を「【最新版】経費精算マニュアル_2026」のようにしておくと、引用元を見たときに社員が迷いません。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">4</span><span class="apg-step-title">よくある質問を入力し、引用元バッジで根拠を確認する</span></span>
+<span class="apg-step-desc">画面中央のチャット欄に、普段よく聞かれる質問を入力します。回答文に表示される数字バッジ（引用元）をクリックすると、元のマニュアルの該当箇所がハイライト表示されます。</span>
+<span class="apg-tip">コツ：社内に展開する前に、管理者が数パターンの質問をテストして規定通りに答えるか確認します。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">5</span><span class="apg-step-title">URLを社内共有し、「まずチャットで聞く」運用にする</span></span>
+<span class="apg-step-desc">画面右上の「共有」ボタンから社内メンバーに閲覧権限を付与し、URLを社内チャットやポータルに貼ります。「ベテランや総務に聞く前にまずこのチャットで聞く」ルールを周知します。</span>
+<span class="apg-tip">コツ：AIが「資料に記載がありません」と答えた質問は、マニュアル自体が不足している箇所なので改定のヒントになります。</span>
+</span>
+</div>
+</li></ol>
+</section>
+<section class="apg-tips">
+<h3>現場でつまずかないためのポイント</h3>
+<ul><li><strong>マイナンバーや個人情報は入れない：</strong>就業規則や一般的な業務マニュアルは問題ありませんが、社員個人の給与明細や評価シート、マイナンバーが含まれる書類はアップロードしないでください。</li><li><strong>改定時の差し替えが簡単：</strong>規定が改定された際は、NotebookLM内の古いファイルを削除し、新しいファイルをアップロードし直すだけで最新状態に更新できます。</li></ul>
+</section>
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-3">
+<section class="apg-case-head">
+<div class="apg-row"><span class="apg-case-label">事例3</span></div>
+<h2>過去のクレーム・不具合履歴の検索</h2>
+<p>複数ファイルに散らばった過去のクレームや不具合記録を、AIに一括整理させて1枚のGoogleスプレッドシートへ統合し、NotebookLMで検索できるようにします。ベテランの記憶に頼らず過去の対策を2分で引き出せます。</p>
+<dl class="apg-meta">
+<div><dt>使用するツール</dt><dd>ChatGPT / Claude ＋ Googleスプレッドシート ＋ NotebookLM</dd></div>
+<div><dt>コスト目安</dt><dd>無料 〜 月額3,000円程度</dd></div>
+<div class="apg-meta-impact"><dt>効果の目安（目標例）</dt><dd>原因・対策の検索時間が30分 → 2分に短縮</dd></div>
+</dl>
+</section>
+<section>
+<div class="apg-row apg-steps-head"><h3>進め方</h3></div>
+<ol class="apg-steps"><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">1</span><span class="apg-step-title">点在している過去のクレーム・不具合データを1フォルダに集める</span></span>
+<span class="apg-step-desc">各担当者のパソコンや共有フォルダに散らばっている過去のExcel、Word、日報、メールの記録などを1つのフォルダに集めます。</span>
+<span class="apg-tip">コツ：過去10年分を一度にやろうとすると準備だけで止まるため、まずは直近2〜3年分（30〜100件程度）に絞るのが現実的です。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">2</span><span class="apg-step-title">ChatGPTやClaudeにファイルを渡し、6項目の表に一括整形させる</span></span>
+<span class="apg-step-desc">手作業のコピペは不要です。集めたファイル（5〜10個ずつ）をAIにドラッグ＆ドロップし、指示文で「①発生日、②製品名・型番・工程、③事象・クレーム内容、④真因、⑤暫定対応・恒久対策、⑥備考・担当者」の6列に自動変換させ、新規Googleスプレッドシートに貼り付けます。</span>
+<span class="apg-tip">コツ：顧客名や個人名の伏字化もAIに同時に任せることができます（ファイルが100個以上ある場合はGASをAIに書かせて自動統合も可能です）。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">NotebookLMにGoogleスプレッドシートを読み込ませる</span></span>
+<span class="apg-step-desc">NotebookLMで「過去トラブル・クレーム検索」というノートブックを新規作成し、「ソースを追加」からGoogleドライブ経由でステップ2のスプレッドシートを選択して読み込みます。</span>
+<span class="apg-tip">コツ：Googleドライブから直接選べるため、PDFへの変換作業は不要です。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">4</span><span class="apg-step-title">現場のトラブル症状を話し言葉で入力し、類似事例を検索する</span></span>
+<span class="apg-step-desc">チャット欄に、いま起きている不具合やお客様からの指摘をそのまま入力します（例：「〇〇という部品で納品後に塗装剥がれが起きました。過去の類似事例と原因は？」）。該当行が引用元として表示され、当時の対策が引き出せます。</span>
+<span class="apg-tip">コツ：Excel検索（Ctrl+F）と違い、「傷」と「キズ」のような表記ゆれもAIが意味で吸収して検索してくれます。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">5</span><span class="apg-step-title">新しいクレームが起きた際の「追記・同期ルール」を運用する</span></span>
+<span class="apg-step-desc">新しい不具合やクレーム対応が終わったら、対応メモやメール文面をAIに貼って1行の表データに変換させ、スプレッドシートの末尾に追記します。追記後（または月1回）、NotebookLM側のソース一覧から「同期」ボタンを押します。</span>
+<span class="apg-tip">コツ：NotebookLMは元シートの更新が自動反映されないため、「同期」ボタンを押す習慣をセットにしておきます。</span>
+</span>
+</div>
+</li></ol>
+</section>
+<section class="apg-tips">
+<h3>現場でつまずかないためのポイント</h3>
+<ul><li><strong>空欄があっても気にしない：</strong>過去の記録で「原因」や「対策」が未記入のままの行があっても、そのまま入れて問題ありません。「原因不明だったが交換対応で収束した」という履歴が残っているだけでも現場の初動判断に役立ちます。</li></ul>
+</section>
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-4">
+<section class="apg-case-head">
+<div class="apg-row"><span class="apg-case-label">事例4</span></div>
+<h2>会議・商談の録音と議事録要約（専用ツール不要）</h2>
+<p>Nottaなどの専用ツールを契約せず、iPhone標準の「ボイスメモ」と無料の「NotebookLM」だけで議事録作成を自動化します。ソース欄に「フォーマット見本」を入れておくことで、短い一言を打つだけで定型の議事録が完成します。</p>
+<dl class="apg-meta">
+<div><dt>使用するツール</dt><dd>iPhone標準「ボイスメモ」 ＋ Google NotebookLM</dd></div>
+<div><dt>コスト目安</dt><dd>無料（追加アプリ契約なし）</dd></div>
+<div class="apg-meta-impact"><dt>効果の目安（目標例）</dt><dd>事後1時間の議事録作成をゼロに</dd></div>
+</dl>
+</section>
+<section>
+<div class="apg-row apg-steps-head"><h3>進め方</h3></div>
+<ol class="apg-steps"><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">1</span><span class="apg-step-title">「議事録フォーマット見本」を1つ用意する</span></span>
+<span class="apg-step-desc">自社で使いたい議事録の型（決定事項、ToDo表、持ち越し事項など）に、架空のダミー文章を入れた見本を1つ用意し、ファイル名を「00_議事録フォーマット見本」とします。</span>
+<span class="apg-tip">コツ：実在の過去議事録を見本にすると過去の決定事項が混ざるため、必ず「架空の記入例」で作るのが鉄則です。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">2</span><span class="apg-step-title">NotebookLMに「議事録作成用」ノートブックを作り、見本を入れる</span></span>
+<span class="apg-step-desc">NotebookLMで新しいノートブックを作成し、「ソースを追加」から先ほどの見本ファイル（スマホの場合は「コピーしたテキスト」に貼り付け）を登録しておきます。</span>
+<span class="apg-tip">コツ：ここまでの2ステップは最初の1回だけ準備すれば完了です。これを社内の「ひな形」として使います。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">iPhone標準の「ボイスメモ」で会議や商談を録音する</span></span>
+<span class="apg-step-desc">iPhoneに最初から入っている「ボイスメモ」アプリを開き、赤い録音ボタンを押してテーブルの中央（Web会議の場合はPCスピーカーの近く）に置きます。</span>
+<span class="apg-tip">コツ：録音前にiPhoneを「おやすみモード」にすると着信で途切れません。社外との商談では冒頭で録音の許可を得てください。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">4</span><span class="apg-step-title">録音データ（.m4a）をNotebookLMのソースに追加する</span></span>
+<span class="apg-step-desc">録音が終わったら「…」メニューの「共有」から音声ファイルをPCやGoogleドライブへ送り、NotebookLMのソース欄にドラッグ＆ドロップします（1ファイル200MB・数時間分まで対応）。</span>
+<span class="apg-tip">コツ：同じノートブックを使い回す場合、ソース一覧の左側にあるチェックボックスから「前回の音声ファイルのチェックを外す」のを忘れないでください。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">5</span><span class="apg-step-title">チャット欄に短い一言を入力して議事録を出力する</span></span>
+<span class="apg-step-desc">チャット欄に「見本通りに作って」と短い指示を入力するだけで、AIが音声を自動文字起こしし、見本と同じレイアウトの議事録を出力します。最後は誤変換されやすい取引先名や金額だけを人間が手直しして共有します。</span>
+<span class="apg-tip">コツ：毎回長いプロンプトをコピペする手間がないため、パソコン操作に不慣れな社員でも迷わず使えます。</span>
+</span>
+</div>
+</li></ol>
+</section>
+<section class="apg-tips">
+<h3>現場でつまずかないためのポイント</h3>
+<ul><li><strong>見本ファイルに過去のリアルな議事録を使わない：</strong>NotebookLMはチェックが入っているファイルをすべて事実データとして混ぜて扱うため、必ず架空のダミー例にしてください。</li><li><strong>前回の音声はチェックを外す：</strong>同じノートブックを使い回す際は、左側のソース一覧で「00_議事録フォーマット見本」と「今回の音声」だけにチェックが入った状態にしてから実行します。</li></ul>
+</section>
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article><article class="apg-case" id="case-5">
+<section class="apg-case-head">
+<div class="apg-row"><span class="apg-case-label">事例5</span></div>
+<h2>商品・物件などの紹介文の生成</h2>
+<p>ターゲット別の指示テンプレートと過去の人気記事（お手本）をセットにしてAIに渡すことで、新入社員や事務スタッフでもベテラン並みの紹介文を5分で作成でき、文章品質を均一化します。</p>
+<dl class="apg-meta">
+<div><dt>使用するツール</dt><dd>ChatGPT または Gemini</dd></div>
+<div><dt>コスト目安</dt><dd>無料 〜 月額3,000円程度</dd></div>
+<div class="apg-meta-impact"><dt>効果の目安（目標例）</dt><dd>1件20分 → 5分に短縮・品質を均一化</dd></div>
+</dl>
+</section>
+<section>
+<div class="apg-row apg-steps-head"><h3>進め方</h3></div>
+<ol class="apg-steps"><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">1</span><span class="apg-step-title">ターゲット層と掲載媒体をパターン分けする</span></span>
+<span class="apg-step-desc">紹介文のトーンや強調ポイントは「誰に・どこで見せるか」で決まります。まずは社内でよく使うパターンを2〜3種類（例：ファミリー向けポータル用、単身向けSNS用、法人カタログ用など）に絞ります。</span>
+<span class="apg-tip">コツ：最初から細かく分けすぎず、よく使う2〜3パターンに絞ると現場が迷わず使えます。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">2</span><span class="apg-step-title">パターンごとに「過去の反応が良かった紹介文」を2〜3本集める</span></span>
+<span class="apg-step-desc">AIにゼロから書かせると当たり障りのない文章になりがちです。社内で実際に反響や成約につながった過去の紹介文・チラシコピーをパターンごとに2〜3本ピックアップします。</span>
+<span class="apg-tip">コツ：これがAIにとっての「自社の文体・強みの手本」になります。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">3</span><span class="apg-step-title">ターゲット別の指示文（テンプレート）を作成し、社内で共有する</span></span>
+<span class="apg-step-desc">ステップ1・2をもとに、ターゲット別の指示文を社内ドキュメントに保存します。ChatGPTの「プロジェクト」やGeminiの「Gem」に登録しておくと、現場はメモを貼るだけで済みます。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">4</span><span class="apg-step-title">商品・物件の「スペック情報」を箇条書きでAIに入力する</span></span>
+<span class="apg-step-desc">担当者は、間取り図のメモ、スペック表、写真を見て気づいた特徴などを箇条書きのままAIに貼り付けます（例：「築5年、南向き、駅徒歩7分、近くに大型スーパーあり、食洗機付き」）。</span>
+<span class="apg-tip">コツ：きれいな文章で入力する必要はなく、箇条書きのメモ書きで十分です。</span>
+</span>
+</div>
+</li><li class="apg-step">
+<div class="apg-step-label">
+<span class="apg-step-main">
+<span class="apg-step-head"><span class="apg-step-n">5</span><span class="apg-step-title">AIが出力した3案から選び、事実関係とNGワードをチェックする</span></span>
+<span class="apg-step-desc">切り口を変えた3パターンを出させ、担当者は良いものを選んで微調整します。最後に、数値や設備の誤りがないか、誇大表現・NGワードが混ざっていないかを人間が確認して公開します。</span>
+<span class="apg-tip">コツ：景品表示法や不動産広告ルール（「最高」「抜群」「格安」などの誇大表現）を必ず確認してください。</span>
+</span>
+</div>
+</li></ol>
+</section>
+<section class="apg-tips">
+<h3>現場でつまずかないためのポイント</h3>
+<ul><li><strong>「禁止ワード（NG表現）」をプロンプトに入れておく：</strong>不動産業界の広告ルールや薬機法・景品表示法など、業界特有のNGワードがある場合は、出力ルールに「使用禁止ワード：最高、抜群、格安、駅近（徒歩〇分と明記）」と書き加えておくと確認の手間が減ります。</li><li><strong>写真の特徴もメモに1行足す：</strong>「リビングの日当たりがかなり良い」「パッケージに高級感がある」など、現場担当者が目で見て感じた一言をメモに足すだけで文章の説得力が一気に上がります。</li></ul>
+</section>
+<p class="apg-back no-print"><a href="#apg-toc">目次に戻る</a></p>
+</article>
+<section class="apg-co" id="apg-co" aria-labelledby="apg-co-h">
+<p class="apg-co-k">参考</p>
+<h2 id="apg-co-h">実際に取り組んでいる中小企業</h2>
+<p class="apg-co-lead">ここまでの5つは、自社で試すための手順でした。ここからは、上の事例とは別に、公的機関の事例集や白書などで紹介されている、身近な道具からAI活用を進めた中小企業です。数字は各出典の記載によります。</p>
+<ol>
+<li><h3>岩本工業株式会社<span class="apg-co-meta">静岡市・製造業</span></h3><p>ChatGPTとExcelのマクロ（VBA）を使い、加工指示に使う3種類の帳票と在庫データの作成をつなげて自動化しました。使い慣れたExcelの中で、書類づくりの手間を減らした例です。</p><p class="apg-co-src">出典：<a href="https://www.city.shizuoka.lg.jp/s2746/s013073.html" target="_blank" rel="noopener">静岡市「令和6年度 中小企業等DX支援事業」事例</a></p></li>
+<li><h3>松蘭書道教室<span class="apg-co-meta">静岡市・書道教室</span></h3><p>ChatGPT、Zapier、Google Apps Scriptなどを組み合わせ、Gmailに届いた予約をGoogleカレンダーへ自動で登録する仕組みを作りました。問い合わせの管理も一か所にまとめています。</p><p class="apg-co-src">出典：<a href="https://www.city.shizuoka.lg.jp/s2746/s013073.html" target="_blank" rel="noopener">静岡市「令和6年度 中小企業等DX支援事業」事例</a></p></li>
+<li><h3>岡田研磨株式会社<span class="apg-co-meta">石川県津幡町・建設機械部品の製造</span></h3><p>検査成績書などが紙で管理され、探すのに時間がかかっていました。市販の業務管理システムは合わず、プログラミング経験のない専務がAIに日本語で指示して業務アプリを自作しました。約20種類のアプリが動き、紙は月5,600枚、会社全体の労働時間は月330時間減ったとされています。</p><p class="apg-co-src">出典：<a href="https://j-net21.smrj.go.jp/special/dx/20250731.html" target="_blank" rel="noopener">J-Net21（中小企業基盤整備機構、2025年7月31日）</a></p></li>
+<li><h3>プーラビダ株式会社<span class="apg-co-meta">北九州市・訪問看護</span></h3><p>社内にIT人材がいない中、社長がGoogle Workspaceの使い方を独学で覚え、事務担当の社員に伝えていきました。生成AI「Gemini」を使い、利用者1人あたり1時間以上かかっていた月末の報告書づくりを約9割短縮しています。離職率は83.3%から7.7%に下がり、経済産業省の「DXセレクション2026」でグランプリに選ばれました。</p><p class="apg-co-src">出典：<a href="https://j-net21.smrj.go.jp/special/dx/20260918.html" target="_blank" rel="noopener">J-Net21（2026年9月18日）</a>、<a href="https://www.meti.go.jp/policy/it_policy/investment/dx-selection/dx-selection.html" target="_blank" rel="noopener">経済産業省「DXセレクション」</a></p></li>
+<li><h3>アイニコグループ株式会社<span class="apg-co-meta">奈良県・京都府南部・住宅、介護、保育など</span></h3><p>AIツールは入れていたものの、社員それぞれの使い方にとどまっていました。そこで全10事業部から2名ほど、計21名を集め、週1回1時間ほどの勉強会と、3か月・6か月・12か月の成果共有を節目にした1年間のプロジェクトを行いました。ルールは「個人情報を入力しない」「学習に使わせない設定をする」の最低限にとどめ、全社で年間2,247時間の削減を報告しています。</p><p class="apg-co-src">出典：<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd121320.html" target="_blank" rel="noopener">総務省『令和8年版 情報通信白書』</a></p></li>
+<li><h3>株式会社川六<span class="apg-co-meta">高松市・ビジネスホテル</span></h3><p>2014年からDXに取り組み、毎月の改善会議を続けてきました。経理の自動化や生成AI（社内資料から答えるRAG）の活用などを「川六モデル」としてまとめ、業績の振るわないホテルの立て直しに生かしています。累計で3万4,169時間の業務を削減し、「DXセレクション2026」の優良事例に選ばれました。</p><p class="apg-co-src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000003.000183799.html" target="_blank" rel="noopener">同社プレスリリース（2026年5月）</a>、<a href="https://www.itmedia.co.jp/business/articles/2607/28/news017.html" target="_blank" rel="noopener">ITmedia ビジネスオンライン（2026年7月28日）</a></p></li>
+</ol>
+</section>
+<div class="apg-print no-print"><button type="button" class="apg-btn" onclick="window.print()">このガイドを印刷する</button></div>
+</div>
+</section>
+</main>
+
+ <footer>
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo"><img src="/images/d-mark.svg" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="footer-word"><b>DA-MATSU</b><small>consulting</small></span></a>
+        <p class="footer-addr">中小企業診断士 松田周司<br>岡山市北区（<a href="https://share.google/ZuFpXUfzhDyEG0DGn" target="_blank" rel="noopener">Googleマップで見る</a>）</p>
+      </div>
+      <nav class="footer-map" aria-label="サイトの地図">
+        <div class="fm-col" style="--c:var(--c-owner)"><a class="fm-h" href="/keieisha">経営者の方へ</a>
+          <ul><li><a href="/keiei">経営計画・事業計画づくり</a></li><li><a href="/hanbai">販路開拓・営業強化</a></li><li><a href="/komon">継続的な経営相談（顧問）</a></li><li><a href="/ai-practice-guide">AI活用実践ガイド</a></li></ul></div>
+        <div class="fm-col" style="--c:var(--c-kikan)"><a class="fm-h" href="/shienkikan">支援機関の皆様へ</a>
+          <ul><li><a href="/sougyou">創業塾の企画と講師</a></li><li><a href="/keikaku">経営計画策定セミナー</a></li><li><a href="/hattatsu">経営発達支援計画の事業支援</a></li><li><a href="/training">講演・研修テーマ</a></li><li><a href="/seminar-dashboard">セミナー動向ダッシュボード</a></li><li><a href="/ai-jirei">AI活用事例資料</a></li></ul></div>
+        <div class="fm-col" style="--c:var(--c-kenshu)"><a class="fm-h" href="/kenshu">研修のご担当者へ</a>
+          <ul><li><a href="/naisei">研修内製化支援</a></li><li><a href="/trainer">社内トレーナー養成プログラム</a></li><li><a href="/ojt">OJT・新入社員研修</a></li><li><a href="/cardwork">カードワーク（KJ法）</a></li></ul></div>
+        <div class="fm-col fm-etc"><span class="fm-h">このサイトについて</span>
+          <ul><li><a href="/cases">支援事例</a></li><li><a href="/column">コラム</a></li><li><a href="/profile">プロフィール</a></li><li><a href="/faq">よくある質問</a></li><li><a href="/contact">ご相談・お問い合わせ</a></li><li><a href="https://s.lmes.jp/landing-qr/2002098563-3RREjDPG?uLand=fjsJdu" target="_blank" rel="noopener">LINEで相談</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="wrap footer-inner"><span>© ダーマツコンサルティング</span><a href="/privacy">プライバシーポリシー</a></div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('navToggle');
+      const overlay = document.getElementById('navOverlay');
+      const nav = document.getElementById('siteNav');
+      if (!toggle || !overlay || !nav) return;
+
+      const setOpen = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(!document.body.classList.contains('nav-open'));
+      });
+      overlay.addEventListener('click', () => setOpen(false));
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    })();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  </script>
+  <script src="/js/logo-story.js?v=20261206b" defer></script>
+<script>
+// ---- 目次で事例を切り替える（本文はHTML内に残し、表示だけを切り替える。JSなしでは全事例を縦に表示） ----
+function showCase(caseId) {
+for (let id = 1; id <= 5; id++) {
+const panel = document.getElementById("case-" + id);
+if (panel) panel.classList.toggle("apg-active", id === caseId);
+const link = document.querySelector('.apg-toc a[href="#case-' + id + '"]');
+if (link) { if (id === caseId) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current"); }
+}
+}
+function caseIdFromHash() {
+const m = (location.hash || "").match(/^#case-([1-5])$/);
+return m ? parseInt(m[1], 10) : null;
+}
+function initCaseSwitch() {
+const links = Array.prototype.slice.call(document.querySelectorAll('.apg-toc a[href^="#case-"]'));
+if (!links.length) return;
+document.documentElement.classList.add("apg-tabs-on");
+showCase(caseIdFromHash() || 1);
+links.forEach(function (a) {
+a.addEventListener("click", function (e) {
+e.preventDefault();
+const caseId = parseInt(a.getAttribute("href").replace("#case-", ""), 10);
+showCase(caseId);
+try { history.replaceState(null, "", "#case-" + caseId); } catch (err) {}
+const panel = document.getElementById("case-" + caseId);
+if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+});
+window.addEventListener("hashchange", function () {
+const caseId = caseIdFromHash();
+if (caseId) showCase(caseId);
+});
+}
+document.addEventListener("DOMContentLoaded", initCaseSwitch);
+
+</script>
+</body>
+</html>

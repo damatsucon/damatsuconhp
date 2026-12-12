@@ -44,6 +44,7 @@ PAGES = {
     "training": ("kikan", "講演・研修テーマ"),
     "ai-jirei": ("kikan", "AI活用事例資料"),
     "koushi": ("kikan", "講師紹介文と写真"),
+    "ai-practice-guide": ("owner", "AI活用実践ガイド"),
 
     "kenshu": ("kenshu", None),
     "naisei": ("kenshu", "研修内製化支援"),

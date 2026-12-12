@@ -350,7 +350,7 @@ function renderList(){
       +"<td class='title-cell'>"+esc(x.t)+(subs.length?"<div class='title-sub'>"+subs.join(" ／ ")+"</div>":"")+"</td>"
       +"<td><span class='badge cat-badge'>"+esc(x.c)+"</span></td>"
       +"<td><span class='badge "+(st==="開催済み"?"badge-done":"badge-upcoming")+"'>"+st+"</span></td>"
-      +"<td><a class='source-link' href='"+esc(x.u)+"' target='_blank' rel='noopener' aria-label='出典："+esc(x.t)+"（新しいタブで開きます）'>出典 ↗</a></td></tr>";}).join("");
+      +"<td><a class='source-link' href='"+esc(x.u)+"' target='_blank' rel='noopener' aria-label='出典："+esc(x.t)+"（新しいタブで開きます）'>出典</a></td></tr>";}).join("");
   var empty=document.getElementById("emptyState");
   if(list.length===0){empty.classList.remove("hidden");empty.textContent="条件に合うセミナーが見つかりませんでした。キーワード・検索範囲・県・期間・テーマを変えてお試しください。";}
   else empty.classList.add("hidden");
@@ -425,9 +425,9 @@ function buildMemo(){
     +esc(mp)+"では全"+prefAll.length+"件中 "+pc.length+"件（"+pShare.toFixed(1)+"%）。全国では全"+natAll.length+"件中 "+nc.length+"件（"+nShare.toFixed(1)+"%）で、差は"+(diffN>=0?"+":"")+diffN.toFixed(1)+"ポイント。東京都では全"+tkAll.length+"件中 "+tc.length+"件（"+tShare.toFixed(1)+"%）で、差は"+(diffT>=0?"+":"")+diffT.toFixed(1)+"ポイントです。</p>"
     +"<h4>同じ月・同じテーマの重なり</h4>"+overlapHtml
     +"<h4>近隣県（"+esc(region)+"地方）の類似予定</h4>"
-    +(near.length?"<ul>"+near.slice(0,6).map(function(x){return "<li>"+fmtDate(x.d0)+"｜"+esc(x.p)+"・"+esc(x.o)+"「"+esc(x.t)+"」 <a href='"+esc(x.u)+"' target='_blank' rel='noopener' aria-label='出典："+esc(x.t)+"（新しいタブで開きます）'>出典 ↗</a></li>";}).join("")+"</ul>":"<p>近隣県でも類似の予定は確認できませんでした。")+(nearNote?"<p style='font-size:12.5px;color:var(--muted)'>"+nearNote+"</p>":"")
+    +(near.length?"<ul>"+near.slice(0,6).map(function(x){return "<li>"+fmtDate(x.d0)+"｜"+esc(x.p)+"・"+esc(x.o)+"「"+esc(x.t)+"」 <a href='"+esc(x.u)+"' target='_blank' rel='noopener' aria-label='出典："+esc(x.t)+"（新しいタブで開きます）'>出典</a></li>";}).join("")+"</ul>":"<p>近隣県でも類似の予定は確認できませんでした。")+(nearNote?"<p style='font-size:12.5px;color:var(--muted)'>"+nearNote+"</p>":"")
     +"<h4>他地域のタイトル例（同じテーマ）</h4>"
-    +"<ul>"+examples.map(function(x){return "<li>"+esc(x.p)+"・"+esc(x.o)+"「"+esc(x.t)+"」（"+fmtDate(x.d0)+"） <a href='"+esc(x.u)+"' target='_blank' rel='noopener' aria-label='出典："+esc(x.t)+"（新しいタブで開きます）'>出典 ↗</a></li>";}).join("")+"</ul>"
+    +"<ul>"+examples.map(function(x){return "<li>"+esc(x.p)+"・"+esc(x.o)+"「"+esc(x.t)+"」（"+fmtDate(x.d0)+"） <a href='"+esc(x.u)+"' target='_blank' rel='noopener' aria-label='出典："+esc(x.t)+"（新しいタブで開きます）'>出典</a></li>";}).join("")+"</ul>"
     +"<h4>企画の切り口案</h4><ul>"+angles.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>"
     +dmtcHtml
     +sourceCitationHtml()

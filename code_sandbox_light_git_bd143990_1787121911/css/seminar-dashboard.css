@@ -5,7 +5,7 @@
 .seminar-dashboard :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 .seminar-dashboard .dashboard-wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
-.seminar-dashboard .top{padding:20px 0 6px}.seminar-dashboard .top h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:900}.seminar-dashboard .top h1 span{font-size:12px;font-weight:800;background:var(--teal);color:#fff;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.06em;white-space:nowrap;display:inline-block}
+.seminar-dashboard .top{padding:20px 0 6px}.seminar-dashboard .top h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:700}.seminar-dashboard .top h1 span{font-size:12px;font-weight:700;background:var(--teal);color:#fff;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.06em;white-space:nowrap;display:inline-block}
 .seminar-dashboard .top .purpose{margin:0 0 6px;color:var(--text);max-width:860px;font-size:16px;font-weight:700;line-height:1.55}
 .seminar-dashboard .top .scope{margin:0;color:var(--muted);max-width:860px;font-size:13.5px}
 .seminar-dashboard .top .meta-line{margin:8px 0 0}
@@ -19,7 +19,7 @@
 @keyframes dmtcDraw{to{stroke-dashoffset:0}}
 @keyframes dmtcStar{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 .seminar-dashboard .dmtc-word{display:flex;flex-direction:column;line-height:1.2}
-.seminar-dashboard .dmtc-word b{font-size:15px;font-weight:900;letter-spacing:.04em;color:var(--text)}
+.seminar-dashboard .dmtc-word b{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--text)}
 .seminar-dashboard .dmtc-word small{font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-top:2px}
 .seminar-dashboard .dmtc-logo:hover .dmtc-word b,.seminar-dashboard .dmtc-logo:focus-visible .dmtc-word b{text-decoration:underline;text-underline-offset:4px}
 .seminar-dashboard .dmtc-by{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
@@ -28,28 +28,28 @@
 /* main controls */
 .seminar-dashboard .ctl-bar{background:var(--set-bg);border:1.5px solid var(--set-border);border-radius:var(--radius);padding:16px;margin:16px 0 14px}
 .seminar-dashboard .ctl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--set-border)}
-.seminar-dashboard .ctl-title{font-size:14px;font-weight:900;color:var(--teal);letter-spacing:.04em}
+.seminar-dashboard .ctl-title{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.04em}
 .seminar-dashboard .ctl-desc{font-size:12.5px;color:var(--muted)}
 .seminar-dashboard .ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.seminar-dashboard .ctl-grid{grid-template-columns:1fr}}
-.seminar-dashboard .ctl-grid label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin-bottom:6px}
-.seminar-dashboard .ctl-grid select{width:100%;min-height:54px;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 14px;font-size:17px;font-weight:800;color:var(--text)}
+.seminar-dashboard .ctl-grid label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--teal);margin-bottom:6px}
+.seminar-dashboard .ctl-grid select{width:100%;min-height:54px;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 14px;font-size:17px;font-weight:700;color:var(--text)}
 .seminar-dashboard .ctl-sub{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--set-border)}
 .seminar-dashboard .ctl-sub .ctl-sub-field{flex:0 1 300px;min-width:200px}
 .seminar-dashboard .ctl-sub label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
-.seminar-dashboard .ctl-sub select{width:100%;min-height:40px;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 10px;font-size:14px;font-weight:600;color:var(--text)}
+.seminar-dashboard .ctl-sub select{width:100%;min-height:40px;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 10px;font-size:14px;font-weight:700;color:var(--text)}
 .seminar-dashboard .ctl-sub-note{font-size:12px;color:var(--muted);padding-bottom:10px}
 .seminar-dashboard .ctl-note{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--text)}
 .seminar-dashboard .metrics{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;margin:0 0 14px}
 .seminar-dashboard .metric{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;font-size:12.5px;color:var(--muted)}
 .seminar-dashboard .metric label{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
-.seminar-dashboard .metric strong{font-size:17px;line-height:1.2;font-weight:900;color:var(--text)}
+.seminar-dashboard .metric strong{font-size:17px;line-height:1.2;font-weight:700;color:var(--text)}
 .seminar-dashboard .metric span{font-size:12px;color:var(--muted)}
 /* answer cards */
 .seminar-dashboard .answers{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px;margin-bottom:12px}@media(max-width:900px){.seminar-dashboard .answers{grid-template-columns:1fr}}
 .seminar-dashboard .answer.aux li{font-size:13.5px}
 .seminar-dashboard .rank-card{border:1.5px solid var(--teal)}
 .seminar-dashboard .rank-row .rk-actions{margin-left:auto;display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
-.seminar-dashboard .mini-btn{border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.seminar-dashboard .mini-btn{border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .seminar-dashboard .mini-btn.ghost{background:var(--surface);color:var(--teal)}
 .seminar-dashboard .mini-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -59,18 +59,18 @@
 .seminar-dashboard button.cmp-row .cmp-fill{display:block}
 .seminar-dashboard .month-mini{margin-top:14px}
 .seminar-dashboard .month-mini:first-child{margin-top:2px}
-.seminar-dashboard .month-mini-title{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.seminar-dashboard .month-mini-title{font-size:13.5px;font-weight:700;margin-bottom:2px}
 .seminar-dashboard .month-mini .month-chart{height:128px;padding-top:24px}
 .seminar-dashboard .answer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
-.seminar-dashboard .answer h2{font-size:15px;margin:0 0 2px;font-weight:900;color:var(--teal)}
+.seminar-dashboard .answer h2{font-size:15px;margin:0 0 2px;font-weight:700;color:var(--teal)}
 .seminar-dashboard .answer .sub{font-size:12.5px;color:var(--muted);margin:0 0 10px}
 .seminar-dashboard .answer ol{margin:0;padding-left:20px}.seminar-dashboard .answer li{margin-bottom:8px;font-size:14px}
-.seminar-dashboard .answer li b{font-weight:800}.seminar-dashboard .answer .pt{font-weight:800;color:var(--teal);white-space:nowrap}
+.seminar-dashboard .answer li b{font-weight:700}.seminar-dashboard .answer .pt{font-weight:700;color:var(--teal);white-space:nowrap}
 .seminar-dashboard .answer .zero{color:var(--warn);font-weight:700}
 .seminar-dashboard .answer .foot{font-size:12px;color:var(--muted);margin:10px 0 0;border-top:1px dashed var(--border);padding-top:8px}
 .seminar-dashboard .summary{background:var(--teal-light);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;font-size:14.5px;margin-bottom:14px}
 .seminar-dashboard .summary-main{display:flex;align-items:center;gap:16px}
-.seminar-dashboard .summary strong{font-weight:900}
+.seminar-dashboard .summary strong{font-weight:700}
 .seminar-dashboard .summary-text{flex:1;min-width:0}
 .seminar-dashboard .summary-photo{flex:none;width:64px;height:80px;object-fit:cover;object-position:top center;border-radius:10px;display:block;border:1px solid var(--border);background:var(--surface)}
 @media(max-width:560px){.seminar-dashboard .summary{padding:12px 14px}.seminar-dashboard .summary-main{gap:12px}.seminar-dashboard .summary-photo{width:56px;height:70px}}
@@ -81,16 +81,16 @@
 .seminar-dashboard .gauge-donut{position:relative;flex:none;width:84px;height:84px}
 .seminar-dashboard .gauge-donut svg{display:block;width:84px;height:84px}
 .seminar-dashboard .gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:0 10px}
-.seminar-dashboard .gauge-center b{font-size:19px;font-weight:900;color:var(--text)}
+.seminar-dashboard .gauge-center b{font-size:19px;font-weight:700;color:var(--text)}
 .seminar-dashboard .gauge-center span{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .seminar-dashboard .gauge-info{min-width:0}
-.seminar-dashboard .gauge-label{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:0 0 1px}
-.seminar-dashboard .gauge-name{font-size:15px;font-weight:900;line-height:1.35;margin:0;overflow-wrap:break-word}
+.seminar-dashboard .gauge-label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted);margin:0 0 1px}
+.seminar-dashboard .gauge-name{font-size:15px;font-weight:700;line-height:1.35;margin:0;overflow-wrap:break-word}
 .seminar-dashboard .gauge-num{font-size:12.5px;color:var(--muted);margin:2px 0 0;line-height:1.5}
-.seminar-dashboard .gauge-num b{color:var(--text);font-weight:800}
+.seminar-dashboard .gauge-num b{color:var(--text);font-weight:700}
 .seminar-dashboard .gauge-empty{grid-column:1/-1;font-size:13px;color:var(--muted);margin:0}
 .seminar-dashboard .grid2{display:grid;grid-template-columns:1.35fr .85fr;gap:14px;align-items:start}@media(max-width:860px){.seminar-dashboard .grid2{grid-template-columns:1fr}}
-.seminar-dashboard .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}.seminar-dashboard .card h2{font-size:16px;margin:0 0 4px;font-weight:800;color:var(--teal)}.seminar-dashboard .card h2+p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.seminar-dashboard .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}.seminar-dashboard .card h2{font-size:16px;margin:0 0 4px;font-weight:700;color:var(--teal)}.seminar-dashboard .card h2+p{margin:0 0 14px;color:var(--muted);font-size:13px}
 .seminar-dashboard .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
 .seminar-dashboard .legend i{display:inline-block;width:22px;height:9px;border-radius:99px;vertical-align:middle;margin-right:5px}
 .seminar-dashboard .cmp-row{padding:7px 6px;margin:0 -6px;border-radius:8px;cursor:pointer}.seminar-dashboard .cmp-row:hover{background:var(--surface2)}.seminar-dashboard .cmp-row.selected{outline:2px solid var(--teal);background:var(--teal-light)}
@@ -105,11 +105,11 @@
 .seminar-dashboard .cmp-head .vl{white-space:normal;text-align:right}
 .seminar-dashboard .rank-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:9px 6px;margin:0 -6px;border-bottom:1px dashed var(--border);font-size:13.5px}
 .seminar-dashboard .rank-row:last-child{border-bottom:0}
-.seminar-dashboard .rank-row .rk-nm{font-weight:800;min-width:120px}
+.seminar-dashboard .rank-row .rk-nm{font-weight:700;min-width:120px}
 .seminar-dashboard .rank-row .rk-vl{color:var(--muted)}
 .seminar-dashboard .rank-row .rk-vl b{color:var(--text)}
-.seminar-dashboard .rank-row .rk-gap{font-weight:900;color:var(--teal);white-space:nowrap}
-.seminar-dashboard .tk-tag{display:inline-block;font-size:11px;font-weight:800;color:#7c5e10;background:var(--accent-bg);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.seminar-dashboard .rank-row .rk-gap{font-weight:700;color:var(--teal);white-space:nowrap}
+.seminar-dashboard .tk-tag{display:inline-block;font-size:11px;font-weight:700;color:#7c5e10;background:var(--accent-bg);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;white-space:nowrap}
 
 .seminar-dashboard .sec-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .seminar-dashboard .cmp-extra{margin-top:14px}
@@ -119,46 +119,46 @@
 .seminar-dashboard .month-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
 .seminar-dashboard .month-pair{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
 .seminar-dashboard .month-bar{width:27%;max-width:26px;border-radius:6px 6px 0 0;min-height:3px;position:relative}
-.seminar-dashboard .month-bar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-weight:800;font-size:11.5px;white-space:nowrap}
+.seminar-dashboard .month-bar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-weight:700;font-size:11.5px;white-space:nowrap}
 .seminar-dashboard .month-bar.a{background:var(--teal)}.seminar-dashboard .month-bar.b{background:var(--navy);opacity:.55}.seminar-dashboard .month-bar.c{background:var(--accent)}
 .seminar-dashboard .month-label{font-size:12px;color:var(--muted);font-weight:700;padding:8px 0 2px;text-align:center}
 /* memo */
 .seminar-dashboard .memo-ctl{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:end;background:var(--set-bg);border:1px solid var(--set-border);border-radius:10px;padding:14px}@media(max-width:860px){.seminar-dashboard .memo-ctl{grid-template-columns:1fr}}
-.seminar-dashboard .memo-ctl label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin-bottom:6px}
+.seminar-dashboard .memo-ctl label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--teal);margin-bottom:6px}
 .seminar-dashboard .memo-ctl select{width:100%;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 12px;font-size:15px;font-weight:700;color:var(--text)}
-.seminar-dashboard .btn{border:0;border-radius:999px;padding:0 22px;cursor:pointer;font-weight:800;font-size:14.5px;background:var(--teal);color:#fff;min-height:44px}
+.seminar-dashboard .btn{border:0;border-radius:999px;padding:0 22px;cursor:pointer;font-weight:700;font-size:14.5px;background:var(--teal);color:#fff;min-height:44px}
 
 .seminar-dashboard .btn.ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
 .seminar-dashboard .memo{margin-top:16px;border:1.5px solid var(--teal);border-radius:var(--radius);padding:20px;background:var(--surface)}
-.seminar-dashboard .memo h3{margin:0 0 2px;font-size:18px;font-weight:900}
+.seminar-dashboard .memo h3{margin:0 0 2px;font-size:18px;font-weight:700}
 .seminar-dashboard .memo .memo-meta{font-size:12.5px;color:var(--muted);margin:0 0 14px}
-.seminar-dashboard .memo h4{font-size:14px;font-weight:900;margin:16px 0 6px;padding-left:10px;border-left:4px solid var(--teal)}
+.seminar-dashboard .memo h4{font-size:14px;font-weight:700;margin:16px 0 6px;padding-left:10px;border-left:4px solid var(--teal)}
 .seminar-dashboard .memo p,.seminar-dashboard .memo li{font-size:14px}.seminar-dashboard .memo ul{margin:4px 0;padding-left:20px}.seminar-dashboard .memo li{margin-bottom:5px}
-.seminar-dashboard .memo .verdict{font-size:16px;font-weight:900}
+.seminar-dashboard .memo .verdict{font-size:16px;font-weight:700}
 .seminar-dashboard .memo .overlap-warn{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:14px}
 .seminar-dashboard .memo .overlap-ok{background:var(--teal-light);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14px}
 .seminar-dashboard .dmtc{margin-top:18px;border-top:1px dashed var(--border);padding-top:12px;font-size:13px;color:var(--muted)}
 .seminar-dashboard .dmtc b{color:var(--text)}
 .seminar-dashboard .memo-source{margin-top:18px;border-top:1px solid var(--border);padding-top:12px;font-size:13px;color:var(--muted);line-height:1.65}
-.seminar-dashboard .memo-source strong{color:var(--text);font-weight:800;display:block;margin-bottom:2px}
+.seminar-dashboard .memo-source strong{color:var(--text);font-weight:700;display:block;margin-bottom:2px}
 .seminar-dashboard .memo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .seminar-dashboard .copy-done{font-size:13px;color:var(--teal);font-weight:700;align-self:center}
 /* list */
-.seminar-dashboard .filters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 14px;margin:18px 0 10px;background:var(--set-bg);border:1px solid var(--set-border);border-radius:var(--radius);padding:14px}.seminar-dashboard .f-field{display:flex;flex-direction:column;gap:5px;min-width:0}.seminar-dashboard .f-field label{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--teal)}.seminar-dashboard .f-field.wide{grid-column:1/-1}.seminar-dashboard .f-field select,.seminar-dashboard .f-field input[type="search"]{width:100%;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 12px;font-size:14.5px;color:var(--text);min-height:48px}.seminar-dashboard .list-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}.seminar-dashboard .list-status .result-count{font-size:15px;font-weight:900;color:var(--text)}.seminar-dashboard .list-status .btn{margin-left:auto}@media(max-width:640px){.seminar-dashboard .filters{grid-template-columns:1fr}.seminar-dashboard .list-status .btn{margin-left:0;width:100%}}
+.seminar-dashboard .filters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 14px;margin:18px 0 10px;background:var(--set-bg);border:1px solid var(--set-border);border-radius:var(--radius);padding:14px}.seminar-dashboard .f-field{display:flex;flex-direction:column;gap:5px;min-width:0}.seminar-dashboard .f-field label{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--teal)}.seminar-dashboard .f-field.wide{grid-column:1/-1}.seminar-dashboard .f-field select,.seminar-dashboard .f-field input[type="search"]{width:100%;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:0 12px;font-size:14.5px;color:var(--text);min-height:48px}.seminar-dashboard .list-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}.seminar-dashboard .list-status .result-count{font-size:15px;font-weight:700;color:var(--text)}.seminar-dashboard .list-status .btn{margin-left:auto}@media(max-width:640px){.seminar-dashboard .filters{grid-template-columns:1fr}.seminar-dashboard .list-status .btn{margin-left:0;width:100%}}
 .seminar-dashboard .result-count{font-size:13px;color:var(--muted);font-weight:700}
 .seminar-dashboard .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}.seminar-dashboard table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}.seminar-dashboard thead th{text-align:left;font-size:12px;letter-spacing:.06em;color:var(--muted);background:var(--surface2);padding:12px 10px;border-bottom:1px solid var(--border);white-space:nowrap}.seminar-dashboard thead th:nth-child(1){width:74px}.seminar-dashboard thead th:nth-child(2){width:118px}.seminar-dashboard thead th:nth-child(3){width:176px}.seminar-dashboard thead th:nth-child(5){width:132px}.seminar-dashboard thead th:nth-child(6){width:88px}.seminar-dashboard thead th:nth-child(7){width:68px}.seminar-dashboard tbody td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:break-word}
 @media(max-width:980px){.seminar-dashboard thead th:nth-child(2){width:104px}.seminar-dashboard thead th:nth-child(3){width:138px}.seminar-dashboard thead th:nth-child(5){width:108px}.seminar-dashboard thead th:nth-child(6){width:82px}.seminar-dashboard thead th:nth-child(7){width:60px}}.seminar-dashboard tbody tr:last-child td{border-bottom:0}
 .seminar-dashboard .badge{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.4}.seminar-dashboard .badge-done{background:#e2e8f0;color:#334155}.seminar-dashboard .badge-upcoming{background:#fef3c7;color:#92400e;border:1px solid #fde68a}.seminar-dashboard .cat-badge{background:var(--teal-light);color:var(--text);border:1px solid var(--border);white-space:normal;text-align:center;line-height:1.35}.seminar-dashboard .pref-badge{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 
-.seminar-dashboard .title-cell{font-weight:600;line-height:1.5;font-size:14px}.seminar-dashboard .title-sub{font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
-.seminar-dashboard .org-cell{font-weight:600;line-height:1.45}.seminar-dashboard .date-cell{color:var(--muted);font-weight:600;line-height:1.45}.seminar-dashboard .source-link{font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.seminar-dashboard .title-cell{font-weight:700;line-height:1.5;font-size:14px}.seminar-dashboard .title-sub{font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
+.seminar-dashboard .org-cell{font-weight:700;line-height:1.45}.seminar-dashboard .date-cell{color:var(--muted);font-weight:700;line-height:1.45}.seminar-dashboard .source-link{font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .seminar-dashboard .empty{padding:36px 20px;text-align:center;color:var(--muted)}
 .seminar-dashboard .more-wrap{text-align:center;margin-top:14px}
 .seminar-dashboard .notes{margin-top:16px;background:var(--accent-bg);border:1px solid #fde68a;border-radius:var(--radius);padding:16px 18px;font-size:13.5px}
 .seminar-dashboard .notes h2{font-size:15px;margin:0 0 8px}.seminar-dashboard .notes ul{margin:6px 0;padding-left:20px}.seminar-dashboard .notes li{margin-bottom:6px}
 .seminar-dashboard .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);margin:0 4px 6px 0}
 .seminar-dashboard .footer{margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.7}.seminar-dashboard .hidden{display:none!important}
-.seminar-dashboard .sec-title{font-size:19px;font-weight:900;margin:26px 0 4px}
+.seminar-dashboard .sec-title{font-size:19px;font-weight:700;margin:26px 0 4px}
 .seminar-dashboard .sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
 @media(max-width:760px){.seminar-dashboard .top h1{font-size:23px}.seminar-dashboard thead{display:none}.seminar-dashboard table,.seminar-dashboard tbody,.seminar-dashboard tr,.seminar-dashboard td{display:block;width:100%}.seminar-dashboard tbody tr{padding:10px 12px;border-bottom:1px solid var(--border)}.seminar-dashboard tbody td{border:0;padding:4px 0}.seminar-dashboard .org-cell,.seminar-dashboard .date-cell{white-space:normal}}
 .seminar-dashboard .rank-card h2{font-size:18px}
@@ -180,12 +180,12 @@
 .seminar-dashboard .dashboard-wrap{max-width:1180px;margin:0 auto;padding:8px 0 10px}
 .seminar-dashboard .top{padding:18px 0 6px}
 .seminar-dashboard .top h1{font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.25;margin:10px 0 10px;font-weight:700;color:var(--ink)}
-.seminar-dashboard .top h1 span{font-family:var(--sans);font-size:12px;font-weight:800;background:var(--teal);color:#fff;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.06em;white-space:nowrap;display:inline-block}
+.seminar-dashboard .top h1 span{font-family:var(--sans);font-size:12px;font-weight:700;background:var(--teal);color:#fff;padding:4px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;letter-spacing:.06em;white-space:nowrap;display:inline-block}
 .seminar-dashboard .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;margin:18px 0 4px;padding:0;counter-reset:howto}
 .seminar-dashboard .howto li{counter-increment:howto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.55}
 .seminar-dashboard .howto li::before{content:counter(howto);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--teal);color:#fff;font-size:12px;margin-right:8px;vertical-align:middle}
 .seminar-dashboard .plain-summary,.seminar-dashboard .closing-guide{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-.seminar-dashboard .plain-summary h2,.seminar-dashboard .closing-guide h2{font-size:16px;margin:0 0 8px;font-weight:900;color:var(--teal)}
+.seminar-dashboard .plain-summary h2,.seminar-dashboard .closing-guide h2{font-size:16px;margin:0 0 8px;font-weight:700;color:var(--teal)}
 .seminar-dashboard .plain-summary p,.seminar-dashboard .closing-guide p{font-size:14px;line-height:1.85;margin:0 0 10px}
 .seminar-dashboard .plain-summary p:last-child,.seminar-dashboard .closing-guide p:last-child{margin-bottom:0}
 .seminar-dashboard .closing-guide a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
@@ -197,7 +197,51 @@
 }
 
 /* ダッシュボードページだけ、試作版に近い白っぽい背景にする */
-body.seminar-dashboard-page{background:linear-gradient(180deg,#fbfcfc 0%,#f4f6f8 420px,#f4f6f8 100%)}
 body.seminar-dashboard-page main{background:transparent}
-body.seminar-dashboard-page .site-header{background:rgba(255,255,255,.94)}
 body.seminar-dashboard-page .seminar-dashboard{--border:#d3dde3;--muted:#5b6b7d;--set-bg:#edf3ef;--set-border:#bfd0c4;--teal-light:#edf3f0}
+
+/* ===== DESIGN.md（デザイン規約）による上書き 2026-12-11：AIっぽい部品を引く ===== */
+/* 題名横の札 → ふつうの小さな文字 */
+.seminar-dashboard .top h1 span{background:none;color:var(--muted);padding:0;border-radius:0;font-size:14px;font-weight:400;letter-spacing:0;margin-left:12px}
+/* 使い方：丸い番号と箱をやめ、一行の文字にする */
+.seminar-dashboard .howto{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.seminar-dashboard .howto li{background:none;border:0;padding:0;font-weight:400;border-radius:0}
+.seminar-dashboard .howto li::before{content:counter(howto) ".";background:none;color:var(--muted);width:auto;height:auto;border-radius:0;margin-right:4px;font-size:13.5px;display:inline}
+.seminar-dashboard .howto li.howto-h{counter-increment:none;font-weight:700;color:var(--text)}
+.seminar-dashboard .howto li.howto-h::before{content:none}
+/* 色の付いた囲みの面をやめ、白地と細い罫線にそろえる */
+.seminar-dashboard .ctl-bar,.seminar-dashboard .filters,.seminar-dashboard .memo-ctl{background:#fff;border:1px solid var(--border)}
+.seminar-dashboard .ctl-head{border-bottom:1px solid var(--border)}
+.seminar-dashboard .ctl-sub{border-top:1px solid var(--border)}
+.seminar-dashboard .ctl-title{letter-spacing:0}
+.seminar-dashboard .ctl-grid label,.seminar-dashboard .ctl-sub label,.seminar-dashboard .memo-ctl label,.seminar-dashboard .f-field label,.seminar-dashboard .metric label,.seminar-dashboard .gauge-label{letter-spacing:0}
+.seminar-dashboard .summary{background:#fff}
+.seminar-dashboard .gauges,.seminar-dashboard .answer .foot,.seminar-dashboard .dmtc{border-top-style:solid}
+.seminar-dashboard .rank-row{border-bottom:1px solid var(--border)}
+.seminar-dashboard .rank-card,.seminar-dashboard .memo{border:1px solid var(--border)}
+/* 注意書きの黄色い箱 → 上の罫線だけ */
+.seminar-dashboard .notes{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0 0}
+/* 赤字をやめる（数字の読み方の補足なので、地の文の色で） */
+.seminar-dashboard .answer .zero{color:var(--muted);font-weight:400}
+.seminar-dashboard .memo .overlap-warn{background:#fff;border:1px solid var(--accent)}
+.seminar-dashboard .memo .overlap-ok{background:#fff}
+/* カプセル形のボタン → 角の丸み14px（規約）。主従は色の濃淡で */
+.seminar-dashboard .btn,.seminar-dashboard .mini-btn{border-radius:14px}
+.seminar-dashboard .mini-btn.ghost{background:#fff}
+.seminar-dashboard .btn:hover,.seminar-dashboard .mini-btn:hover{background:#30483f;border-color:#30483f}
+.seminar-dashboard .btn.ghost:hover,.seminar-dashboard .mini-btn.ghost:hover{background:#e6ece8;color:var(--teal);border-color:var(--border)}
+/* 小さな札（県・分類・状態・東京で目立つ）→ 枠も色面もない文字 */
+.seminar-dashboard .badge,.seminar-dashboard .tag{background:none!important;border:0!important;padding:0;border-radius:0;font-size:12.5px;font-weight:400;color:var(--text)}
+.seminar-dashboard .badge-upcoming{color:#7c5e10!important;font-weight:700}
+.seminar-dashboard .badge-done{color:var(--muted)!important}
+.seminar-dashboard .tk-tag{background:none;border:0;padding:0;border-radius:0;font-size:12.5px;font-weight:400;color:#7c5e10;margin-left:4px}
+.seminar-dashboard .tk-tag::before{content:"（"}.seminar-dashboard .tk-tag::after{content:"）"}
+/* 棒グラフ：丸い端と斜め縞をやめ、平らな棒にする */
+.seminar-dashboard .cmp-track,.seminar-dashboard .cmp-fill{border-radius:2px}
+.seminar-dashboard .cmp-fill.sub{background-image:none;opacity:.5}
+.seminar-dashboard .cmp-fill.tk{background-image:none}
+.seminar-dashboard .legend i{border-radius:2px}
+.seminar-dashboard .month-bar{border-radius:2px 2px 0 0}
+/* 下の解説の欄は「読み物」：箱をやめ、上の罫線で区切る */
+.seminar-dashboard .plain-summary,.seminar-dashboard .closing-guide{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:22px 0 0;margin-top:26px}
+.seminar-dashboard .plain-summary h2,.seminar-dashboard .closing-guide h2{font-size:18px;color:var(--text)}
