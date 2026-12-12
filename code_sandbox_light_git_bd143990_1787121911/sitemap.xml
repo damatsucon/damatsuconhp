@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dmtc-biz.com/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://dmtc-biz.com/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://dmtc-biz.com/training</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://dmtc-biz.com/kasuhara</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://dmtc-biz.com/kasuhara-templates</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://dmtc-biz.com/shienkikan</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://dmtc-biz.com/shienkikan</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://dmtc-biz.com/seminar-dashboard</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://dmtc-biz.com/ai-practice-guide</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://dmtc-biz.com/presentation</loc><lastmod>2026-12-06</lastmod></url>
@@ -27,8 +27,10 @@
   <url><loc>https://dmtc-biz.com/profile</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://dmtc-biz.com/faq</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://dmtc-biz.com/cases</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://dmtc-biz.com/column</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://dmtc-biz.com/column</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://dmtc-biz.com/column-sougyoujuku-team</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://dmtc-biz.com/column-ai-jirei</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://dmtc-biz.com/ai-jirei</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://dmtc-biz.com/column-ai-saiten</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://dmtc-biz.com/column-ai-chousa</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://dmtc-biz.com/column-ai-hansoku</loc><lastmod>2026-12-08</lastmod></url>
@@ -53,6 +55,4 @@
   <url><loc>https://dmtc-biz.com/contact</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://dmtc-biz.com/privacy</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://dmtc-biz.com/column-neage</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://dmtc-biz.com/column-ai-jirei</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://dmtc-biz.com/ai-jirei</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

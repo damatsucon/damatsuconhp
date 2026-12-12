@@ -42,6 +42,7 @@ PAGES = {
     "hattatsu": ("kikan", "経営発達支援計画の事業支援"),
     "hanro": ("kikan", "売れるものづくり・販路開拓"),
     "training": ("kikan", "講演・研修テーマ"),
+    "ai-jirei": ("kikan", "AI活用事例資料"),
     "koushi": ("kikan", "講師紹介文と写真"),
     "ai-practice-guide": ("owner", "AI活用実践ガイド"),
 
