@@ -1269,3 +1269,11 @@
 .article-share a,.article-share .as-copy{display:inline-block; min-height:44px; line-height:44px; padding:0; border:0; background:none; font:inherit; color:var(--ink); cursor:pointer; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:4px;}
 .article-share a:hover,.article-share .as-copy:hover{color:var(--green); text-decoration-color:currentColor;}
 .article-share .as-sep{margin:0 8px; color:var(--line-strong);}
+
+    /* 本文欄（680px）より広い表：PCでは画面幅いっぱい（最大1120px）まで広げ、スマホでは横スクロール */
+    .table-wide{overflow-x:auto; margin:1.4em 0; -webkit-overflow-scrolling:touch;}
+    .table-wide table{min-width:680px;}
+    @media (min-width:800px){
+      .table-wide{width:min(1120px, calc(100vw - 64px)); margin-left:50%; transform:translateX(-50%);}
+      .table-wide table{min-width:0;}
+    }
